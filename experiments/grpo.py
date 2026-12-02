@@ -184,6 +184,18 @@ class GRPOExperiment(Experiment):
             print(f"[{self.run_name}] ranker scales: {ranker.scales}")
             reward_funcs, reward_names, reward_weights = make_ranker_reward_fns(
                 ranker, lit, dump_path=dump_path)
+            # Phase 22 22C-1: one added channel, a count-based novelty bonus
+            # (core/novelty.py). Off unless --novelty-bonus; nothing else changes.
+            self._novelty = None
+            if getattr(self.args, "novelty_bonus", False):
+                from core.novelty import NoveltyBonus
+                init = self.args.init_from or ""
+                resume_step = (int(init.rstrip("/").split("checkpoint-")[-1])
+                               if "checkpoint-" in init and not getattr(self.args, "fresh_restart", False) else None)
+                self._novelty = NoveltyBonus(ranker, lit, Path(self.args.novelty_counts_path), resume_step)
+                reward_funcs = list(reward_funcs) + [self._novelty.reward_fn()]
+                reward_names = list(reward_names) + ["novelty"]
+                reward_weights = list(reward_weights) + [1.0]
         else:
             validator = load_validator(
                 formula_set_path=Path("data/cache/mp_formula_set.pkl"),
@@ -294,6 +306,9 @@ class GRPOExperiment(Experiment):
         # Must be added post-construction: the guard needs the trainer whose
         # .model may be an accelerate wrapper around the module we built.
         trainer.add_callback(EvalModeGuard(trainer))
+        if getattr(self, "_novelty", None) is not None:
+            from core.novelty import NoveltySaveCallback
+            trainer.add_callback(NoveltySaveCallback(self._novelty))
 
         # If init_from points to a checkpoint directory, tell the trainer to
         # resume states — UNLESS --fresh-restart: then take only the adapter

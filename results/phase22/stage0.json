@@ -1,0 +1,188 @@
+{
+ "prereg_commit": null,
+ "prereg_blob_sha": "96b1c0416efa5bf0fc722a6c69e2653efcff4e28",
+ "repo_head_at_run": "c7c649d00d9fb90fead80c326b163e1ec4d7f695",
+ "seed": 20261125,
+ "stage": "0",
+ "inventory": {
+  "base_model_snapshot": {
+   "path": "/models/huggingface/hub/models--Qwen--Qwen3-8B/snapshots",
+   "exists": true
+  },
+  "e1_full_ckpt100": {
+   "path": "runs/gdpo-qlora-gdpo-e1-ranker-rssft-full/checkpoint-100",
+   "exists": true
+  },
+  "e1_full_ckpt200": {
+   "path": "runs/gdpo-qlora-gdpo-e1-ranker-rssft-full/checkpoint-200",
+   "exists": true
+  },
+  "e1_full_ckpt300": {
+   "path": "runs/gdpo-qlora-gdpo-e1-ranker-rssft-full/checkpoint-300",
+   "exists": true
+  },
+  "e1_old_ckpt300": {
+   "path": "runs/gdpo-qlora-gdpo-e1-ranker-rssft/checkpoint-300",
+   "exists": true
+  },
+  "sft_rssft_full": {
+   "path": "runs/sft-qlora-sft-rssft-full/final",
+   "exists": true
+  },
+  "sft_corpus_full": {
+   "path": "runs/sft-qlora-sft-corpus-full/final",
+   "exists": true
+  },
+  "base_ref_astral": {
+   "path": "/users/gsundar/projects/MIRA/data/novelty/base_reference_astral.jsonl",
+   "exists": true,
+   "rows": 8120
+  },
+  "base_ref_heldout": {
+   "path": "/users/gsundar/projects/MIRA/data/novelty/base_reference_heldout.jsonl",
+   "exists": true,
+   "rows": 9280
+  },
+  "rssft_full_ref_astral": {
+   "path": "/users/gsundar/projects/MIRA/data/novelty/phase20/sft_rssft_full_reference_astral.jsonl",
+   "exists": true,
+   "rows": 8120
+  },
+  "rssft_full_ref_heldout": {
+   "path": "/users/gsundar/projects/MIRA/data/novelty/phase20/sft_rssft_full_reference_heldout.jsonl",
+   "exists": true,
+   "rows": 9280
+  },
+  "astral": {
+   "path": "/users/gsundar/projects/MIRA/results/astral_validation_set.json",
+   "exists": true
+  },
+  "heldout_targets": {
+   "path": "data/novelty/heldout_targets.json",
+   "exists": true
+  },
+  "arrows3": {
+   "path": "data/external/arrows/ARROWS",
+   "exists": true
+  },
+  "sft_v3_corpus": {
+   "path": "data/sft_v3",
+   "exists": true
+  },
+  "kononova": {
+   "path": "data/raw/synthesis_clean.json",
+   "exists": true
+  },
+  "e1_train_data": {
+   "path": "data/rl_run3/rl3_train.jsonl",
+   "exists": true,
+   "rows": 1200
+  }
+ },
+ "e1_training_targets": {
+  "source": "data/rl_run3/rl3_train.jsonl (scripts/run_gdpo_e1.sh --data-dir data/rl_run3 --data-prefix rl3)",
+  "sha256": "6cd90e653523521b87ab7b1cd6b7bef75763e9451c9083016de00ee49b917581",
+  "n_rows": 1200,
+  "n_unique": 114
+ },
+ "finding_34_tie_stratum": {
+  "source": "results/phase17/rf_information_bound.json :: ybco_primary.R4_ranker.beyond_rule_tie_stratum",
+  "finding": 34,
+  "n_tie_pairs": 1112,
+  "agreement": 0.5234,
+  "ci95": [
+   0.444,
+   0.6008
+  ],
+  "ci_from_file": true,
+  "note": "spec Stage 0 item 2 names finding 32; the 0.523 is finding 34"
+ },
+ "tie_stratum_counts": {
+  "threshold_wt_pct": 5.0,
+  "carbonate_set": [
+   "BaCO3",
+   "CaCO3",
+   "K2CO3",
+   "Li2CO3",
+   "MgCO3",
+   "Na2CO3",
+   "SrCO3"
+  ],
+  "arrows3": {
+   "YBCO": {
+    "pairs": 1915,
+    "tie_pairs": 1112
+   },
+   "LTOPO": {
+    "pairs": 77,
+    "tie_pairs": 48
+   },
+   "NTMO": {
+    "pairs": 67,
+    "tie_pairs": 43
+   }
+  },
+  "astral": {
+   "pairs_with_purity": 35,
+   "tie_pairs": 0,
+   "tie_targets": [],
+   "tie_pairs_any_CO3_definition": 0,
+   "structure": "each ASTRAL target has exactly one traditional and one predicted route; traditional always 3 precursors, predicted always 2 (finding 23)"
+  },
+  "splits": {
+   "primary (train ARROWS3 all, test ASTRAL tie)": {
+    "test_pairs": 0,
+    "testable": false
+   },
+   "secondary (train ASTRAL, test ARROWS3 tie)": {
+    "test_pairs": 1203,
+    "train_pairs": 35,
+    "testable": true
+   },
+   "secondary (leave-one-target-out within ASTRAL)": {
+    "pairs": 35,
+    "note": "one pair per target: each held-out target has 1 test pair"
+   }
+  },
+  "P_22B_1_primary_split": "UNTESTABLE (fewer than 30 test pairs)",
+  "P_22D_2_astral_half": "UNTESTABLE (no ASTRAL tie-stratum pairs)"
+ },
+ "gpu_estimates": {
+  "calls_per_hour_gate_s": 677.6470588235294,
+  "calls_per_hour_used": 700.0,
+  "by_stage": {
+   "22A search (gen0 16 + F 64 + R 64 per target, 75 targets)": {
+    "calls": 10800,
+    "gpu_hours": 15.4
+   },
+   "22A floor (80 per target, 75 targets)": {
+    "calls": 6000,
+    "gpu_hours": 8.6
+   },
+   "22D (1,024 per ASTRAL target, 35 targets)": {
+    "calls": 35840,
+    "gpu_hours": 51.2
+   },
+   "22B V3 (16 programs x 10 rounds)": {
+    "calls": 160,
+    "gpu_hours": 0.7
+   },
+   "22C-1 RL (300 steps; E1-full measured 03:31 Nov 17 -> 04:06 Nov 22)": {
+    "gpu_hours": 120.6
+   },
+   "22C-1 sampling (3 checkpoints x 75 targets x 32)": {
+    "calls": 7200,
+    "gpu_hours": 10.3
+   },
+   "22C-2 (only if P-22B-1 passes)": {
+    "gpu_hours": "~125 (RL) + ~3 (sampling)"
+   }
+  },
+  "d1024_rule": "1,024 kept (estimate <= 60 GPU-h)",
+  "gate_s": {
+   "parse_rate": 1.0,
+   "median_child_tokens": 5319,
+   "median_child_prompt_tokens": 1756
+  }
+ }
+}

@@ -1,0 +1,295 @@
+{
+ "prereg_commit": "611e12de136f63ca739526e12aa1a0167e7d79a7",
+ "prereg_blob_sha": "96b1c0416efa5bf0fc722a6c69e2653efcff4e28",
+ "repo_head_at_run": "611e12de136f63ca739526e12aa1a0167e7d79a7",
+ "seed": 20261125,
+ "block": "22A",
+ "P_22A_1": {
+  "statement": "New-recipe share of all 80 calls in 22A-F minus the same share for the budget-matched floor has a CI entirely above 0 on the held-out targets.",
+  "point": 0.07226841449160426,
+  "share_a": 0.09203252032520325,
+  "share_b": 0.01976410583359898,
+  "ci95": [
+   0.04496203170310849,
+   0.10151313176266541
+  ],
+  "n_targets": 40,
+  "holds": true
+ },
+ "P_22A_2": {
+  "statement": "22A-F's n32 set (children of generations 5-8) ASTRAL hits do not differ from Base's existing n32 hits (paired exact McNemar, p >= 0.05).",
+  "hits_22A_F": "9/35",
+  "hits_base": "7/35 (base_reference_astral, resampling_rate group)",
+  "a_only": 4,
+  "b_only": 2,
+  "p": 0.6875,
+  "holds": true
+ },
+ "arms": {
+  "F": {
+   "calls_per_target_min_max": [
+    80,
+    80
+   ],
+   "new_share_minus_floor_heldout": {
+    "point": 0.07226841449160426,
+    "share_a": 0.09203252032520325,
+    "share_b": 0.01976410583359898,
+    "ci95": [
+     0.04496203170310849,
+     0.10151313176266541
+    ],
+    "n_targets": 40
+   },
+   "new_share_minus_floor_astral": {
+    "point": 0.09716369298787306,
+    "share_a": 0.11947387650712459,
+    "share_b": 0.022310183519251528,
+    "ci95": [
+     0.06300822884426463,
+     0.13305326611095541
+    ],
+    "n_targets": 35
+   },
+   "astral_n32_hits": {
+    "exact_full": "9/35",
+    "hit_targets": [
+     "BaLiBO3",
+     "BaNaBO3",
+     "Li3Y2(BO3)3",
+     "LiNbWO6",
+     "LiSi2BO6",
+     "LiZnBO3",
+     "NaSiBO4",
+     "NaSrBO3",
+     "SrLiBO3"
+    ],
+    "n32_calls_per_target_min_max": [
+     32,
+     32
+    ]
+   },
+   "base_n32_hits": "7/35 (base_reference_astral, resampling_rate group)",
+   "mcnemar_vs_base": {
+    "a_only": 4,
+    "b_only": 2,
+    "p": 0.6875
+   },
+   "by_generation": {
+    "0": {
+     "n": 1200,
+     "parse_rate": 0.99,
+     "validity_rate": 0.7858333333333334,
+     "mean_fitness_valid": 0.4211309650053022
+    },
+    "1": {
+     "n": 600,
+     "parse_rate": 0.9633333333333334,
+     "validity_rate": 0.8233333333333334,
+     "mean_fitness_valid": 0.4436119433198381
+    },
+    "2": {
+     "n": 600,
+     "parse_rate": 0.975,
+     "validity_rate": 0.8366666666666667,
+     "mean_fitness_valid": 0.45567410358565735
+    },
+    "3": {
+     "n": 600,
+     "parse_rate": 0.97,
+     "validity_rate": 0.8616666666666667,
+     "mean_fitness_valid": 0.4532767891682785
+    },
+    "4": {
+     "n": 600,
+     "parse_rate": 0.9666666666666667,
+     "validity_rate": 0.8683333333333333,
+     "mean_fitness_valid": 0.4570848368522073
+    },
+    "5": {
+     "n": 600,
+     "parse_rate": 0.955,
+     "validity_rate": 0.8616666666666667,
+     "mean_fitness_valid": 0.45771160541586076
+    },
+    "6": {
+     "n": 600,
+     "parse_rate": 0.9683333333333334,
+     "validity_rate": 0.84,
+     "mean_fitness_valid": 0.45995972222222226
+    },
+    "7": {
+     "n": 600,
+     "parse_rate": 0.96,
+     "validity_rate": 0.8533333333333334,
+     "mean_fitness_valid": 0.4726744140625
+    },
+    "8": {
+     "n": 600,
+     "parse_rate": 0.9483333333333334,
+     "validity_rate": 0.8516666666666667,
+     "mean_fitness_valid": 0.47157084148727985
+    }
+   },
+   "child_copies_a_parent": {
+    "n_children_parsed": 4624,
+    "n_copies": 3601,
+    "share": 0.7787629757785467
+   },
+   "novelty_tiers": {
+    "n_new_recipes": 178,
+    "in_none": {
+     "n": 177,
+     "share": 0.9943820224719101
+    },
+    "in_kononova": {
+     "n": 1,
+     "share": 0.0056179775280898875
+    },
+    "definition": "distinct (target, recipe) pairs new vs Base's reference; tier = recipe (any target) in data/sft_v3 completions, else in the Kononova corpus, else in none"
+   },
+   "selection_modes": {
+    "tournament_valid": 4008,
+    "uniform_parsed": 792
+   }
+  },
+  "R": {
+   "calls_per_target_min_max": [
+    80,
+    80
+   ],
+   "new_share_minus_floor_heldout": {
+    "point": 0.11307364465121034,
+    "share_a": 0.1328377504848093,
+    "share_b": 0.01976410583359898,
+    "ci95": [
+     0.07401827800695576,
+     0.1527720475273307
+    ],
+    "n_targets": 40
+   },
+   "new_share_minus_floor_astral": {
+    "point": 0.11250086299237637,
+    "share_a": 0.1348110465116279,
+    "share_b": 0.022310183519251528,
+    "ci95": [
+     0.07975860354062028,
+     0.1468415372253308
+    ],
+    "n_targets": 35
+   },
+   "astral_n32_hits": {
+    "exact_full": "10/35",
+    "hit_targets": [
+     "BaLiBO3",
+     "BaNaBO3",
+     "K3LiP2O7",
+     "Li3Y2(BO3)3",
+     "LiNbWO6",
+     "LiSi2BO6",
+     "LiZnBO3",
+     "NaSiBO4",
+     "NaSrBO3",
+     "SrLiBO3"
+    ],
+    "n32_calls_per_target_min_max": [
+     32,
+     32
+    ]
+   },
+   "base_n32_hits": "7/35 (base_reference_astral, resampling_rate group)",
+   "mcnemar_vs_base": {
+    "a_only": 4,
+    "b_only": 1,
+    "p": 0.375
+   },
+   "by_generation": {
+    "0": {
+     "n": 1200,
+     "parse_rate": 0.99,
+     "validity_rate": 0.7858333333333334,
+     "mean_fitness_valid": 0.4211309650053022
+    },
+    "1": {
+     "n": 600,
+     "parse_rate": 0.97,
+     "validity_rate": 0.845,
+     "mean_fitness_valid": 0.43695424063116367
+    },
+    "2": {
+     "n": 600,
+     "parse_rate": 0.9783333333333334,
+     "validity_rate": 0.8616666666666667,
+     "mean_fitness_valid": 0.4319272727272727
+    },
+    "3": {
+     "n": 600,
+     "parse_rate": 0.97,
+     "validity_rate": 0.8533333333333334,
+     "mean_fitness_valid": 0.4395298828125
+    },
+    "4": {
+     "n": 600,
+     "parse_rate": 0.975,
+     "validity_rate": 0.855,
+     "mean_fitness_valid": 0.43951773879142303
+    },
+    "5": {
+     "n": 600,
+     "parse_rate": 0.9633333333333334,
+     "validity_rate": 0.8416666666666667,
+     "mean_fitness_valid": 0.45603683168316833
+    },
+    "6": {
+     "n": 600,
+     "parse_rate": 0.9666666666666667,
+     "validity_rate": 0.8466666666666667,
+     "mean_fitness_valid": 0.4523462598425197
+    },
+    "7": {
+     "n": 600,
+     "parse_rate": 0.9683333333333334,
+     "validity_rate": 0.8516666666666667,
+     "mean_fitness_valid": 0.46244109589041094
+    },
+    "8": {
+     "n": 600,
+     "parse_rate": 0.9716666666666667,
+     "validity_rate": 0.8516666666666667,
+     "mean_fitness_valid": 0.46103463796477495
+    }
+   },
+   "child_copies_a_parent": {
+    "n_children_parsed": 4658,
+    "n_copies": 3623,
+    "share": 0.7778016316015457
+   },
+   "novelty_tiers": {
+    "n_new_recipes": 214,
+    "in_none": {
+     "n": 212,
+     "share": 0.9906542056074766
+    },
+    "in_sft_v3": {
+     "n": 1,
+     "share": 0.004672897196261682
+    },
+    "in_kononova": {
+     "n": 1,
+     "share": 0.004672897196261682
+    },
+    "definition": "distinct (target, recipe) pairs new vs Base's reference; tier = recipe (any target) in data/sft_v3 completions, else in the Kononova corpus, else in none"
+   },
+   "selection_modes": {
+    "uniform_valid": 4000,
+    "uniform_parsed": 800
+   }
+  }
+ },
+ "floor": {
+  "n": 6000,
+  "parse_rate": 0.986
+ },
+ "level_classification": "NOT COMPUTED: the spec points to Phase 21's definitions (structural, compositional, transformational); no Phase 21 file exists in the repo.",
+ "definitions": "\nresearch/phase22_analysis.py -- every Phase 22 analysis (P-22 numbers).\nEach subcommand first waits for docs/phases/PHASE22_PREREG.md to be committed\nwith the saved blob (phase22_common.provenance), then writes a NEW file in\nresults/phase22/.\n\n  a       22A: P-22A-1, P-22A-2, measurements           -> p22a.json\n  d       22D: P-22D-1, P-22D-2, measurements           -> p22d.json\n  b       22B: P-22B-1 and all splits (reads verifier outputs) -> p22b.json\n  c1      22C-1: P-22C-1, P-22C-2, measurements         -> p22c1.json\n  report  summary of every registered result            -> summary.json\n\nDefinitions used here (spec \"Fixed definitions\"):\n  new-recipe share: among a sample set's PARSED samples, the share whose recipe\n    is absent from the before-model's full 232-sample reference for that\n    target; pooled over targets (sum new / sum parsed). Unparsed samples have\n    no recipe and are counted separately (parse rate reported).\n  CI: 95%, cluster bootstrap over targets (paired: the same resampled targets\n    for both quantities of a difference), 10,000 draws, seed 20261125.\n  ASTRAL hits: finding 18/22 rule-picked metric (exact canonical match to\n    ASTRAL's predicted set; research/phase18_common.astral_lab).\n  paired hit test: exact McNemar (two-sided binomial on discordant targets).\n"
+}

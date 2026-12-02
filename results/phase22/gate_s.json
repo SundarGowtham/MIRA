@@ -1,0 +1,46 @@
+{
+ "prereg_commit": null,
+ "prereg_blob_sha": "96b1c0416efa5bf0fc722a6c69e2653efcff4e28",
+ "repo_head_at_run": "c7c649d00d9fb90fead80c326b163e1ec4d7f695",
+ "seed": 20261125,
+ "gate": "S",
+ "bar": 0.7,
+ "n_children": 32,
+ "parse_rate": 1.0,
+ "valid_rate": 1.0,
+ "gen0_parse_rate": 0.984375,
+ "median_child_tokens": 5319,
+ "median_child_prompt_tokens": 1756,
+ "clipped_children": 0,
+ "by_target": {
+  "LiZnPO4": {
+   "n": 8,
+   "parsed": 8,
+   "valid": 8,
+   "copies_parent": 5,
+   "selection": "tournament_valid"
+  },
+  "LiMnPO4": {
+   "n": 8,
+   "parsed": 8,
+   "valid": 8,
+   "copies_parent": 5,
+   "selection": "tournament_valid"
+  },
+  "(Ba0.7Ca0.3)TiO3": {
+   "n": 8,
+   "parsed": 8,
+   "valid": 8,
+   "copies_parent": 8,
+   "selection": "tournament_valid"
+  },
+  "(Bi0.90Li0.10)(Sc0.90Ta0.10)O3": {
+   "n": 8,
+   "parsed": 8,
+   "valid": 8,
+   "copies_parent": 8,
+   "selection": "uniform_parsed"
+  }
+ },
+ "pass": true
+}

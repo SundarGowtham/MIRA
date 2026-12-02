@@ -104,6 +104,11 @@ def parse_args():
                    help="GRPO/GDPO only: checkpoints kept on disk. Default 3 "
                         "(every prior run). Phase 20 E1-full sets it high so "
                         "no checkpoint is ever deleted (changes no training math).")
+    p.add_argument("--novelty-bonus", action="store_true",
+                   help="GRPO/GDPO with --scorer ranker only (Phase 22 22C-1): add one reward "
+                        "channel, b = 1/sqrt(1+N) for valid recipes (core/novelty.py). Off by default.")
+    p.add_argument("--novelty-counts-path", default="runs/phase22/novelty_counts.json",
+                   help="Phase 22 22C-1: where the novelty counts are saved at every checkpoint.")
     p.add_argument("--scorer", choices=["validator", "ranker"], default="validator",
                    help="GRPO/GDPO only: validator = Arm A (core/reward.py's "
                         "SynthesisValidator, validity checks). ranker = Arm B "

@@ -1,0 +1,192 @@
+{
+ "prereg_commit": "611e12de136f63ca739526e12aa1a0167e7d79a7",
+ "prereg_blob_sha": "96b1c0416efa5bf0fc722a6c69e2653efcff4e28",
+ "repo_head_at_run": "611e12de136f63ca739526e12aa1a0167e7d79a7",
+ "seed": 20261125,
+ "block": "22B",
+ "pairs": {
+  "arrows3_all": 2059,
+  "arrows3_tie": 1203,
+  "astral_all": 35,
+  "astral_tie": 0
+ },
+ "P_22B_1": {
+  "statement": "On the primary test split, the best of V1-V3 passes (a) agreement > 0.5 with a CI excluding 0.5 and (b) agreement minus the ranker's with a CI above 0.",
+  "testable": false,
+  "result": "UNTESTABLE: the primary test split (ASTRAL tie stratum) has 0 pairs, fewer than 30 (Stage 0 item 3)",
+  "passes": false,
+  "consequence": "22C-2 is skipped (it runs only if P-22B-1 passes)"
+ },
+ "splits": {
+  "primary: train ARROWS3 (all pairs), test ASTRAL tie stratum": {
+   "n_test_pairs": 0,
+   "result": "UNTESTABLE (no test pairs)"
+  },
+  "secondary: train ASTRAL, test ARROWS3 tie stratum": {
+   "n_train_pairs": 35,
+   "n_test_pairs": 1203,
+   "V3_selected_train_agreement": 0.5,
+   "V1": {
+    "agreement": 0.5095594347464671,
+    "ci95": [
+     0.4252136752136752,
+     0.5928030303030303
+    ],
+    "minus_ranker": {
+     "point": -0.007896924355777268,
+     "ci95": [
+      -0.10008445945945946,
+      0.08333333333333333
+     ]
+    }
+   },
+   "V2": {
+    "agreement": 0.49044056525353286,
+    "ci95": [
+     0.3929824561403509,
+     0.5921787709497207
+    ],
+    "minus_ranker": {
+     "point": -0.027015793848711556,
+     "ci95": [
+      -0.18541300527240773,
+      0.1395961369622476
+     ]
+    }
+   },
+   "V3": {
+    "agreement": 0.5,
+    "ci95": [
+     0.5,
+     0.5
+    ],
+    "minus_ranker": {
+     "point": -0.017456359102244412,
+     "ci95": [
+      -0.09130727762803234,
+      0.06103515625
+     ]
+    }
+   },
+   "ranker": {
+    "agreement": 0.5174563591022444,
+    "ci95": [
+     0.43898305084745765,
+     0.5913621262458472
+    ]
+   },
+   "carbonate_free_rule": {
+    "agreement": 0.5,
+    "ci95": [
+     0.5,
+     0.5
+    ]
+   },
+   "best": "V1",
+   "gate_a": false,
+   "gate_b": false
+  },
+  "secondary: leave-one-target-out within ASTRAL": {
+   "V1": {
+    "agreement": 0.4,
+    "ci95": [
+     0.14285714285714285,
+     0.6842105263157895
+    ]
+   },
+   "V2": {
+    "agreement": 0.5142857142857142,
+    "ci95": [
+     0.23529411764705882,
+     0.7916666666666666
+    ]
+   },
+   "ranker": {
+    "agreement": 0.42857142857142855,
+    "ci95": [
+     0.16666666666666666,
+     0.7105263157894737
+    ]
+   },
+   "V3": "not run: V3's program search is one search per training set, not per fold",
+   "n_pairs": 35
+  }
+ },
+ "E_secondary_without_precursor_count_features": {
+  "label": "[E]",
+  "n_train_pairs": 35,
+  "n_test_pairs": 1203,
+  "V1": {
+   "agreement": 0.49625935162094764,
+   "ci95": [
+    0.4147834274952919,
+    0.5752551020408163
+   ],
+   "minus_ranker": {
+    "point": -0.02119700748129677,
+    "ci95": [
+     -0.10972568578553615,
+     0.0675531914893617
+    ]
+   }
+  },
+  "V2": {
+   "agreement": 0.48794679966749793,
+   "ci95": [
+    0.38927943760984185,
+    0.5909090909090909
+   ],
+   "minus_ranker": {
+    "point": -0.02950955943474648,
+    "ci95": [
+     -0.18894331700489853,
+     0.13788968824940048
+    ]
+   }
+  },
+  "ranker": {
+   "agreement": 0.5174563591022444,
+   "ci95": [
+    0.43898305084745765,
+    0.5913621262458472
+   ]
+  },
+  "carbonate_free_rule": {
+   "agreement": 0.5,
+   "ci95": [
+    0.5,
+    0.5
+   ]
+  },
+  "best": "V1",
+  "gate_a": false,
+  "gate_b": false
+ },
+ "features": [
+  "cls_carbonate",
+  "cls_hydroxide",
+  "cls_nitrate",
+  "cls_other",
+  "cls_oxide",
+  "max_T",
+  "n_precursors",
+  "rk_driving_force_margin",
+  "rk_n_precursors",
+  "rk_precursor_decomposition_match",
+  "rk_precursor_instability",
+  "rk_reward",
+  "rk_slice_competing_phases",
+  "rk_temperature_economy",
+  "rk_volatility_risk",
+  "val_amount_accuracy",
+  "val_charge_neutrality",
+  "val_chempot_atmosphere",
+  "val_operation_order",
+  "val_precursors_exist",
+  "val_stoichiometry",
+  "val_target_match",
+  "val_target_stability",
+  "val_temperature_plausible",
+  "val_thermodynamic_favorable"
+ ]
+}

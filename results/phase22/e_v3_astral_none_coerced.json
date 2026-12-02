@@ -1,0 +1,39 @@
+{
+ "prereg_commit": "611e12de136f63ca739526e12aa1a0167e7d79a7",
+ "prereg_blob_sha": "96b1c0416efa5bf0fc722a6c69e2653efcff4e28",
+ "repo_head_at_run": "611e12de136f63ca739526e12aa1a0167e7d79a7",
+ "seed": 20261125,
+ "label": "[E]",
+ "block": "22B",
+ "n_programs_rescored": 129,
+ "n_train_pairs": 35,
+ "n_test_pairs": 1203,
+ "train_agreement_distribution": {
+  "max": 0.5,
+  "n_above_0.5": 0,
+  "median": 0.45714285714285713
+ },
+ "selected": {
+  "round": 1,
+  "idx": 12,
+  "train_agreement": 0.5,
+  "train_exception_rate": 0.0,
+  "source": "def score(f):\n    def get_val(key):\n        val = f.get(key)\n        return val if val is not None else 0\n\n    rk_reward = get_val('rk_reward')\n    rk_driving_force_margin = get_val('rk_driving_force_margin')\n    rk_temperature_economy = get_val"
+ },
+ "test_arrows3_tie": {
+  "agreement": 0.5,
+  "ci95": [
+   0.5,
+   0.5
+  ],
+  "exception_rate": 0.0,
+  "minus_ranker": {
+   "point": -0.017456359102244412,
+   "ci95": [
+    -0.09130727762803234,
+    0.06103515625
+   ]
+  },
+  "ranker_agreement": 0.5174563591022444
+ }
+}
