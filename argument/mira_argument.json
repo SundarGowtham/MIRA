@@ -1179,6 +1179,85 @@
    "q": "Q2",
    "date": "2026-12-03",
    "src": "PHASE22_RESULTS.md P-22C-2"
+  },
+  {
+   "id": "Q8",
+   "type": "question",
+   "label": "Where do new atoms (precursors) come from?",
+   "short": "Where do new atoms come from?",
+   "tiny": "New atoms",
+   "nov": 0.95,
+   "lab": 0.15,
+   "date": "2026-12-04",
+   "claim": "C_vocab"
+  },
+  {
+   "id": "C_vocab",
+   "type": "claim",
+   "label": "Novelty is bounded by the model's atom vocabulary: training sharpens, search recombines, only the environment adds atoms",
+   "tag": "Vocabulary bounds novelty",
+   "role": "candidate",
+   "nov": 0.9,
+   "lab": 0.1
+  },
+  {
+   "id": "D_MP",
+   "type": "dataset",
+   "label": "Materials Project compound list (atom pool)",
+   "lab_truth": false,
+   "unit": "compound",
+   "n_units": 150000,
+   "n_chem": 5000,
+   "quality": 0.8,
+   "src": "validator formula set (data/cache)"
+  },
+  {
+   "id": "M_retrieve",
+   "type": "method",
+   "label": "Search with database-atom mutation"
+  },
+  {
+   "id": "X_atoms",
+   "type": "experiment",
+   "label": "23A: atom vs combination split, Heaps curves",
+   "date": "2026-12-05",
+   "status": "planned",
+   "family": "measure",
+   "hypothetical": {
+    "strength": 0.6,
+    "claims": {
+     "C_vocab": 1
+    }
+   }
+  },
+  {
+   "id": "X_ops",
+   "type": "experiment",
+   "label": "23B: search operators incl. database atoms vs random atoms",
+   "date": "2026-12-07",
+   "status": "planned",
+   "family": "generate",
+   "hypothetical": {
+    "strength": 0.6,
+    "claims": {
+     "C_vocab": 1,
+     "C_outside": 1
+    }
+   }
+  },
+  {
+   "id": "X_xfer",
+   "type": "experiment",
+   "label": "23C: SFT atom transfer to held-out targets",
+   "date": "2026-12-12",
+   "status": "planned",
+   "family": "train-sft",
+   "hypothetical": {
+    "strength": 0.5,
+    "claims": {
+     "C_vocab": -1
+    }
+   }
   }
  ],
  "edges": [
@@ -2494,6 +2573,72 @@
    "t": "C_outside",
    "type": "supports",
    "w": 0.5
+  },
+  {
+   "s": "X_atoms",
+   "t": "Q8",
+   "type": "asks"
+  },
+  {
+   "s": "X_atoms",
+   "t": "D_INT",
+   "type": "uses"
+  },
+  {
+   "s": "X_atoms",
+   "t": "D_ASTRAL",
+   "type": "uses"
+  },
+  {
+   "s": "X_ops",
+   "t": "Q8",
+   "type": "asks"
+  },
+  {
+   "s": "X_ops",
+   "t": "D_ASTRAL",
+   "type": "uses"
+  },
+  {
+   "s": "X_ops",
+   "t": "D_MP",
+   "type": "uses"
+  },
+  {
+   "s": "X_ops",
+   "t": "M_retrieve",
+   "type": "uses"
+  },
+  {
+   "s": "X_ops",
+   "t": "M_search",
+   "type": "uses"
+  },
+  {
+   "s": "X_xfer",
+   "t": "Q8",
+   "type": "asks"
+  },
+  {
+   "s": "X_xfer",
+   "t": "D_ASTRAL",
+   "type": "uses"
+  },
+  {
+   "s": "X_xfer",
+   "t": "M_selfdistill",
+   "type": "uses"
+  },
+  {
+   "s": "C_vocab",
+   "t": "A_ref",
+   "type": "assumes"
+  },
+  {
+   "s": "R_22D",
+   "t": "Q8",
+   "type": "motivates",
+   "note": "14 of 18 unseen ASTRAL sets need alkali metaphosphates"
   }
  ]
 }

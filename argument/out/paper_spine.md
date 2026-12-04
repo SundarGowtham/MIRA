@@ -68,6 +68,10 @@ Evidence for: Phase 19: RL written later (19E-1 holds) [PHASE19_RESULTS.md] (w=0
 Evidence against: Phase 18: 18A-1, 18B-1, 18C-1 fail [PHASE18_RESULTS.md] (w=0.13)
 Caveats (bugs touching this evidence): Every SFT before Phase 20 truncated (2026-11-16)
 
+### - Novelty is bounded by the model's atom vocabulary: training sharpens, search recombines, only the environment adds atoms
+Credence 0.42 (contested).
+Limits (assumptions): Absent from a 200-sample reference = cannot write
+
 ### - Learned judges do not beat hand-built ones
 Credence 0.10 (not defensible).
 Evidence for: 22B: every judge at chance (0.49-0.52) [PHASE22_RESULTS.md] (w=0.06)
