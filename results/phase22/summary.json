@@ -1,0 +1,91 @@
+{
+ "prereg_commit": "611e12de136f63ca739526e12aa1a0167e7d79a7",
+ "prereg_blob_sha": "96b1c0416efa5bf0fc722a6c69e2653efcff4e28",
+ "repo_head_at_run": "a6efecd7785787b318c76c547c823c28141e1a38",
+ "seed": 20261125,
+ "P_22A_1": {
+  "statement": "New-recipe share of all 80 calls in 22A-F minus the same share for the budget-matched floor has a CI entirely above 0 on the held-out targets.",
+  "point": 0.07226841449160426,
+  "share_a": 0.09203252032520325,
+  "share_b": 0.01976410583359898,
+  "ci95": [
+   0.04496203170310849,
+   0.10151313176266541
+  ],
+  "n_targets": 40,
+  "holds": true
+ },
+ "P_22A_2": {
+  "statement": "22A-F's n32 set (children of generations 5-8) ASTRAL hits do not differ from Base's existing n32 hits (paired exact McNemar, p >= 0.05).",
+  "hits_22A_F": "9/35",
+  "hits_base": "7/35 (base_reference_astral, resampling_rate group)",
+  "a_only": 4,
+  "b_only": 2,
+  "p": 0.6875,
+  "holds": true
+ },
+ "P_22B_1": {
+  "statement": "On the primary test split, the best of V1-V3 passes (a) agreement > 0.5 with a CI excluding 0.5 and (b) agreement minus the ranker's with a CI above 0.",
+  "testable": false,
+  "result": "UNTESTABLE: the primary test split (ASTRAL tie stratum) has 0 pairs, fewer than 30 (Stage 0 item 3)",
+  "passes": false,
+  "consequence": "22C-2 is skipped (it runs only if P-22B-1 passes)"
+ },
+ "P_22D_1": {
+  "statement": "At least 18 of the 35 ASTRAL-picked sets appear at least once in the 1,024 samples.",
+  "n_seen": 17,
+  "n_targets": 35,
+  "holds": false
+ },
+ "P_22D_2": {
+  "statement": "Frequency in Base's samples as a verifier: agreement with the lab ordering on tie-stratum pairs > 0.5 with a CI excluding 0.5.",
+  "astral": {
+   "tie_pairs": 0,
+   "result": "UNTESTABLE (0 ASTRAL tie-stratum pairs)"
+  },
+  "arrows3": {
+   "targets_in_base_reference": [],
+   "result": "UNTESTABLE (no ARROWS3 target is in Base's 232-sample reference)"
+  },
+  "holds": null
+ },
+ "P_22C_1": {
+  "statement": "At step 300, the new-recipe rate against sft-rssft-full's floor (P-20-2 procedure) does not exceed the floor on held-out targets.",
+  "point": 0.10126582278481013,
+  "ci95": [
+   0.05185185185185185,
+   0.14835164835164835
+  ],
+  "floor_point": 0.16091954022988506,
+  "floor_ci95": [
+   0.09815950920245399,
+   0.22099447513812154
+  ],
+  "exceeds_floor": false,
+  "e1_full_same_checkpoint": {
+   "point": 0.14666666666666667,
+   "ci95": [
+    0.07633587786259542,
+    0.20540540540540542
+   ],
+   "floor_point": 0.16091954022988506,
+   "floor_ci95": [
+    0.09815950920245399,
+    0.22099447513812154
+   ],
+   "point_above_floor": false,
+   "intervals_overlap": true,
+   "exceeds_floor": false
+  },
+  "holds": true
+ },
+ "P_22C_2": {
+  "statement": "ASTRAL hits at step 300 do not differ from sft-rssft-full's (paired McNemar, p >= 0.05).",
+  "hits_step300": "11/35",
+  "hits_sft_rssft_full": "6/35",
+  "a_only": 6,
+  "b_only": 1,
+  "p": 0.125,
+  "holds": true
+ }
+}

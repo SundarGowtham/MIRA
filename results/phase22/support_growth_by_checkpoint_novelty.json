@@ -1,0 +1,117 @@
+{
+ "reading_rule": "flat/falling = no trend; rising AND clearing the floor = real trend",
+ "rssft_floor_reference": {
+  "astral_pct": 10.5,
+  "heldout_pct": 11.7
+ },
+ "by_checkpoint": {
+  "sft_rssft_full": {
+   "heldout": {
+    "n_targets": 40,
+    "point": 0.16091954022988506,
+    "ci95": [
+     0.09815950920245399,
+     0.22099447513812154
+    ],
+    "n_boot_valid": 10000
+   },
+   "astral": {
+    "n_targets": 35,
+    "point": 0.0861244019138756,
+    "ci95": [
+     0.043478260869565216,
+     0.13063063063063063
+    ],
+    "n_boot_valid": 10000
+   },
+   "hits_and_carbonate": {
+    "predicted_hits_clean": "8/22",
+    "predicted_hits_full": "10/35",
+    "carbonate_share_full_35": 0.7812,
+    "bare_oxide_share_full_35": 0.1115,
+    "enriched_file": "/users/gsundar/projects/MIRA/results/astral_gen_n32_sft_rssft_full_trajectory.json"
+   }
+  },
+  "novelty_ckpt100": {
+   "heldout": {
+    "n_targets": 40,
+    "point": 0.09937888198757763,
+    "ci95": [
+     0.05343511450381679,
+     0.1464968152866242
+    ],
+    "n_boot_valid": 10000
+   },
+   "astral": {
+    "n_targets": 35,
+    "point": 0.07853403141361257,
+    "ci95": [
+     0.04020100502512563,
+     0.12264150943396226
+    ],
+    "n_boot_valid": 10000
+   },
+   "hits_and_carbonate": {
+    "predicted_hits_clean": "6/22",
+    "predicted_hits_full": "8/35",
+    "carbonate_share_full_35": 0.711,
+    "bare_oxide_share_full_35": 0.1856,
+    "enriched_file": "/users/gsundar/projects/MIRA/results/astral_gen_n32_novelty_ckpt100_trajectory.json"
+   }
+  },
+  "novelty_ckpt200": {
+   "heldout": {
+    "n_targets": 40,
+    "point": 0.12582781456953643,
+    "ci95": [
+     0.04878048780487805,
+     0.21176470588235294
+    ],
+    "n_boot_valid": 10000
+   },
+   "astral": {
+    "n_targets": 35,
+    "point": 0.11979166666666667,
+    "ci95": [
+     0.08173076923076923,
+     0.16111111111111112
+    ],
+    "n_boot_valid": 10000
+   },
+   "hits_and_carbonate": {
+    "predicted_hits_clean": "6/22",
+    "predicted_hits_full": "7/35",
+    "carbonate_share_full_35": 0.6478,
+    "bare_oxide_share_full_35": 0.2306,
+    "enriched_file": "/users/gsundar/projects/MIRA/results/astral_gen_n32_novelty_ckpt200_trajectory.json"
+   }
+  },
+  "novelty_ckpt300": {
+   "heldout": {
+    "n_targets": 40,
+    "point": 0.10126582278481013,
+    "ci95": [
+     0.05185185185185185,
+     0.14835164835164835
+    ],
+    "n_boot_valid": 10000
+   },
+   "astral": {
+    "n_targets": 35,
+    "point": 0.10628019323671498,
+    "ci95": [
+     0.06451612903225806,
+     0.14814814814814814
+    ],
+    "n_boot_valid": 10000
+   },
+   "hits_and_carbonate": {
+    "predicted_hits_clean": "9/22",
+    "predicted_hits_full": "11/35",
+    "carbonate_share_full_35": 0.654,
+    "bare_oxide_share_full_35": 0.198,
+    "enriched_file": "/users/gsundar/projects/MIRA/results/astral_gen_n32_novelty_ckpt300_trajectory.json"
+   }
+  }
+ }
+}
