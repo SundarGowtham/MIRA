@@ -1,0 +1,81 @@
+# Paper spine generated from the argument object
+
+Each section is a claim. Height in the 3D view = credence. Evidence is sorted by effective weight
+(strength x data quality x validity after bugs). Edit the JSON, rerun, and this outline changes.
+
+##  Innovation = new x better; MIRA measures both halves
+Credence 0.06 (not defensible).
+Limits (assumptions): 'Better' is a single scalar
+
+### 1. NEW: the model only reweights; new recipes come from outside
+Credence 0.37 (not defensible).
+
+#### 1.1. RL reweights inside base support; adds no recipes
+Credence 0.66 (defensible).
+Evidence for: RL paid to explore: new recipes 10.1% vs floor 16.1% [PHASE22_RESULTS.md P-22C-1] (w=0.45); Yue et al.: RLVR sharpens [arXiv 2504.13837] (w=0.40); pass@k: +1.0 pt, bar 5 (sharpening) [finding 4; DECISIONS row 1] (w=0.31); New-recipe rate flat over checkpoints [finding 33] (w=0.23); E1: richer reward still only reweights [finding 30] (w=0.22); Invisible Leash [arXiv 2507.14843] (w=0.20); GDPO redistributes inside RS-SFT support [finding 26] (w=0.15); ~2 sets per group; temperature no lever [finding 2] (w=0.12)
+Evidence against: ProRL: expansion at long scale [ProRL] (w=0.30); Phase 12: hits 10 -> 14/35 [finding 22] (w=0.09); 'RL reaches unreachable recipes' (withdrawn) [finding 34] (w=0.00)
+Limits (assumptions): 300 steps, QLoRA, 8B is representative; Absent from a 200-sample reference = cannot write
+Caveats (bugs touching this evidence): HF T=1.0 vs vLLM T=0.9 samples mixed (2026-11-17); Probability tail biased up to ~1.7M x (2026-10-28); Every SFT before Phase 20 truncated (2026-11-16)
+
+#### 1.2. SFT on own samples adds no support
+Credence 0.71 (defensible).
+Evidence for: Phase 20: full SFT adds no support (P-20-1 fails) [PHASE20_RESULTS.md] (w=0.52)
+Evidence against: E3: self-distillation adds recipes (old) [finding 31] (w=0.08)
+Caveats (bugs touching this evidence): HF T=1.0 vs vLLM T=0.9 samples mixed (2026-11-17); Every SFT before Phase 20 truncated (2026-11-16)
+
+#### 1.3. New support must come from outside the model
+Credence 0.79 (defensible).
+Evidence for: Search adds +7.2 pts new recipes, hits flat [PHASE22_RESULTS.md P-22A-1/2] (w=0.45); Phase 20 headline: support from outside [claude/PHASE20_STATUS.md] (w=0.33); RL paid to explore: new recipes 10.1% vs floor 16.1% [PHASE22_RESULTS.md P-22C-1] (w=0.33); Base n=1,024: 17/35 sets (bar 18) [PHASE22_RESULTS.md P-22D-1] (w=0.18)
+Limits (assumptions): Absent from a 200-sample reference = cannot write
+
+### 2. BETTER: no available judge agrees with the lab
+Credence 0.17 (not defensible).
+
+#### 2.1. No judge beats a carbonate heuristic on lab data
+Credence 0.48 (contested).
+Evidence for: ARROWS3: no judge beats 'avoid carbonates' [finding 27] (w=0.46); 22B: every judge at chance (0.49-0.52) [PHASE22_RESULTS.md] (w=0.06); Ranker v2 gate: 21/35, bar 24 [finding 19; DECISIONS row 6] (w=0.05); Comparator: zero power on ASTRAL pairs [finding 23] (w=0.02)
+Evidence against: Tie stratum: only 5-ch checker beats chance (0.584) [finding 34] (w=0.24)
+Limits (assumptions): Judges must be scored on whole recipes; Compare routes at the same temperature
+Caveats (bugs touching this evidence): 22B design: empty tie stratum, confounded training (2026-12-02); Comparator C7 scale: 99.99% of margins (2026-09-19); ASTRAL label = precursor class (confound) (2026-09-19)
+
+#### 2.2. RL optimizes a correct but wrong construct
+Credence 0.71 (defensible).
+Evidence for: Carbonate shift real, wrong construct [finding 24] (w=0.20); Policy shift is class-based, yield-blind [finding 28] (w=0.17); Ammonium avoidance is a solver bug [finding 25] (w=0.07)
+Caveats (bugs touching this evidence): Every SFT before Phase 20 truncated (2026-11-16)
+
+#### 2.3. Public lab data is too small to judge a judge
+Credence 0.52 (contested).
+Evidence for: Altrove: temperature carries rankings [arXiv 2611.22623] (w=0.30); A-Lab correction: noisy XRD labels [Nature 2026] (w=0.30); Tie stratum: only 5-ch checker beats chance (0.584) [finding 34] (w=0.18); Comparator: zero power on ASTRAL pairs [finding 23] (w=0.09); 22B: every judge at chance (0.49-0.52) [PHASE22_RESULTS.md] (w=0.07)
+Limits (assumptions): Public lab data only; Judges must be scored on whole recipes
+Caveats (bugs touching this evidence): 22B design: empty tie stratum, confounded training (2026-12-02); Comparator C7 scale: 99.99% of margins (2026-09-19)
+
+## Outside the spine (candidates, side results)
+
+### - Corpus SFT trades away base capabilities
+Credence 0.68 (defensible).
+Evidence for: SFT redistributes capability by stratum [finding 10] (w=0.16); Corpus SFT destroys a base capability [finding 16] (w=0.15); RS-SFT retains base hits (10/35) [finding 18; DECISIONS row 8] (w=0.07)
+Caveats (bugs touching this evidence): Every SFT before Phase 20 truncated (2026-11-16)
+
+### - Reward capacity was not the limit on new recipes
+Credence 0.67 (defensible).
+Evidence for: Ranker capacity 46.3% [finding 32] (w=0.32); E1: richer reward still only reweights [finding 30] (w=0.12)
+Evidence against: Reward capacity 14% [CLAUDE.md finding 1] (w=0.08)
+Caveats (bugs touching this evidence): HF T=1.0 vs vLLM T=0.9 samples mixed (2026-11-17); Every SFT before Phase 20 truncated (2026-11-16)
+
+### - SFT and RL write different update signatures
+Credence 0.67 (defensible).
+Evidence for: Phase 19: RL written later (19E-1 holds) [PHASE19_RESULTS.md] (w=0.26); SFT and RL leave different signatures [finding 34] (w=0.22)
+Evidence against: Phase 18: 18A-1, 18B-1, 18C-1 fail [PHASE18_RESULTS.md] (w=0.13)
+Caveats (bugs touching this evidence): Every SFT before Phase 20 truncated (2026-11-16)
+
+### - Learned judges do not beat hand-built ones
+Credence 0.10 (not defensible).
+Evidence for: 22B: every judge at chance (0.49-0.52) [PHASE22_RESULTS.md] (w=0.06)
+Evidence against: ARROWS3: data-updated physics judge finds routes [Nat. Commun. 2023] (w=0.50); Walters 2026: learned model beats Tammann [arXiv 2611.23527] (w=0.50)
+Limits (assumptions): Judges must be scored on whole recipes
+Caveats (bugs touching this evidence): 22B design: empty tie stratum, confounded training (2026-12-02)
+
+### - The judge, not generation, is the bottleneck
+Credence 0.10 (not defensible).
+Evidence for: Math discovery works with exact verifiers [Lean-certified proof, Nov 2026] (w=0.40); Hardening: capacity 17.7%, bar 40% [finding 9; DECISIONS row 2] (w=0.20); Low-T objective: 23.8%, just under bar [finding 15; DECISIONS row 3] (w=0.12)
+Caveats (bugs touching this evidence): Every SFT before Phase 20 truncated (2026-11-16)

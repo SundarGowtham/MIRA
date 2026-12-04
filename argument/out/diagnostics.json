@@ -1,0 +1,1308 @@
+{
+ "credence": {
+  "C_outside": 0.789,
+  "C_sft_noadd": 0.708,
+  "C_wrong": 0.706,
+  "C_sft_trade": 0.683,
+  "C_cap": 0.674,
+  "C_sig": 0.668,
+  "C_reweight": 0.657,
+  "C_data_limit": 0.521,
+  "C_nojudge": 0.475,
+  "C_new": 0.367,
+  "C_better": 0.175,
+  "C_learned_vs_hand": 0.099,
+  "C_bottleneck": 0.095,
+  "C_root": 0.058
+ },
+ "headline": [
+  "C_root",
+  "C_new",
+  "C_reweight",
+  "C_outside",
+  "C_better",
+  "C_bottleneck"
+ ],
+ "leverage_top": [
+  {
+   "param": "risk",
+   "name": "risk of A_ref",
+   "ref": [
+    "A_ref"
+   ],
+   "value": 0.15,
+   "d_headline": -2.701960088021817,
+   "d_root": -0.13596772823161046
+  },
+  {
+   "param": "risk",
+   "name": "risk of A_scale",
+   "ref": [
+    "A_scale"
+   ],
+   "value": 0.2,
+   "d_headline": -1.3530867382546514,
+   "d_root": -0.07223285562304306
+  },
+  {
+   "param": "risk",
+   "name": "risk of A_whole",
+   "ref": [
+    "A_whole"
+   ],
+   "value": 0.25,
+   "d_headline": -0.8738614897803414,
+   "d_root": -0.15409675866249187
+  },
+  {
+   "param": "q",
+   "name": "quality of D_INT",
+   "ref": [
+    "D_INT"
+   ],
+   "value": 0.5,
+   "d_headline": 0.7755929445743546,
+   "d_root": 0.04958776563354835
+  },
+  {
+   "param": "risk",
+   "name": "risk of A_public",
+   "ref": [
+    "A_public"
+   ],
+   "value": 0.2,
+   "d_headline": -0.40962257333453495,
+   "d_root": -0.07223285562304305
+  },
+  {
+   "param": "risk",
+   "name": "risk of A_sameT",
+   "ref": [
+    "A_sameT"
+   ],
+   "value": 0.05,
+   "d_headline": -0.3449453249132927,
+   "d_root": -0.060827667893088896
+  },
+  {
+   "param": "q",
+   "name": "quality of D_ASTRAL",
+   "ref": [
+    "D_ASTRAL"
+   ],
+   "value": 0.55,
+   "d_headline": 0.20988164766896455,
+   "d_root": 0.023823980815465846
+  },
+  {
+   "param": "q",
+   "name": "quality of D_ARROWS3",
+   "ref": [
+    "D_ARROWS3"
+   ],
+   "value": 0.7,
+   "d_headline": 0.1851219145444238,
+   "d_root": 0.03264440340065923
+  },
+  {
+   "param": "w",
+   "name": "R_20a -sup-> C_sft_noadd",
+   "ref": [
+    "R_20a",
+    "C_sft_noadd"
+   ],
+   "value": 0.8,
+   "d_headline": 0.16151689130014216,
+   "d_root": 0.021961933820080142
+  },
+  {
+   "param": "w",
+   "name": "R_F34c -att-> C_nojudge",
+   "ref": [
+    "R_F34c",
+    "C_nojudge"
+   ],
+   "value": 0.4,
+   "d_headline": -0.13338063257580457,
+   "d_root": -0.023520344343645014
+  },
+  {
+   "param": "w",
+   "name": "R_F27 -sup-> C_nojudge",
+   "ref": [
+    "R_F27",
+    "C_nojudge"
+   ],
+   "value": 0.8,
+   "d_headline": 0.12482367382097145,
+   "d_root": 0.022011410006167957
+  },
+  {
+   "param": "q",
+   "name": "quality of D_LEE",
+   "ref": [
+    "D_LEE"
+   ],
+   "value": 0.2,
+   "d_headline": 0.11472057207859017,
+   "d_root": 0.017823770478556385
+  },
+  {
+   "param": "w",
+   "name": "R_20h -sup-> C_outside",
+   "ref": [
+    "R_20h",
+    "C_outside"
+   ],
+   "value": 0.5,
+   "d_headline": 0.1128816531894666,
+   "d_root": 0.0053722855700914065
+  },
+  {
+   "param": "w",
+   "name": "R_22A -sup-> C_outside",
+   "ref": [
+    "R_22A",
+    "C_outside"
+   ],
+   "value": 0.7,
+   "d_headline": 0.1128816531894666,
+   "d_root": 0.0053722855700914065
+  },
+  {
+   "param": "w",
+   "name": "R_22C -sup-> C_outside",
+   "ref": [
+    "R_22C",
+    "C_outside"
+   ],
+   "value": 0.5,
+   "d_headline": 0.1128816531894666,
+   "d_root": 0.0053722855700914065
+  },
+  {
+   "param": "w",
+   "name": "L_altrove -sup-> C_data_limit",
+   "ref": [
+    "L_altrove",
+    "C_data_limit"
+   ],
+   "value": 0.3,
+   "d_headline": 0.0860564023358715,
+   "d_root": 0.015175188307527376
+  },
+  {
+   "param": "w",
+   "name": "L_alab -sup-> C_data_limit",
+   "ref": [
+    "L_alab",
+    "C_data_limit"
+   ],
+   "value": 0.3,
+   "d_headline": 0.0860564023358715,
+   "d_root": 0.015175188307527376
+  },
+  {
+   "param": "w",
+   "name": "R_22D -sup-> C_outside",
+   "ref": [
+    "R_22D",
+    "C_outside"
+   ],
+   "value": 0.4,
+   "d_headline": 0.0767730537652169,
+   "d_root": 0.0036537980908416864
+  },
+  {
+   "param": "taint",
+   "name": "taint by B_conf",
+   "ref": [
+    "B_conf"
+   ],
+   "value": 0.6,
+   "d_headline": -0.07216104991522082,
+   "d_root": -0.012724881487125542
+  },
+  {
+   "param": "w",
+   "name": "L_yue -sup-> C_reweight",
+   "ref": [
+    "L_yue",
+    "C_reweight"
+   ],
+   "value": 0.4,
+   "d_headline": 0.07167914619580039,
+   "d_root": 0.003826502227804572
+  },
+  {
+   "param": "w",
+   "name": "L_leash -sup-> C_reweight",
+   "ref": [
+    "L_leash",
+    "C_reweight"
+   ],
+   "value": 0.2,
+   "d_headline": 0.07167914619580039,
+   "d_root": 0.003826502227804572
+  },
+  {
+   "param": "w",
+   "name": "L_prorl -att-> C_reweight",
+   "ref": [
+    "L_prorl",
+    "C_reweight"
+   ],
+   "value": 0.3,
+   "d_headline": -0.07167914619580039,
+   "d_root": -0.003826502227804572
+  },
+  {
+   "param": "w",
+   "name": "R_F25 -sup-> C_wrong",
+   "ref": [
+    "R_F25",
+    "C_wrong"
+   ],
+   "value": 0.2,
+   "d_headline": 0.06761562038358787,
+   "d_root": 0.011923340320996944
+  },
+  {
+   "param": "w",
+   "name": "R_F28 -sup-> C_wrong",
+   "ref": [
+    "R_F28",
+    "C_wrong"
+   ],
+   "value": 0.5,
+   "d_headline": 0.06606263052601052,
+   "d_root": 0.011649486047651465
+  },
+  {
+   "param": "risk",
+   "name": "risk of A_scalar",
+   "ref": [
+    "A_scalar"
+   ],
+   "value": 0.1,
+   "d_headline": -0.06420698277603827,
+   "d_root": -0.06420698277603827
+  }
+ ],
+ "revisits": {
+  "Q1": [
+   {
+    "x": "X_tsweep",
+    "label": "Temperature sweep",
+    "date": "2026-08-15",
+    "status": "done",
+    "scale": 1.11,
+    "verdicts": [
+     "finding"
+    ],
+    "class": "first"
+   },
+   {
+    "x": "X_p18",
+    "label": "Phase 18 transport, judge locus, low rank",
+    "date": "2026-11-15",
+    "status": "done",
+    "scale": 1.11,
+    "verdicts": [],
+    "class": "circle"
+   },
+   {
+    "x": "X_p20",
+    "label": "Phase 20 full-sequence retrain",
+    "date": "2026-11-24",
+    "status": "done",
+    "scale": 1.11,
+    "verdicts": [
+     "finding"
+    ],
+    "class": "repair"
+   }
+  ],
+  "Q1a": [
+   {
+    "x": "X_passk",
+    "label": "pass@k n=200",
+    "date": "2026-08-23",
+    "status": "done",
+    "scale": 1.11,
+    "verdicts": [
+     "fail"
+    ],
+    "class": "first"
+   },
+   {
+    "x": "X_p12",
+    "label": "Phase 12 GDPO from RS-SFT",
+    "date": "2026-09-19",
+    "status": "done",
+    "scale": 2.37,
+    "verdicts": [
+     "pass"
+    ],
+    "class": "spiral"
+   },
+   {
+    "x": "X_E1",
+    "label": "Phase 16 E1 (ranker as reward)",
+    "date": "2026-10-14",
+    "status": "done",
+    "scale": 2.37,
+    "verdicts": [
+     "finding"
+    ],
+    "class": "tight"
+   },
+   {
+    "x": "X_ckpt",
+    "label": "New recipes by checkpoint",
+    "date": "2026-10-15",
+    "status": "done",
+    "scale": 1.11,
+    "verdicts": [
+     "finding"
+    ],
+    "class": "circle"
+   }
+  ],
+  "Q1b": [
+   {
+    "x": "X_strat",
+    "label": "pass@1 by stratum",
+    "date": "2026-08-23",
+    "status": "done",
+    "scale": 1.11,
+    "verdicts": [
+     "finding"
+    ],
+    "class": "first"
+   },
+   {
+    "x": "X_astral3",
+    "label": "3-model ASTRAL n=32",
+    "date": "2026-09-03",
+    "status": "done",
+    "scale": 2.37,
+    "verdicts": [
+     "finding"
+    ],
+    "class": "spiral"
+   },
+   {
+    "x": "X_rssft",
+    "label": "Phase 11 RS-SFT from base",
+    "date": "2026-09-06",
+    "status": "done",
+    "scale": 2.37,
+    "verdicts": [
+     "pass"
+    ],
+    "class": "tight"
+   },
+   {
+    "x": "X_E3",
+    "label": "Phase 16 E3/E3c self-distillation",
+    "date": "2026-10-15",
+    "status": "done",
+    "scale": 1.11,
+    "verdicts": [
+     "pass"
+    ],
+    "class": "tight"
+   },
+   {
+    "x": "X_p20",
+    "label": "Phase 20 full-sequence retrain",
+    "date": "2026-11-24",
+    "status": "done",
+    "scale": 1.11,
+    "verdicts": [
+     "fail"
+    ],
+    "class": "repair"
+   }
+  ],
+  "Q2": [
+   {
+    "x": "X_22A",
+    "label": "22A Base as search operator",
+    "date": "2026-11-27",
+    "status": "done",
+    "scale": 1.11,
+    "verdicts": [
+     "pass"
+    ],
+    "class": "first"
+   },
+   {
+    "x": "X_22D",
+    "label": "22D Base at n=1,024",
+    "date": "2026-11-28",
+    "status": "done",
+    "scale": 2.37,
+    "verdicts": [
+     "fail"
+    ],
+    "class": "spiral"
+   },
+   {
+    "x": "X_22C",
+    "label": "22C-1 RL with novelty bonus",
+    "date": "2026-12-03",
+    "status": "done",
+    "scale": 1.11,
+    "verdicts": [
+     "pass",
+     "finding"
+    ],
+    "class": "tight"
+   }
+  ],
+  "Q3": [
+   {
+    "x": "X_rgate",
+    "label": "Ranker v2 ASTRAL gate",
+    "date": "2026-09-06",
+    "status": "done",
+    "scale": 1.99,
+    "verdicts": [
+     "fail"
+    ],
+    "class": "first"
+   },
+   {
+    "x": "X_p13",
+    "label": "Phase 13 learned comparator",
+    "date": "2026-09-19",
+    "status": "done",
+    "scale": 1.99,
+    "verdicts": [
+     "untestable"
+    ],
+    "class": "circle"
+   },
+   {
+    "x": "X_p15a",
+    "label": "Phase 15 ARROWS3 judge gates",
+    "date": "2026-09-24",
+    "status": "done",
+    "scale": 2.03,
+    "verdicts": [
+     "fail"
+    ],
+    "class": "shift"
+   },
+   {
+    "x": "X_p17",
+    "label": "Phase 17 reward audit + signatures",
+    "date": "2026-10-28",
+    "status": "done",
+    "scale": 2.03,
+    "verdicts": [
+     "mixed"
+    ],
+    "class": "tight"
+   },
+   {
+    "x": "X_22B",
+    "label": "22B learned and program judges",
+    "date": "2026-11-28",
+    "status": "done",
+    "scale": 2.63,
+    "verdicts": [
+     "fail"
+    ],
+    "class": "circle"
+   },
+   {
+    "x": "X_redo",
+    "label": "Candidate: redo 22B on same data",
+    "date": "2026-12-05",
+    "status": "planned",
+    "scale": 2.63,
+    "verdicts": [],
+    "class": "repair (predicted)"
+   },
+   {
+    "x": "X_tie10",
+    "label": "Candidate: re-score 22B with 10 wt% tie band",
+    "date": "2026-12-05",
+    "status": "planned",
+    "scale": 2.03,
+    "verdicts": [],
+    "class": "circle (predicted)"
+   },
+   {
+    "x": "X_A",
+    "label": "Path A: pair judges on Precursor Genome",
+    "date": "2026-12-10",
+    "status": "planned",
+    "scale": 3.73,
+    "verdicts": [],
+    "class": "spiral (predicted)"
+   },
+   {
+    "x": "X_B",
+    "label": "Path B: pooled ~95 targets",
+    "date": "2026-12-20",
+    "status": "planned",
+    "scale": 3.35,
+    "verdicts": [],
+    "class": "spiral (predicted)"
+   },
+   {
+    "x": "X_C",
+    "label": "Path C: new robot runs",
+    "date": "2027-02-01",
+    "status": "planned",
+    "scale": 2.21,
+    "verdicts": [],
+    "class": "shift (predicted)"
+   }
+  ],
+  "Q4": [
+   {
+    "x": "X_capacity",
+    "label": "Reward geometry D1-D5",
+    "date": "2026-08-10",
+    "status": "done",
+    "scale": 1.11,
+    "verdicts": [
+     "finding"
+    ],
+    "class": "first"
+   },
+   {
+    "x": "X_hard",
+    "label": "Hardening probe",
+    "date": "2026-08-25",
+    "status": "done",
+    "scale": 1.11,
+    "verdicts": [
+     "fail"
+    ],
+    "class": "tight"
+   },
+   {
+    "x": "X_lowT",
+    "label": "Low-temperature objective probe",
+    "date": "2026-08-27",
+    "status": "done",
+    "scale": 1.11,
+    "verdicts": [
+     "fail"
+    ],
+    "class": "circle"
+   },
+   {
+    "x": "X_rcap",
+    "label": "Ranker capacity",
+    "date": "2026-10-15",
+    "status": "done",
+    "scale": 1.11,
+    "verdicts": [
+     "finding"
+    ],
+    "class": "tight"
+   }
+  ],
+  "Q5": [
+   {
+    "x": "X_p15d",
+    "label": "Phase 15 distributional + Lee",
+    "date": "2026-09-24",
+    "status": "done",
+    "scale": 6.06,
+    "verdicts": [
+     "finding",
+     "finding"
+    ],
+    "class": "first"
+   },
+   {
+    "x": "X_p15t",
+    "label": "Phase 15 teacher-forcing dose",
+    "date": "2026-09-24",
+    "status": "done",
+    "scale": 2.03,
+    "verdicts": [
+     "finding"
+    ],
+    "class": "shift"
+   }
+  ],
+  "Q6": [
+   {
+    "x": "X_p17",
+    "label": "Phase 17 reward audit + signatures",
+    "date": "2026-10-28",
+    "status": "done",
+    "scale": 2.03,
+    "verdicts": [
+     "pass"
+    ],
+    "class": "first"
+   },
+   {
+    "x": "X_p18",
+    "label": "Phase 18 transport, judge locus, low rank",
+    "date": "2026-11-15",
+    "status": "done",
+    "scale": 1.11,
+    "verdicts": [
+     "fail"
+    ],
+    "class": "tight"
+   },
+   {
+    "x": "X_p19",
+    "label": "Phase 19 where written, coupling",
+    "date": "2026-11-16",
+    "status": "done",
+    "scale": 1.11,
+    "verdicts": [
+     "mixed"
+    ],
+    "class": "circle"
+   }
+  ],
+  "Q7": [
+   {
+    "x": "X_closed",
+    "label": "Closed-book probe",
+    "date": "2026-08-14",
+    "status": "done",
+    "scale": 1.11,
+    "verdicts": [
+     "finding"
+    ],
+    "class": "first"
+   }
+  ]
+ },
+ "flags": {
+  "reproposed_after_cancel": [
+   {
+    "planned": "X_A",
+    "cancelled": "X_p15pg",
+    "cancelled_on": "2026-09-24",
+    "note": "cancelled before any data was downloaded; no reason recorded (PHASE15_SUMMARY.md)"
+   }
+  ],
+  "known_confound_reuse": [
+   {
+    "experiment": "X_22B",
+    "status": "done",
+    "dataset": "D_ASTRAL",
+    "known_since": "2026-09-19",
+    "bug": "B_conf"
+   },
+   {
+    "experiment": "X_redo",
+    "status": "planned",
+    "dataset": "D_ASTRAL",
+    "known_since": "2026-09-19",
+    "bug": "B_conf"
+   },
+   {
+    "experiment": "X_B",
+    "status": "planned",
+    "dataset": "D_ASTRAL",
+    "known_since": "2026-09-19",
+    "bug": "B_conf"
+   }
+  ],
+  "restated_claims": [
+   {
+    "claim": "C_bottleneck",
+    "label": "The judge, not generation, is the bottleneck",
+    "first_stated": "2026-08-25",
+    "first_src": "CLAUDE.md Central diagnosis (after finding 9)",
+    "restated": [
+     {
+      "date": "2026-11-30",
+      "by": "Claude, innovation reframe"
+     }
+    ]
+   }
+  ],
+  "recurring_bug_classes": [
+   {
+    "class": "truncation",
+    "count": 2,
+    "bugs": [
+     [
+      "2026-07-21",
+      "B_trunc1",
+      "v3 SFT trained on 100%-truncated sequences"
+     ],
+     [
+      "2026-11-16",
+      "B_trunc2",
+      "Every SFT before Phase 20 truncated"
+     ]
+    ]
+   },
+   {
+    "class": "estimator",
+    "count": 3,
+    "bugs": [
+     [
+      "2026-09-10",
+      "B_kl",
+      "KL estimator blowup"
+     ],
+     [
+      "2026-09-19",
+      "B_c7",
+      "Comparator C7 scale: 99.99% of margins"
+     ],
+     [
+      "2026-10-28",
+      "B_tail",
+      "Probability tail biased up to ~1.7M x"
+     ]
+    ]
+   }
+  ],
+  "unrepaired_cracks": [
+   {
+    "bug": "B_conf",
+    "label": "ASTRAL label = precursor class (confound)",
+    "date": "2026-09-19",
+    "cracks": [
+     "R_F19"
+    ],
+    "taints": {
+     "D_ASTRAL": [
+      "Q3"
+     ]
+    }
+   },
+   {
+    "bug": "B_22B",
+    "label": "22B design: empty tie stratum, confounded training",
+    "date": "2026-12-02",
+    "cracks": [
+     "R_22B"
+    ],
+    "taints": null
+   }
+  ]
+ },
+ "topology": {
+  "question_loops": {
+   "Q2": 1,
+   "Q3": 4
+  },
+  "loop_examples": {
+   "Q2": [
+    [
+     "Q2",
+     "X_22D",
+     "R_22D"
+    ]
+   ],
+   "Q3": [
+    [
+     "X_p17",
+     "R_F34c",
+     "Q3"
+    ],
+    [
+     "R_22B",
+     "Q3",
+     "X_22B"
+    ],
+    [
+     "X_p15a",
+     "R_F27",
+     "Q3"
+    ],
+    [
+     "R_F23",
+     "Q3",
+     "X_p13"
+    ]
+   ]
+  },
+  "betti0": 1,
+  "betti1_cycle_rank": 116,
+  "n_nodes": 133,
+  "n_edges": 248
+ },
+ "swings": [
+  {
+   "x": "X_A",
+   "label": "Path A: pair judges on Precursor Genome",
+   "effective_strength": 0.663,
+   "swing_all_claims": 1.175,
+   "swing_headline": 0.355,
+   "root_if_pass": 0.022,
+   "root_if_fail": 0.085
+  },
+  {
+   "x": "X_C",
+   "label": "Path C: new robot runs",
+   "effective_strength": 0.536,
+   "swing_all_claims": 0.966,
+   "swing_headline": 0.3,
+   "root_if_pass": 0.028,
+   "root_if_fail": 0.081
+  },
+  {
+   "x": "X_B",
+   "label": "Path B: pooled ~95 targets",
+   "effective_strength": 0.249,
+   "swing_all_claims": 0.46,
+   "swing_headline": 0.149,
+   "root_if_pass": 0.044,
+   "root_if_fail": 0.07
+  },
+  {
+   "x": "X_redo",
+   "label": "Candidate: redo 22B on same data",
+   "effective_strength": 0.187,
+   "swing_all_claims": 0.282,
+   "swing_headline": 0.113,
+   "root_if_pass": 0.047,
+   "root_if_fail": 0.067
+  },
+  {
+   "x": "X_tie10",
+   "label": "Candidate: re-score 22B with 10 wt% tie band",
+   "effective_strength": 0.229,
+   "swing_all_claims": 0.242,
+   "swing_headline": 0.099,
+   "root_if_pass": 0.048,
+   "root_if_fail": 0.066
+  }
+ ],
+ "trajectory": [
+  {
+   "date": "2026-08-10",
+   "experiments": [
+    "X_capacity"
+   ],
+   "credence": {
+    "C_root": 0.007,
+    "C_new": 0.093,
+    "C_reweight": 0.439,
+    "C_outside": 0.425,
+    "C_better": 0.082,
+    "C_bottleneck": 0.025,
+    "C_nojudge": 0.356,
+    "C_learned_vs_hand": 0.089,
+    "C_data_limit": 0.461
+   },
+   "headline_movement": 0.0
+  },
+  {
+   "date": "2026-08-14",
+   "experiments": [
+    "X_closed"
+   ],
+   "credence": {
+    "C_root": 0.007,
+    "C_new": 0.093,
+    "C_reweight": 0.439,
+    "C_outside": 0.425,
+    "C_better": 0.082,
+    "C_bottleneck": 0.025,
+    "C_nojudge": 0.356,
+    "C_learned_vs_hand": 0.089,
+    "C_data_limit": 0.461
+   },
+   "headline_movement": 0.0
+  },
+  {
+   "date": "2026-08-15",
+   "experiments": [
+    "X_tsweep"
+   ],
+   "credence": {
+    "C_root": 0.008,
+    "C_new": 0.105,
+    "C_reweight": 0.496,
+    "C_outside": 0.425,
+    "C_better": 0.082,
+    "C_bottleneck": 0.025,
+    "C_nojudge": 0.356,
+    "C_learned_vs_hand": 0.089,
+    "C_data_limit": 0.461
+   },
+   "headline_movement": 0.07
+  },
+  {
+   "date": "2026-08-23",
+   "experiments": [
+    "X_passk",
+    "X_strat"
+   ],
+   "credence": {
+    "C_root": 0.009,
+    "C_new": 0.128,
+    "C_reweight": 0.601,
+    "C_outside": 0.425,
+    "C_better": 0.082,
+    "C_bottleneck": 0.025,
+    "C_nojudge": 0.356,
+    "C_learned_vs_hand": 0.089,
+    "C_data_limit": 0.461
+   },
+   "headline_movement": 0.129
+  },
+  {
+   "date": "2026-08-25",
+   "experiments": [
+    "X_hard"
+   ],
+   "credence": {
+    "C_root": 0.009,
+    "C_new": 0.128,
+    "C_reweight": 0.601,
+    "C_outside": 0.425,
+    "C_better": 0.082,
+    "C_bottleneck": 0.029,
+    "C_nojudge": 0.356,
+    "C_learned_vs_hand": 0.089,
+    "C_data_limit": 0.461
+   },
+   "headline_movement": 0.004
+  },
+  {
+   "date": "2026-08-27",
+   "experiments": [
+    "X_lowT"
+   ],
+   "credence": {
+    "C_root": 0.009,
+    "C_new": 0.128,
+    "C_reweight": 0.601,
+    "C_outside": 0.425,
+    "C_better": 0.082,
+    "C_bottleneck": 0.031,
+    "C_nojudge": 0.356,
+    "C_learned_vs_hand": 0.089,
+    "C_data_limit": 0.461
+   },
+   "headline_movement": 0.002
+  },
+  {
+   "date": "2026-09-03",
+   "experiments": [
+    "X_astral3"
+   ],
+   "credence": {
+    "C_root": 0.009,
+    "C_new": 0.128,
+    "C_reweight": 0.601,
+    "C_outside": 0.425,
+    "C_better": 0.082,
+    "C_bottleneck": 0.031,
+    "C_nojudge": 0.356,
+    "C_learned_vs_hand": 0.089,
+    "C_data_limit": 0.461
+   },
+   "headline_movement": 0.0
+  },
+  {
+   "date": "2026-09-06",
+   "experiments": [
+    "X_rssft",
+    "X_rgate"
+   ],
+   "credence": {
+    "C_root": 0.011,
+    "C_new": 0.128,
+    "C_reweight": 0.601,
+    "C_outside": 0.425,
+    "C_better": 0.1,
+    "C_bottleneck": 0.038,
+    "C_nojudge": 0.434,
+    "C_learned_vs_hand": 0.089,
+    "C_data_limit": 0.461
+   },
+   "headline_movement": 0.027
+  },
+  {
+   "date": "2026-09-19",
+   "experiments": [
+    "X_p12",
+    "X_p13"
+   ],
+   "credence": {
+    "C_root": 0.01,
+    "C_new": 0.125,
+    "C_reweight": 0.588,
+    "C_outside": 0.425,
+    "C_better": 0.092,
+    "C_bottleneck": 0.035,
+    "C_nojudge": 0.384,
+    "C_learned_vs_hand": 0.089,
+    "C_data_limit": 0.479
+   },
+   "headline_movement": 0.028
+  },
+  {
+   "date": "2026-09-24",
+   "experiments": [
+    "X_p15a",
+    "X_p15d",
+    "X_p15t"
+   ],
+   "credence": {
+    "C_root": 0.024,
+    "C_new": 0.132,
+    "C_reweight": 0.621,
+    "C_outside": 0.425,
+    "C_better": 0.198,
+    "C_bottleneck": 0.075,
+    "C_nojudge": 0.531,
+    "C_learned_vs_hand": 0.089,
+    "C_data_limit": 0.479
+   },
+   "headline_movement": 0.2
+  },
+  {
+   "date": "2026-10-14",
+   "experiments": [
+    "X_E1"
+   ],
+   "credence": {
+    "C_root": 0.025,
+    "C_new": 0.137,
+    "C_reweight": 0.647,
+    "C_outside": 0.425,
+    "C_better": 0.198,
+    "C_bottleneck": 0.09,
+    "C_nojudge": 0.531,
+    "C_learned_vs_hand": 0.089,
+    "C_data_limit": 0.479
+   },
+   "headline_movement": 0.047
+  },
+  {
+   "date": "2026-10-15",
+   "experiments": [
+    "X_E3",
+    "X_rcap",
+    "X_ckpt"
+   ],
+   "credence": {
+    "C_root": 0.017,
+    "C_new": 0.097,
+    "C_reweight": 0.662,
+    "C_outside": 0.425,
+    "C_better": 0.198,
+    "C_bottleneck": 0.125,
+    "C_nojudge": 0.531,
+    "C_learned_vs_hand": 0.089,
+    "C_data_limit": 0.479
+   },
+   "headline_movement": 0.098
+  },
+  {
+   "date": "2026-10-28",
+   "experiments": [
+    "X_p17"
+   ],
+   "credence": {
+    "C_root": 0.016,
+    "C_new": 0.097,
+    "C_reweight": 0.662,
+    "C_outside": 0.425,
+    "C_better": 0.182,
+    "C_bottleneck": 0.115,
+    "C_nojudge": 0.457,
+    "C_learned_vs_hand": 0.089,
+    "C_data_limit": 0.51
+   },
+   "headline_movement": 0.027
+  },
+  {
+   "date": "2026-11-15",
+   "experiments": [
+    "X_p18"
+   ],
+   "credence": {
+    "C_root": 0.016,
+    "C_new": 0.097,
+    "C_reweight": 0.662,
+    "C_outside": 0.425,
+    "C_better": 0.182,
+    "C_bottleneck": 0.115,
+    "C_nojudge": 0.457,
+    "C_learned_vs_hand": 0.089,
+    "C_data_limit": 0.51
+   },
+   "headline_movement": 0.0
+  },
+  {
+   "date": "2026-11-16",
+   "experiments": [
+    "X_p19"
+   ],
+   "credence": {
+    "C_root": 0.018,
+    "C_new": 0.119,
+    "C_reweight": 0.643,
+    "C_outside": 0.425,
+    "C_better": 0.165,
+    "C_bottleneck": 0.093,
+    "C_nojudge": 0.457,
+    "C_learned_vs_hand": 0.089,
+    "C_data_limit": 0.51
+   },
+   "headline_movement": 0.082
+  },
+  {
+   "date": "2026-11-24",
+   "experiments": [
+    "X_p20"
+   ],
+   "credence": {
+    "C_root": 0.037,
+    "C_new": 0.248,
+    "C_reweight": 0.627,
+    "C_outside": 0.558,
+    "C_better": 0.165,
+    "C_bottleneck": 0.09,
+    "C_nojudge": 0.457,
+    "C_learned_vs_hand": 0.089,
+    "C_data_limit": 0.51
+   },
+   "headline_movement": 0.3
+  },
+  {
+   "date": "2026-11-27",
+   "experiments": [
+    "X_22A"
+   ],
+   "credence": {
+    "C_root": 0.046,
+    "C_new": 0.311,
+    "C_reweight": 0.627,
+    "C_outside": 0.702,
+    "C_better": 0.165,
+    "C_bottleneck": 0.09,
+    "C_nojudge": 0.457,
+    "C_learned_vs_hand": 0.089,
+    "C_data_limit": 0.51
+   },
+   "headline_movement": 0.216
+  },
+  {
+   "date": "2026-11-28",
+   "experiments": [
+    "X_22D",
+    "X_22B"
+   ],
+   "credence": {
+    "C_root": 0.055,
+    "C_new": 0.328,
+    "C_reweight": 0.627,
+    "C_outside": 0.741,
+    "C_better": 0.185,
+    "C_bottleneck": 0.1,
+    "C_nojudge": 0.493,
+    "C_learned_vs_hand": 0.109,
+    "C_data_limit": 0.531
+   },
+   "headline_movement": 0.095
+  },
+  {
+   "date": "2026-12-03",
+   "experiments": [
+    "X_22C"
+   ],
+   "credence": {
+    "C_root": 0.058,
+    "C_new": 0.367,
+    "C_reweight": 0.657,
+    "C_outside": 0.789,
+    "C_better": 0.175,
+    "C_bottleneck": 0.095,
+    "C_nojudge": 0.475,
+    "C_learned_vs_hand": 0.099,
+    "C_data_limit": 0.521
+   },
+   "headline_movement": 0.135
+  }
+ ],
+ "tensions": {
+  "contested": [
+   {
+    "claim": "C_nojudge",
+    "for": 0.591,
+    "against": 0.244,
+    "balance": 0.413,
+    "p": 0.475
+   },
+   {
+    "claim": "C_sig",
+    "for": 0.48,
+    "against": 0.13,
+    "balance": 0.271,
+    "p": 0.668
+   },
+   {
+    "claim": "C_reweight",
+    "for": 2.076,
+    "against": 0.388,
+    "balance": 0.187,
+    "p": 0.657
+   }
+  ],
+  "reversals": [
+   {
+    "claim": "C_nojudge",
+    "earlier": "R_F27",
+    "earlier_date": "2026-09-24",
+    "earlier_sign": 1,
+    "later": "R_F34c",
+    "later_date": "2026-10-28",
+    "later_sign": -1,
+    "status": "standing",
+    "weight": 0.244
+   },
+   {
+    "claim": "C_sig",
+    "earlier": "R_F34a",
+    "earlier_date": "2026-10-28",
+    "earlier_sign": 1,
+    "later": "R_18",
+    "later_date": "2026-11-15",
+    "later_sign": -1,
+    "status": "standing",
+    "weight": 0.13
+   },
+   {
+    "claim": "C_sft_noadd",
+    "earlier": "R_F31",
+    "earlier_date": "2026-10-15",
+    "earlier_sign": -1,
+    "later": "R_20a",
+    "later_date": "2026-11-24",
+    "later_sign": 1,
+    "status": "resolved",
+    "weight": 0.078
+   },
+   {
+    "claim": "C_reweight",
+    "earlier": "R_F34b",
+    "earlier_date": "2026-10-28",
+    "earlier_sign": -1,
+    "later": "R_22C",
+    "later_date": "2026-12-03",
+    "later_sign": 1,
+    "status": "resolved",
+    "weight": 0.0
+   }
+  ]
+ }
+}
