@@ -1179,6 +1179,87 @@
    "q": "Q2",
    "date": "2026-12-03",
    "src": "PHASE22_RESULTS.md P-22C-2"
+  },
+  {
+   "id": "Q8",
+   "type": "question",
+   "label": "Where do new precursors (atoms) come from?",
+   "nov": 0.95,
+   "lab": -0.35,
+   "date": "2026-12-04",
+   "parent": "Q2"
+  },
+  {
+   "id": "C_atoms",
+   "type": "claim",
+   "label": "New recipes recombine known atoms; new atoms need outside supply",
+   "role": "candidate",
+   "nov": 0.9,
+   "lab": -0.4,
+   "tag": "Atoms come from outside"
+  },
+  {
+   "id": "D_MP",
+   "type": "dataset",
+   "label": "Materials Project formula set (element-filtered atoms)",
+   "lab_truth": false,
+   "unit": "compound",
+   "n_units": 40724,
+   "n_chem": 35,
+   "quality": 0.3,
+   "src": "data/cache/mp_formula_set.pkl"
+  },
+  {
+   "id": "M_dbatom",
+   "type": "method",
+   "label": "Search with database-atom mutation (23B)"
+  },
+  {
+   "id": "X_atoms",
+   "type": "experiment",
+   "label": "23A novelty decomposition + Heaps curves",
+   "date": "2026-12-04",
+   "phase": "23",
+   "status": "running",
+   "family": "analysis",
+   "hypothetical": {
+    "strength": 0.5,
+    "claims": {
+     "C_atoms": 1,
+     "C_outside": 1
+    }
+   }
+  },
+  {
+   "id": "X_ops",
+   "type": "experiment",
+   "label": "23B search operators incl. database atoms",
+   "date": "2026-12-06",
+   "phase": "23",
+   "status": "running",
+   "family": "generate",
+   "hypothetical": {
+    "strength": 0.6,
+    "claims": {
+     "C_atoms": 1,
+     "C_outside": 1
+    }
+   }
+  },
+  {
+   "id": "X_xfer",
+   "type": "experiment",
+   "label": "23C transfer (held until 23B reports)",
+   "date": "2026-12-10",
+   "phase": "23",
+   "status": "planned",
+   "family": "generate",
+   "hypothetical": {
+    "strength": 0.4,
+    "claims": {
+     "C_atoms": 1
+    }
+   }
   }
  ],
  "edges": [
@@ -2494,6 +2575,71 @@
    "t": "C_outside",
    "type": "supports",
    "w": 0.5
+  },
+  {
+   "s": "Q8",
+   "t": "Q2",
+   "type": "subquestion"
+  },
+  {
+   "s": "X_atoms",
+   "t": "Q8",
+   "type": "asks"
+  },
+  {
+   "s": "X_atoms",
+   "t": "D_INT",
+   "type": "uses"
+  },
+  {
+   "s": "X_atoms",
+   "t": "D_ASTRAL",
+   "type": "uses"
+  },
+  {
+   "s": "X_atoms",
+   "t": "M_search",
+   "type": "uses"
+  },
+  {
+   "s": "X_ops",
+   "t": "Q8",
+   "type": "asks"
+  },
+  {
+   "s": "X_ops",
+   "t": "D_ASTRAL",
+   "type": "uses"
+  },
+  {
+   "s": "X_ops",
+   "t": "D_MP",
+   "type": "uses"
+  },
+  {
+   "s": "X_ops",
+   "t": "M_dbatom",
+   "type": "uses"
+  },
+  {
+   "s": "X_ops",
+   "t": "M_search",
+   "type": "uses"
+  },
+  {
+   "s": "X_xfer",
+   "t": "Q8",
+   "type": "asks"
+  },
+  {
+   "s": "X_xfer",
+   "t": "D_ASTRAL",
+   "type": "uses"
+  },
+  {
+   "s": "R_22D",
+   "t": "Q8",
+   "type": "motivates"
   }
  ]
 }

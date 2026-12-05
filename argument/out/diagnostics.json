@@ -8,6 +8,7 @@
   "C_sig": 0.668,
   "C_reweight": 0.657,
   "C_data_limit": 0.521,
+  "C_atoms": 0.5,
   "C_nojudge": 0.475,
   "C_new": 0.367,
   "C_better": 0.175,
@@ -682,6 +683,35 @@
     ],
     "class": "first"
    }
+  ],
+  "Q8": [
+   {
+    "x": "X_atoms",
+    "label": "23A novelty decomposition + Heaps curves",
+    "date": "2026-12-04",
+    "status": "running",
+    "scale": 2.37,
+    "verdicts": [],
+    "class": "first"
+   },
+   {
+    "x": "X_ops",
+    "label": "23B search operators incl. database atoms",
+    "date": "2026-12-06",
+    "status": "running",
+    "scale": 2.37,
+    "verdicts": [],
+    "class": "first"
+   },
+   {
+    "x": "X_xfer",
+    "label": "23C transfer (held until 23B reports)",
+    "date": "2026-12-10",
+    "status": "planned",
+    "scale": 2.37,
+    "verdicts": [],
+    "class": "first"
+   }
   ]
  },
  "flags": {
@@ -802,38 +832,38 @@
   "loop_examples": {
    "Q2": [
     [
+     "R_22D",
      "Q2",
-     "X_22D",
-     "R_22D"
+     "X_22D"
     ]
    ],
    "Q3": [
     [
-     "X_p17",
      "R_F34c",
-     "Q3"
-    ],
-    [
-     "R_22B",
      "Q3",
-     "X_22B"
+     "X_p17"
     ],
     [
-     "X_p15a",
-     "R_F27",
-     "Q3"
-    ],
-    [
+     "X_p13",
      "R_F23",
+     "Q3"
+    ],
+    [
      "Q3",
-     "X_p13"
+     "X_p15a",
+     "R_F27"
+    ],
+    [
+     "Q3",
+     "X_22B",
+     "R_22B"
     ]
    ]
   },
-  "betti0": 1,
-  "betti1_cycle_rank": 116,
-  "n_nodes": 133,
-  "n_edges": 248
+  "betti0": 2,
+  "betti1_cycle_rank": 123,
+  "n_nodes": 140,
+  "n_edges": 261
  },
  "swings": [
   {
@@ -864,6 +894,24 @@
    "root_if_fail": 0.07
   },
   {
+   "x": "X_atoms",
+   "label": "23A novelty decomposition + Heaps curves",
+   "effective_strength": 0.273,
+   "swing_all_claims": 0.364,
+   "swing_headline": 0.098,
+   "root_if_pass": 0.06,
+   "root_if_fail": 0.055
+  },
+  {
+   "x": "X_ops",
+   "label": "23B search operators incl. database atoms",
+   "effective_strength": 0.25,
+   "swing_all_claims": 0.333,
+   "swing_headline": 0.089,
+   "root_if_pass": 0.059,
+   "root_if_fail": 0.055
+  },
+  {
    "x": "X_redo",
    "label": "Candidate: redo 22B on same data",
    "effective_strength": 0.187,
@@ -880,6 +928,15 @@
    "swing_headline": 0.099,
    "root_if_pass": 0.048,
    "root_if_fail": 0.066
+  },
+  {
+   "x": "X_xfer",
+   "label": "23C transfer (held until 23B reports)",
+   "effective_strength": 0.177,
+   "swing_all_claims": 0.175,
+   "swing_headline": 0.0,
+   "root_if_pass": 0.058,
+   "root_if_fail": 0.058
   }
  ],
  "trajectory": [
