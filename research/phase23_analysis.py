@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import random
 import sys
 from collections import Counter, defaultdict
@@ -80,7 +81,7 @@ def _parse_file(args):
     return out
 
 
-def parse_files(paths: list[Path], workers: int = 16, chunk: int = 1000) -> list[dict]:
+def parse_files(paths: list[Path], workers: int = max(4, (os.cpu_count() or 8) - 2), chunk: int = 500) -> list[dict]:
     jobs = []
     for p in paths:
         n = sum(1 for _ in open(p))

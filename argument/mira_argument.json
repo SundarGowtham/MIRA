@@ -1218,9 +1218,9 @@
    "id": "X_atoms",
    "type": "experiment",
    "label": "23A novelty decomposition + Heaps curves",
-   "date": "2026-12-04",
+   "date": "2026-12-05",
    "phase": "23",
-   "status": "running",
+   "status": "done",
    "family": "analysis",
    "hypothetical": {
     "strength": 0.5,
@@ -1260,6 +1260,51 @@
      "C_atoms": 1
     }
    }
+  },
+  {
+   "id": "R_23A1",
+   "type": "result",
+   "label": "Search's new recipes: 37% bring a new atom (P-23A-1 fails)",
+   "verdict": "fail",
+   "q": "Q8",
+   "date": "2026-12-05",
+   "src": "PHASE23_RESULTS.md P-23A-1"
+  },
+  {
+   "id": "R_23A2",
+   "type": "result",
+   "label": "Globally new atoms >1% for corpus SFT and search (P-23A-2 fails)",
+   "verdict": "fail",
+   "q": "Q8",
+   "date": "2026-12-05",
+   "src": "PHASE23_RESULTS.md P-23A-2"
+  },
+  {
+   "id": "R_23A3",
+   "type": "result",
+   "label": "Search's Heaps exponents are lower than the floor's (P-23A-3 fails)",
+   "verdict": "fail",
+   "q": "Q8",
+   "date": "2026-12-05",
+   "src": "PHASE23_RESULTS.md P-23A-3"
+  },
+  {
+   "id": "R_23A4",
+   "type": "result",
+   "label": "RL beta_atoms <= SFT-on-own-samples (P-23A-4 holds; CIs overlap)",
+   "verdict": "pass",
+   "q": "Q8",
+   "date": "2026-12-05",
+   "src": "PHASE23_RESULTS.md P-23A-4"
+  },
+  {
+   "id": "R_23Au",
+   "type": "result",
+   "label": "17/18 Base-unseen ASTRAL sets blocked by one atom; 15 of those atoms Base writes for other targets",
+   "verdict": "finding",
+   "q": "Q8",
+   "date": "2026-12-05",
+   "src": "PHASE23_RESULTS.md 23A"
   }
  ],
  "edges": [
@@ -2638,6 +2683,70 @@
   },
   {
    "s": "R_22D",
+   "t": "Q8",
+   "type": "motivates"
+  },
+  {
+   "s": "X_atoms",
+   "t": "R_23A1",
+   "type": "yields"
+  },
+  {
+   "s": "X_atoms",
+   "t": "R_23A2",
+   "type": "yields"
+  },
+  {
+   "s": "X_atoms",
+   "t": "R_23A3",
+   "type": "yields"
+  },
+  {
+   "s": "X_atoms",
+   "t": "R_23A4",
+   "type": "yields"
+  },
+  {
+   "s": "X_atoms",
+   "t": "R_23Au",
+   "type": "yields"
+  },
+  {
+   "s": "R_23A1",
+   "t": "C_atoms",
+   "type": "supports",
+   "w": 0.5,
+   "note": "new atoms in search output are mostly literature-known: outside-sourced atoms, not pure recombination"
+  },
+  {
+   "s": "R_23A2",
+   "t": "C_outside",
+   "type": "supports",
+   "w": 0.3,
+   "note": "corpus SFT (outside data) has the most globally new atoms"
+  },
+  {
+   "s": "R_23A4",
+   "t": "C_reweight",
+   "type": "supports",
+   "w": 0.3,
+   "note": "RL adds no atoms beyond the floor; novelty is in conditions"
+  },
+  {
+   "s": "R_23Au",
+   "t": "C_atoms",
+   "type": "supports",
+   "w": 0.4
+  },
+  {
+   "s": "R_23A3",
+   "t": "C_atoms",
+   "type": "attacks",
+   "w": 0.2,
+   "note": "search narrows atom vocabulary per target"
+  },
+  {
+   "s": "R_23Au",
    "t": "Q8",
    "type": "motivates"
   }

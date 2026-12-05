@@ -8,11 +8,11 @@ Credence 0.06 (not defensible).
 Limits (assumptions): 'Better' is a single scalar
 
 ### 1. NEW: the model only reweights; new recipes come from outside
-Credence 0.37 (not defensible).
+Credence 0.38 (not defensible).
 
 #### 1.1. RL reweights inside base support; adds no recipes
 Credence 0.66 (defensible).
-Evidence for: RL paid to explore: new recipes 10.1% vs floor 16.1% [PHASE22_RESULTS.md P-22C-1] (w=0.45); Yue et al.: RLVR sharpens [arXiv 2504.13837] (w=0.40); pass@k: +1.0 pt, bar 5 (sharpening) [finding 4; DECISIONS row 1] (w=0.31); New-recipe rate flat over checkpoints [finding 33] (w=0.23); E1: richer reward still only reweights [finding 30] (w=0.22); Invisible Leash [arXiv 2507.14843] (w=0.20); GDPO redistributes inside RS-SFT support [finding 26] (w=0.15); ~2 sets per group; temperature no lever [finding 2] (w=0.12)
+Evidence for: RL paid to explore: new recipes 10.1% vs floor 16.1% [PHASE22_RESULTS.md P-22C-1] (w=0.45); Yue et al.: RLVR sharpens [arXiv 2504.13837] (w=0.40); pass@k: +1.0 pt, bar 5 (sharpening) [finding 4; DECISIONS row 1] (w=0.31); New-recipe rate flat over checkpoints [finding 33] (w=0.23); E1: richer reward still only reweights [finding 30] (w=0.22); Invisible Leash [arXiv 2507.14843] (w=0.20); RL beta_atoms <= SFT-on-own-samples (P-23A-4 holds; CIs overlap) [PHASE23_RESULTS.md P-23A-4] (w=0.16); GDPO redistributes inside RS-SFT support [finding 26] (w=0.15); ~2 sets per group; temperature no lever [finding 2] (w=0.12)
 Evidence against: ProRL: expansion at long scale [ProRL] (w=0.30); Phase 12: hits 10 -> 14/35 [finding 22] (w=0.09); 'RL reaches unreachable recipes' (withdrawn) [finding 34] (w=0.00)
 Limits (assumptions): 300 steps, QLoRA, 8B is representative; Absent from a 200-sample reference = cannot write
 Caveats (bugs touching this evidence): HF T=1.0 vs vLLM T=0.9 samples mixed (2026-11-17); Probability tail biased up to ~1.7M x (2026-10-28); Every SFT before Phase 20 truncated (2026-11-16)
@@ -24,8 +24,8 @@ Evidence against: E3: self-distillation adds recipes (old) [finding 31] (w=0.08)
 Caveats (bugs touching this evidence): HF T=1.0 vs vLLM T=0.9 samples mixed (2026-11-17); Every SFT before Phase 20 truncated (2026-11-16)
 
 #### 1.3. New support must come from outside the model
-Credence 0.79 (defensible).
-Evidence for: Search adds +7.2 pts new recipes, hits flat [PHASE22_RESULTS.md P-22A-1/2] (w=0.45); Phase 20 headline: support from outside [claude/PHASE20_STATUS.md] (w=0.33); RL paid to explore: new recipes 10.1% vs floor 16.1% [PHASE22_RESULTS.md P-22C-1] (w=0.33); Base n=1,024: 17/35 sets (bar 18) [PHASE22_RESULTS.md P-22D-1] (w=0.18)
+Credence 0.81 (strong).
+Evidence for: Search adds +7.2 pts new recipes, hits flat [PHASE22_RESULTS.md P-22A-1/2] (w=0.45); Phase 20 headline: support from outside [claude/PHASE20_STATUS.md] (w=0.33); RL paid to explore: new recipes 10.1% vs floor 16.1% [PHASE22_RESULTS.md P-22C-1] (w=0.33); Base n=1,024: 17/35 sets (bar 18) [PHASE22_RESULTS.md P-22D-1] (w=0.18); Globally new atoms >1% for corpus SFT and search (P-23A-2 fails) [PHASE23_RESULTS.md P-23A-2] (w=0.16)
 Limits (assumptions): Absent from a 200-sample reference = cannot write
 
 ### 2. BETTER: no available judge agrees with the lab
@@ -56,6 +56,11 @@ Credence 0.68 (defensible).
 Evidence for: SFT redistributes capability by stratum [finding 10] (w=0.16); Corpus SFT destroys a base capability [finding 16] (w=0.15); RS-SFT retains base hits (10/35) [finding 18; DECISIONS row 8] (w=0.07)
 Caveats (bugs touching this evidence): Every SFT before Phase 20 truncated (2026-11-16)
 
+### - New recipes recombine known atoms; new atoms need outside supply
+Credence 0.68 (defensible).
+Evidence for: Search's new recipes: 37% bring a new atom (P-23A-1 fails) [PHASE23_RESULTS.md P-23A-1] (w=0.27); 17/18 Base-unseen ASTRAL sets blocked by one atom; 15 of those atoms Base writes for other targets [PHASE23_RESULTS.md 23A] (w=0.22)
+Evidence against: Search's Heaps exponents are lower than the floor's (P-23A-3 fails) [PHASE23_RESULTS.md P-23A-3] (w=0.11)
+
 ### - Reward capacity was not the limit on new recipes
 Credence 0.67 (defensible).
 Evidence for: Ranker capacity 46.3% [finding 32] (w=0.32); E1: richer reward still only reweights [finding 30] (w=0.12)
@@ -67,9 +72,6 @@ Credence 0.67 (defensible).
 Evidence for: Phase 19: RL written later (19E-1 holds) [PHASE19_RESULTS.md] (w=0.26); SFT and RL leave different signatures [finding 34] (w=0.22)
 Evidence against: Phase 18: 18A-1, 18B-1, 18C-1 fail [PHASE18_RESULTS.md] (w=0.13)
 Caveats (bugs touching this evidence): Every SFT before Phase 20 truncated (2026-11-16)
-
-### - New recipes recombine known atoms; new atoms need outside supply
-Credence 0.50 (contested).
 
 ### - Learned judges do not beat hand-built ones
 Credence 0.10 (not defensible).
