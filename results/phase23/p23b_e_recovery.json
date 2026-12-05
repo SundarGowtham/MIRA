@@ -1,0 +1,354 @@
+{
+ "prereg_commit": "6c9516d6a4397f18fd760e4bd8102c8fd8f563d9",
+ "prereg_blob_sha": "7efb72f30b4f09c770def1e9080ba1778d318f60",
+ "repo_head_at_run": "042eb96d2bee1d653fda2b435e8fd1222a148d0a",
+ "seed": 20261204,
+ "label": "[E] post-hoc, not pre-registered",
+ "need": {
+  "LiZnPO4": [
+   "LiPO3"
+  ],
+  "LiMnPO4": [
+   "LiPO3"
+  ],
+  "Li2CuP2O7": [
+   "LiPO3"
+  ],
+  "LiMgPO4": [
+   "LiPO3"
+  ],
+  "Li3Pr2(BO3)3": [],
+  "Li3Sc2(PO4)3": [
+   "LiPO3"
+  ],
+  "Li3V2(PO4)3": [
+   "LiPO3"
+  ],
+  "Li2TiSiO5": [
+   "Li2TiO3"
+  ],
+  "Li2TiGeO5": [
+   "Li2TiO3"
+  ],
+  "Li3Fe2(PO4)3": [
+   "LiPO3"
+  ],
+  "KBaPO4": [
+   "KPO3"
+  ],
+  "KMgPO4": [
+   "KPO3"
+  ],
+  "K3Bi2(PO4)3": [
+   "KPO3"
+  ],
+  "K2Zr(PO4)2": [
+   "KPO3"
+  ],
+  "K3Al2(PO4)3": [
+   "KPO3"
+  ],
+  "KNiPO4": [
+   "KPO3"
+  ],
+  "K3Fe2(PO4)3": [
+   "KPO3"
+  ],
+  "KNbWO6": [
+   "KNbO3"
+  ]
+ },
+ "a": {
+  "recovering_children": [
+   {
+    "target": "Li3Pr2(BO3)3",
+    "seed": 23110060103,
+    "gen": 1,
+    "valid": true,
+    "swap_x": null,
+    "swap_y": null,
+    "y_is_needed": false,
+    "kept_y": null
+   },
+   {
+    "target": "Li3Pr2(BO3)3",
+    "seed": 23110060303,
+    "gen": 3,
+    "valid": true,
+    "swap_x": null,
+    "swap_y": null,
+    "y_is_needed": false,
+    "kept_y": null
+   },
+   {
+    "target": "Li3Pr2(BO3)3",
+    "seed": 23110060306,
+    "gen": 3,
+    "valid": true,
+    "swap_x": null,
+    "swap_y": null,
+    "y_is_needed": false,
+    "kept_y": null
+   }
+  ],
+  "n_recovering_children": 3,
+  "n_valid": 3
+ },
+ "c": {
+  "recovering_children": [
+   {
+    "target": "Li2TiGeO5",
+    "seed": 23110141400,
+    "gen": 4,
+    "valid": true,
+    "swap_x": "Li2O",
+    "swap_y": "Li2TiO3",
+    "y_is_needed": true,
+    "kept_y": true
+   },
+   {
+    "target": "KNbWO6",
+    "seed": 23110261402,
+    "gen": 4,
+    "valid": true,
+    "swap_x": "K2CO3",
+    "swap_y": "KNbO3",
+    "y_is_needed": true,
+    "kept_y": true
+   },
+   {
+    "target": "Li2TiGeO5",
+    "seed": 23110141706,
+    "gen": 7,
+    "valid": true,
+    "swap_x": "Li2CO3",
+    "swap_y": "Li2TiO3",
+    "y_is_needed": true,
+    "kept_y": true
+   },
+   {
+    "target": "Li2CuP2O7",
+    "seed": 23110021805,
+    "gen": 8,
+    "valid": true,
+    "swap_x": "P2O5",
+    "swap_y": "LiPO3",
+    "y_is_needed": true,
+    "kept_y": true
+   },
+   {
+    "target": "Li2TiGeO5",
+    "seed": 23110141801,
+    "gen": 8,
+    "valid": true,
+    "swap_x": "TiO2",
+    "swap_y": "Li",
+    "y_is_needed": false,
+    "kept_y": false
+   },
+   {
+    "target": "Li3V2(PO4)3",
+    "seed": 23120101105,
+    "gen": 1,
+    "valid": true,
+    "swap_x": "LiP(HO2)2",
+    "swap_y": "LiPO3",
+    "y_is_needed": true,
+    "kept_y": true
+   },
+   {
+    "target": "K3Bi2(PO4)3",
+    "seed": 23120201104,
+    "gen": 1,
+    "valid": true,
+    "swap_x": "K2CO3",
+    "swap_y": "KPO3",
+    "y_is_needed": true,
+    "kept_y": true
+   },
+   {
+    "target": "KNbWO6",
+    "seed": 23120261101,
+    "gen": 1,
+    "valid": true,
+    "swap_x": "Nb2O5",
+    "swap_y": "KH5O3",
+    "y_is_needed": false,
+    "kept_y": false
+   },
+   {
+    "target": "KNbWO6",
+    "seed": 23120261305,
+    "gen": 3,
+    "valid": true,
+    "swap_x": "K2O",
+    "swap_y": "KNb5O15",
+    "y_is_needed": false,
+    "kept_y": false
+   },
+   {
+    "target": "Li3Fe2(PO4)3",
+    "seed": 23120151503,
+    "gen": 5,
+    "valid": true,
+    "swap_x": "PH3O4",
+    "swap_y": "LiPO3",
+    "y_is_needed": true,
+    "kept_y": true
+   },
+   {
+    "target": "Li2TiGeO5",
+    "seed": 23130141100,
+    "gen": 1,
+    "valid": true,
+    "swap_x": "Li2O",
+    "swap_y": "Li2TiO3",
+    "y_is_needed": true,
+    "kept_y": true
+   },
+   {
+    "target": "Li2TiGeO5",
+    "seed": 23130141406,
+    "gen": 4,
+    "valid": true,
+    "swap_x": "TiO2",
+    "swap_y": "Li",
+    "y_is_needed": false,
+    "kept_y": false
+   },
+   {
+    "target": "K3Fe2(PO4)3",
+    "seed": 23130251407,
+    "gen": 4,
+    "valid": true,
+    "swap_x": "K2CO3",
+    "swap_y": "KPO3",
+    "y_is_needed": true,
+    "kept_y": true
+   },
+   {
+    "target": "Li3V2(PO4)3",
+    "seed": 23130101605,
+    "gen": 6,
+    "valid": true,
+    "swap_x": "PH3O4",
+    "swap_y": "LiPO3",
+    "y_is_needed": true,
+    "kept_y": true
+   },
+   {
+    "target": "Li2TiGeO5",
+    "seed": 23130141600,
+    "gen": 6,
+    "valid": true,
+    "swap_x": "TiO",
+    "swap_y": "Li2TiO3",
+    "y_is_needed": true,
+    "kept_y": true
+   },
+   {
+    "target": "KMgPO4",
+    "seed": 23130181606,
+    "gen": 6,
+    "valid": true,
+    "swap_x": "P2O5",
+    "swap_y": "KPO3",
+    "y_is_needed": true,
+    "kept_y": true
+   }
+  ],
+  "n_recovering_children": 16,
+  "n_valid": 16,
+  "supply": {
+   "n_supplied_needed_atom": 30,
+   "expected_if_y_uniform": 28.985082878931227,
+   "n_kept": 25,
+   "n_exact_set_after_supply": 12,
+   "targets_recovered_via_supply": [
+    "K3Bi2(PO4)3",
+    "K3Fe2(PO4)3",
+    "KMgPO4",
+    "KNbWO6",
+    "Li2CuP2O7",
+    "Li2TiGeO5",
+    "Li3Fe2(PO4)3",
+    "Li3V2(PO4)3"
+   ],
+   "n_recovering_children_without_needed_supply": 4,
+   "by_target": {
+    "LiZnPO4": {
+     "supplied": 2,
+     "exact": 0
+    },
+    "LiMnPO4": {
+     "supplied": 0,
+     "exact": 0
+    },
+    "Li2CuP2O7": {
+     "supplied": 3,
+     "exact": 1
+    },
+    "LiMgPO4": {
+     "supplied": 2,
+     "exact": 0
+    },
+    "Li3Pr2(BO3)3": {
+     "supplied": 0,
+     "exact": 0
+    },
+    "Li3Sc2(PO4)3": {
+     "supplied": 0,
+     "exact": 0
+    },
+    "Li3V2(PO4)3": {
+     "supplied": 2,
+     "exact": 2
+    },
+    "Li2TiSiO5": {
+     "supplied": 1,
+     "exact": 0
+    },
+    "Li2TiGeO5": {
+     "supplied": 5,
+     "exact": 4
+    },
+    "Li3Fe2(PO4)3": {
+     "supplied": 4,
+     "exact": 1
+    },
+    "KBaPO4": {
+     "supplied": 1,
+     "exact": 0
+    },
+    "KMgPO4": {
+     "supplied": 3,
+     "exact": 1
+    },
+    "K3Bi2(PO4)3": {
+     "supplied": 1,
+     "exact": 1
+    },
+    "K2Zr(PO4)2": {
+     "supplied": 2,
+     "exact": 0
+    },
+    "K3Al2(PO4)3": {
+     "supplied": 0,
+     "exact": 0
+    },
+    "KNiPO4": {
+     "supplied": 0,
+     "exact": 0
+    },
+    "K3Fe2(PO4)3": {
+     "supplied": 1,
+     "exact": 1
+    },
+    "KNbWO6": {
+     "supplied": 3,
+     "exact": 1
+    }
+   }
+  }
+ }
+}

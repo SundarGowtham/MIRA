@@ -1,20 +1,20 @@
 {
  "credence": {
-  "C_outside": 0.805,
+  "C_atoms": 0.913,
+  "C_outside": 0.82,
   "C_sft_noadd": 0.708,
   "C_wrong": 0.706,
   "C_sft_trade": 0.683,
-  "C_atoms": 0.682,
   "C_cap": 0.674,
   "C_sig": 0.668,
   "C_reweight": 0.664,
   "C_data_limit": 0.521,
   "C_nojudge": 0.475,
-  "C_new": 0.378,
+  "C_new": 0.385,
   "C_better": 0.175,
   "C_learned_vs_hand": 0.099,
   "C_bottleneck": 0.095,
-  "C_root": 0.06
+  "C_root": 0.061
  },
  "headline": [
   "C_root",
@@ -32,8 +32,8 @@
     "A_ref"
    ],
    "value": 0.15,
-   "d_headline": -2.758020360344049,
-   "d_root": -0.14003480044688824
+   "d_headline": -2.7940535709269465,
+   "d_root": -0.14258673423359952
   },
   {
    "param": "risk",
@@ -42,8 +42,8 @@
     "A_scale"
    ],
    "value": 0.2,
-   "d_headline": -1.3766496673780009,
-   "d_root": -0.07439348773740938
+   "d_headline": -1.3866201392720805,
+   "d_root": -0.07574920256159974
   },
   {
    "param": "risk",
@@ -52,8 +52,8 @@
     "A_whole"
    ],
    "value": 0.25,
-   "d_headline": -0.8784708382909896,
-   "d_root": -0.15870610717314
+   "d_headline": -0.881363029915929,
+   "d_root": -0.16159829879807946
   },
   {
    "param": "q",
@@ -62,8 +62,8 @@
     "D_INT"
    ],
    "value": 0.5,
-   "d_headline": 0.681476379318499,
-   "d_root": 0.04548295350507298
+   "d_headline": 0.5870182539476967,
+   "d_root": 0.0412792856126711
   },
   {
    "param": "risk",
@@ -72,8 +72,8 @@
     "A_public"
    ],
    "value": 0.2,
-   "d_headline": -0.4117832054489013,
-   "d_root": -0.07439348773740936
+   "d_headline": -0.4131389202730917,
+   "d_root": -0.07574920256159974
   },
   {
    "param": "risk",
@@ -82,8 +82,8 @@
     "A_sameT"
    ],
    "value": 0.05,
-   "d_headline": -0.3467648045885485,
-   "d_root": -0.06264714756834473
+   "d_headline": -0.3479064591773404,
+   "d_root": -0.06378880215713664
   },
   {
    "param": "q",
@@ -92,8 +92,8 @@
     "D_ASTRAL"
    ],
    "value": 0.55,
-   "d_headline": 0.21133246967276698,
-   "d_root": 0.02448069998487111
+   "d_headline": 0.21160033126008665,
+   "d_root": 0.02486197490029428
   },
   {
    "param": "q",
@@ -102,8 +102,8 @@
     "D_ARROWS3"
    ],
    "value": 0.7,
-   "d_headline": 0.1860983752662576,
-   "d_root": 0.03362086412249303
+   "d_headline": 0.18671106738863585,
+   "d_root": 0.03423355624487129
   },
   {
    "param": "w",
@@ -113,8 +113,8 @@
     "C_sft_noadd"
    ],
    "value": 0.8,
-   "d_headline": 0.16634819111994845,
-   "d_root": 0.022618860077473112
+   "d_headline": 0.16937964878563283,
+   "d_root": 0.023031056424841
   },
   {
    "param": "w",
@@ -124,8 +124,8 @@
     "C_nojudge"
    ],
    "value": 0.4,
-   "d_headline": -0.134084174072143,
-   "d_root": -0.02422388583998344
+   "d_headline": -0.13452561971653432,
+   "d_root": -0.024665331484374796
   },
   {
    "param": "w",
@@ -135,8 +135,8 @@
     "C_nojudge"
    ],
    "value": 0.8,
-   "d_headline": 0.12548208001205438,
-   "d_root": 0.022669816197250878
+   "d_headline": 0.12589520496176457,
+   "d_root": 0.02308294114696109
   },
   {
    "param": "q",
@@ -145,8 +145,8 @@
     "D_LEE"
    ],
    "value": 0.2,
-   "d_headline": 0.11013524369657642,
-   "d_root": 0.018063589590250465
+   "d_headline": 0.11055504665672111,
+   "d_root": 0.01839277265358571
   },
   {
    "param": "w",
@@ -156,8 +156,8 @@
     "C_data_limit"
    ],
    "value": 0.3,
-   "d_headline": 0.08651032318554563,
-   "d_root": 0.015629109157201497
+   "d_headline": 0.08679514132780156,
+   "d_root": 0.01591392729945742
   },
   {
    "param": "w",
@@ -167,41 +167,8 @@
     "C_data_limit"
    ],
    "value": 0.3,
-   "d_headline": 0.08651032318554563,
-   "d_root": 0.015629109157201497
-  },
-  {
-   "param": "w",
-   "name": "R_20h -sup-> C_outside",
-   "ref": [
-    "R_20h",
-    "C_outside"
-   ],
-   "value": 0.5,
-   "d_headline": 0.08497359537339386,
-   "d_root": 0.004068540287337289
-  },
-  {
-   "param": "w",
-   "name": "R_22A -sup-> C_outside",
-   "ref": [
-    "R_22A",
-    "C_outside"
-   ],
-   "value": 0.7,
-   "d_headline": 0.08497359537339386,
-   "d_root": 0.004068540287337289
-  },
-  {
-   "param": "w",
-   "name": "R_22C -sup-> C_outside",
-   "ref": [
-    "R_22C",
-    "C_outside"
-   ],
-   "value": 0.5,
-   "d_headline": 0.08497359537339386,
-   "d_root": 0.004068540287337289
+   "d_headline": 0.08679514132780156,
+   "d_root": 0.01591392729945742
   },
   {
    "param": "taint",
@@ -210,19 +177,8 @@
     "B_conf"
    ],
    "value": 0.6,
-   "d_headline": -0.07254167708765423,
-   "d_root": -0.01310550865955894
-  },
-  {
-   "param": "w",
-   "name": "R_23A2 -sup-> C_outside",
-   "ref": [
-    "R_23A2",
-    "C_outside"
-   ],
-   "value": 0.3,
-   "d_headline": 0.07138291243120573,
-   "d_root": 0.003417817661799977
+   "d_headline": -0.07278050622322364,
+   "d_root": -0.013344337795128359
   },
   {
    "param": "w",
@@ -232,8 +188,18 @@
     "C_wrong"
    ],
    "value": 0.2,
-   "d_headline": 0.06797227182406956,
-   "d_root": 0.012279991761478643
+   "d_headline": 0.0681960570958495,
+   "d_root": 0.012503777033258565
+  },
+  {
+   "param": "risk",
+   "name": "risk of A_scalar",
+   "ref": [
+    "A_scalar"
+   ],
+   "value": 0.1,
+   "d_headline": -0.06733262449919977,
+   "d_root": -0.06733262449919977
   },
   {
    "param": "w",
@@ -243,29 +209,41 @@
     "C_wrong"
    ],
    "value": 0.5,
-   "d_headline": 0.06641109042633306,
-   "d_root": 0.011997945947974006
-  },
-  {
-   "param": "risk",
-   "name": "risk of A_scalar",
-   "ref": [
-    "A_scalar"
-   ],
-   "value": 0.1,
-   "d_headline": -0.06612754465547499,
-   "d_root": -0.06612754465547499
+   "d_headline": 0.06662973581689356,
+   "d_root": 0.012216591338534503
   },
   {
    "param": "w",
-   "name": "R_22D -sup-> C_outside",
+   "name": "R_20h -sup-> C_outside",
    "ref": [
-    "R_22D",
+    "R_20h",
     "C_outside"
    ],
-   "value": 0.4,
-   "d_headline": 0.057792229489017626,
-   "d_root": 0.002767095036262665
+   "value": 0.5,
+   "d_headline": 0.058114815491675305,
+   "d_root": 0.0027825404713084185
+  },
+  {
+   "param": "w",
+   "name": "R_22A -sup-> C_outside",
+   "ref": [
+    "R_22A",
+    "C_outside"
+   ],
+   "value": 0.7,
+   "d_headline": 0.058114815491675305,
+   "d_root": 0.0027825404713084185
+  },
+  {
+   "param": "w",
+   "name": "R_22C -sup-> C_outside",
+   "ref": [
+    "R_22C",
+    "C_outside"
+   ],
+   "value": 0.5,
+   "d_headline": 0.058114815491675305,
+   "d_root": 0.0027825404713084185
   },
   {
    "param": "sev",
@@ -275,8 +253,8 @@
     "R_F28"
    ],
    "value": 0.4,
-   "d_headline": -0.055342575355277555,
-   "d_root": -0.00999828828997834
+   "d_headline": -0.055524779847411304,
+   "d_root": -0.010180492782112086
   },
   {
    "param": "sev",
@@ -286,8 +264,30 @@
     "R_F24"
    ],
    "value": 0.3,
-   "d_headline": -0.05437781745925566,
-   "d_root": -0.009823993409182916
+   "d_headline": -0.0545568456766796,
+   "d_root": -0.010003021626606852
+  },
+  {
+   "param": "w",
+   "name": "L_yue -sup-> C_reweight",
+   "ref": [
+    "L_yue",
+    "C_reweight"
+   ],
+   "value": 0.4,
+   "d_headline": 0.05342879564274892,
+   "d_root": 0.0029187436047838702
+  },
+  {
+   "param": "w",
+   "name": "L_leash -sup-> C_reweight",
+   "ref": [
+    "L_leash",
+    "C_reweight"
+   ],
+   "value": 0.2,
+   "d_headline": 0.05342879564274892,
+   "d_root": 0.0029187436047838702
   }
  ],
  "revisits": {
@@ -703,11 +703,16 @@
    {
     "x": "X_ops",
     "label": "23B search operators incl. database atoms",
-    "date": "2026-12-06",
-    "status": "running",
+    "date": "2026-12-05",
+    "status": "done",
     "scale": 2.37,
-    "verdicts": [],
-    "class": "spiral (predicted)"
+    "verdicts": [
+     "pass",
+     "pass",
+     "finding",
+     "finding"
+    ],
+    "class": "spiral"
    },
    {
     "x": "X_xfer",
@@ -839,109 +844,100 @@
   "loop_examples": {
    "Q2": [
     [
-     "R_22D",
      "Q2",
-     "X_22D"
+     "X_22D",
+     "R_22D"
     ]
    ],
    "Q8": [
     [
-     "Q8",
      "X_atoms",
-     "R_23Au"
+     "R_23Au",
+     "Q8"
     ]
    ],
    "Q3": [
     [
+     "X_p17",
      "R_F34c",
-     "Q3",
-     "X_p17"
-    ],
-    [
-     "X_22B",
-     "R_22B",
      "Q3"
     ],
     [
+     "X_p15a",
      "R_F27",
-     "Q3",
-     "X_p15a"
+     "Q3"
     ],
     [
-     "R_F23",
      "Q3",
-     "X_p13"
+     "X_p13",
+     "R_F23"
+    ],
+    [
+     "Q3",
+     "X_22B",
+     "R_22B"
     ]
    ]
   },
   "betti0": 1,
-  "betti1_cycle_rank": 128,
-  "n_nodes": 145,
-  "n_edges": 272
+  "betti1_cycle_rank": 134,
+  "n_nodes": 149,
+  "n_edges": 282
  },
  "swings": [
   {
    "x": "X_A",
    "label": "Path A: pair judges on Precursor Genome",
    "effective_strength": 0.663,
-   "swing_all_claims": 1.177,
-   "swing_headline": 0.357,
+   "swing_all_claims": 1.178,
+   "swing_headline": 0.358,
    "root_if_pass": 0.023,
-   "root_if_fail": 0.087
+   "root_if_fail": 0.089
   },
   {
    "x": "X_C",
    "label": "Path C: new robot runs",
    "effective_strength": 0.536,
-   "swing_all_claims": 0.967,
-   "swing_headline": 0.301,
-   "root_if_pass": 0.029,
-   "root_if_fail": 0.083
+   "swing_all_claims": 0.968,
+   "swing_headline": 0.302,
+   "root_if_pass": 0.03,
+   "root_if_fail": 0.085
   },
   {
    "x": "X_B",
    "label": "Path B: pooled ~95 targets",
    "effective_strength": 0.249,
-   "swing_all_claims": 0.461,
+   "swing_all_claims": 0.462,
    "swing_headline": 0.15,
-   "root_if_pass": 0.045,
-   "root_if_fail": 0.072
+   "root_if_pass": 0.046,
+   "root_if_fail": 0.074
   },
   {
    "x": "X_redo",
    "label": "Candidate: redo 22B on same data",
    "effective_strength": 0.187,
-   "swing_all_claims": 0.282,
-   "swing_headline": 0.113,
-   "root_if_pass": 0.049,
-   "root_if_fail": 0.069
-  },
-  {
-   "x": "X_ops",
-   "label": "23B search operators incl. database atoms",
-   "effective_strength": 0.25,
-   "swing_all_claims": 0.281,
-   "swing_headline": 0.067,
-   "root_if_pass": 0.061,
-   "root_if_fail": 0.058
+   "swing_all_claims": 0.283,
+   "swing_headline": 0.114,
+   "root_if_pass": 0.05,
+   "root_if_fail": 0.071
   },
   {
    "x": "X_tie10",
    "label": "Candidate: re-score 22B with 10 wt% tie band",
    "effective_strength": 0.229,
-   "swing_all_claims": 0.242,
-   "swing_headline": 0.099,
-   "root_if_pass": 0.05,
-   "root_if_fail": 0.068
+   "swing_all_claims": 0.243,
+   "swing_headline": 0.1,
+   "root_if_pass": 0.051,
+   "root_if_fail": 0.069
   },
   {
    "x": "X_xfer",
    "label": "23C transfer (held until 23B reports)",
    "effective_strength": 0.177,
-   "swing_all_claims": 0.152,
+   "swing_all_claims": 0.057,
    "swing_headline": 0.0,
-   "root_if_pass": 0.06,
-   "root_if_fail": 0.06
+   "root_if_pass": 0.061,
+   "root_if_fail": 0.061
   }
  ],
  "trajectory": [
@@ -1298,20 +1294,21 @@
   {
    "date": "2026-12-05",
    "experiments": [
-    "X_atoms"
+    "X_atoms",
+    "X_ops"
    ],
    "credence": {
-    "C_root": 0.06,
-    "C_new": 0.378,
+    "C_root": 0.061,
+    "C_new": 0.385,
     "C_reweight": 0.664,
-    "C_outside": 0.805,
+    "C_outside": 0.82,
     "C_better": 0.175,
     "C_bottleneck": 0.095,
     "C_nojudge": 0.475,
     "C_learned_vs_hand": 0.099,
     "C_data_limit": 0.521
    },
-   "headline_movement": 0.036
+   "headline_movement": 0.059
   }
  ],
  "tensions": {

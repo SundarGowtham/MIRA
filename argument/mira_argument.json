@@ -1234,9 +1234,9 @@
    "id": "X_ops",
    "type": "experiment",
    "label": "23B search operators incl. database atoms",
-   "date": "2026-12-06",
+   "date": "2026-12-05",
    "phase": "23",
-   "status": "running",
+   "status": "done",
    "family": "generate",
    "hypothetical": {
     "strength": 0.6,
@@ -1305,6 +1305,42 @@
    "q": "Q8",
    "date": "2026-12-05",
    "src": "PHASE23_RESULTS.md 23A"
+  },
+  {
+   "id": "R_23B1",
+   "type": "result",
+   "label": "DB-atom swap (c) recovers 8/18 Base-unseen ASTRAL sets; mutation (a) 1 (P-23B-1 holds)",
+   "verdict": "pass",
+   "q": "Q8",
+   "date": "2026-12-05",
+   "src": "PHASE23_RESULTS.md P-23B-1"
+  },
+  {
+   "id": "R_23B2",
+   "type": "result",
+   "label": "(c) recovery 8 vs 0.58 expected under random-set chance, p=3e-8 (P-23B-2 holds)",
+   "verdict": "pass",
+   "q": "Q8",
+   "date": "2026-12-05",
+   "src": "PHASE23_RESULTS.md P-23B-2"
+  },
+  {
+   "id": "R_23Bcd",
+   "type": "result",
+   "label": "Unfiltered DB swap (d) recovers 0/18, 98% invalid; element filter is what works (McNemar p=0.008)",
+   "verdict": "finding",
+   "q": "Q8",
+   "date": "2026-12-05",
+   "src": "PHASE23_RESULTS.md 23B (c) vs (d)"
+  },
+  {
+   "id": "R_23Be",
+   "type": "result",
+   "label": "[E] Needed atom supplied at pool base rate (30 vs 29 expected); model completes the set 12/30",
+   "verdict": "finding",
+   "q": "Q8",
+   "date": "2026-12-05",
+   "src": "PHASE23_RESULTS.md 23B [E]"
   }
  ],
  "edges": [
@@ -2748,6 +2784,66 @@
   {
    "s": "R_23Au",
    "t": "Q8",
+   "type": "motivates"
+  },
+  {
+   "s": "X_ops",
+   "t": "R_23B1",
+   "type": "yields"
+  },
+  {
+   "s": "X_ops",
+   "t": "R_23B2",
+   "type": "yields"
+  },
+  {
+   "s": "X_ops",
+   "t": "R_23Bcd",
+   "type": "yields"
+  },
+  {
+   "s": "X_ops",
+   "t": "R_23Be",
+   "type": "yields"
+  },
+  {
+   "s": "R_23B1",
+   "t": "C_atoms",
+   "type": "supports",
+   "w": 0.7,
+   "note": "supplying a missing atom from outside recovers sets Base never wrote; LLM mutation does not"
+  },
+  {
+   "s": "R_23B1",
+   "t": "C_outside",
+   "type": "supports",
+   "w": 0.5,
+   "note": "new support in search came from an outside database, not the model's own mutation"
+  },
+  {
+   "s": "R_23B2",
+   "t": "C_atoms",
+   "type": "supports",
+   "w": 0.4,
+   "note": "recovery far above a random-set null (weak null; see R_23Be)"
+  },
+  {
+   "s": "R_23Bcd",
+   "t": "C_atoms",
+   "type": "supports",
+   "w": 0.3,
+   "note": "outside supply works only when chemically filtered; unfiltered supply is noise"
+  },
+  {
+   "s": "R_23Be",
+   "t": "C_atoms",
+   "type": "supports",
+   "w": 0.5,
+   "note": "blocked by atom supply, not assembly: given the atom, the model writes the exact set ~40% of the time"
+  },
+  {
+   "s": "R_23Be",
+   "t": "X_xfer",
    "type": "motivates"
   }
  ]

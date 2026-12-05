@@ -8,7 +8,7 @@ Credence 0.06 (not defensible).
 Limits (assumptions): 'Better' is a single scalar
 
 ### 1. NEW: the model only reweights; new recipes come from outside
-Credence 0.38 (not defensible).
+Credence 0.39 (not defensible).
 
 #### 1.1. RL reweights inside base support; adds no recipes
 Credence 0.66 (defensible).
@@ -24,8 +24,8 @@ Evidence against: E3: self-distillation adds recipes (old) [finding 31] (w=0.08)
 Caveats (bugs touching this evidence): HF T=1.0 vs vLLM T=0.9 samples mixed (2026-11-17); Every SFT before Phase 20 truncated (2026-11-16)
 
 #### 1.3. New support must come from outside the model
-Credence 0.81 (strong).
-Evidence for: Search adds +7.2 pts new recipes, hits flat [PHASE22_RESULTS.md P-22A-1/2] (w=0.45); Phase 20 headline: support from outside [claude/PHASE20_STATUS.md] (w=0.33); RL paid to explore: new recipes 10.1% vs floor 16.1% [PHASE22_RESULTS.md P-22C-1] (w=0.33); Base n=1,024: 17/35 sets (bar 18) [PHASE22_RESULTS.md P-22D-1] (w=0.18); Globally new atoms >1% for corpus SFT and search (P-23A-2 fails) [PHASE23_RESULTS.md P-23A-2] (w=0.16)
+Credence 0.82 (strong).
+Evidence for: Search adds +7.2 pts new recipes, hits flat [PHASE22_RESULTS.md P-22A-1/2] (w=0.45); Phase 20 headline: support from outside [claude/PHASE20_STATUS.md] (w=0.33); RL paid to explore: new recipes 10.1% vs floor 16.1% [PHASE22_RESULTS.md P-22C-1] (w=0.33); DB-atom swap (c) recovers 8/18 Base-unseen ASTRAL sets; mutation (a) 1 (P-23B-1 holds) [PHASE23_RESULTS.md P-23B-1] (w=0.21); Base n=1,024: 17/35 sets (bar 18) [PHASE22_RESULTS.md P-22D-1] (w=0.18); Globally new atoms >1% for corpus SFT and search (P-23A-2 fails) [PHASE23_RESULTS.md P-23A-2] (w=0.16)
 Limits (assumptions): Absent from a 200-sample reference = cannot write
 
 ### 2. BETTER: no available judge agrees with the lab
@@ -51,15 +51,15 @@ Caveats (bugs touching this evidence): 22B design: empty tie stratum, confounded
 
 ## Outside the spine (candidates, side results)
 
+### - New recipes recombine known atoms; new atoms need outside supply
+Credence 0.91 (strong).
+Evidence for: DB-atom swap (c) recovers 8/18 Base-unseen ASTRAL sets; mutation (a) 1 (P-23B-1 holds) [PHASE23_RESULTS.md P-23B-1] (w=0.29); Search's new recipes: 37% bring a new atom (P-23A-1 fails) [PHASE23_RESULTS.md P-23A-1] (w=0.27); 17/18 Base-unseen ASTRAL sets blocked by one atom; 15 of those atoms Base writes for other targets [PHASE23_RESULTS.md 23A] (w=0.22); [E] Needed atom supplied at pool base rate (30 vs 29 expected); model completes the set 12/30 [PHASE23_RESULTS.md 23B [E]] (w=0.21); (c) recovery 8 vs 0.58 expected under random-set chance, p=3e-8 (P-23B-2 holds) [PHASE23_RESULTS.md P-23B-2] (w=0.17); Unfiltered DB swap (d) recovers 0/18, 98% invalid; element filter is what works (McNemar p=0.008) [PHASE23_RESULTS.md 23B (c) vs (d)] (w=0.12)
+Evidence against: Search's Heaps exponents are lower than the floor's (P-23A-3 fails) [PHASE23_RESULTS.md P-23A-3] (w=0.11)
+
 ### - Corpus SFT trades away base capabilities
 Credence 0.68 (defensible).
 Evidence for: SFT redistributes capability by stratum [finding 10] (w=0.16); Corpus SFT destroys a base capability [finding 16] (w=0.15); RS-SFT retains base hits (10/35) [finding 18; DECISIONS row 8] (w=0.07)
 Caveats (bugs touching this evidence): Every SFT before Phase 20 truncated (2026-11-16)
-
-### - New recipes recombine known atoms; new atoms need outside supply
-Credence 0.68 (defensible).
-Evidence for: Search's new recipes: 37% bring a new atom (P-23A-1 fails) [PHASE23_RESULTS.md P-23A-1] (w=0.27); 17/18 Base-unseen ASTRAL sets blocked by one atom; 15 of those atoms Base writes for other targets [PHASE23_RESULTS.md 23A] (w=0.22)
-Evidence against: Search's Heaps exponents are lower than the floor's (P-23A-3 fails) [PHASE23_RESULTS.md P-23A-3] (w=0.11)
 
 ### - Reward capacity was not the limit on new recipes
 Credence 0.67 (defensible).
