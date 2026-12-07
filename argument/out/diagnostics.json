@@ -8,13 +8,13 @@
   "C_cap": 0.674,
   "C_sig": 0.668,
   "C_reweight": 0.664,
-  "C_data_limit": 0.521,
-  "C_nojudge": 0.475,
+  "C_nojudge": 0.618,
+  "C_data_limit": 0.571,
   "C_new": 0.385,
-  "C_better": 0.175,
-  "C_learned_vs_hand": 0.099,
-  "C_bottleneck": 0.095,
-  "C_root": 0.061
+  "C_better": 0.249,
+  "C_bottleneck": 0.135,
+  "C_learned_vs_hand": 0.115,
+  "C_root": 0.086
  },
  "headline": [
   "C_root",
@@ -32,8 +32,8 @@
     "A_ref"
    ],
    "value": 0.15,
-   "d_headline": -2.7940535709269465,
-   "d_root": -0.14258673423359952
+   "d_headline": -2.8546370901409333,
+   "d_root": -0.20317025344758616
   },
   {
    "param": "risk",
@@ -42,8 +42,8 @@
     "A_scale"
    ],
    "value": 0.2,
-   "d_headline": -1.3866201392720805,
-   "d_root": -0.07574920256159974
+   "d_headline": -1.4188051338545111,
+   "d_root": -0.10793419714403013
   },
   {
    "param": "risk",
@@ -52,8 +52,8 @@
     "A_whole"
    ],
    "value": 0.25,
-   "d_headline": -0.881363029915929,
-   "d_root": -0.16159829879807946
+   "d_headline": -1.2558443892402156,
+   "d_root": -0.23025962057393096
   },
   {
    "param": "q",
@@ -62,8 +62,8 @@
     "D_INT"
    ],
    "value": 0.5,
-   "d_headline": 0.5870182539476967,
-   "d_root": 0.0412792856126711
+   "d_headline": 0.6468200674910038,
+   "d_root": 0.06502150580290765
   },
   {
    "param": "risk",
@@ -72,8 +72,8 @@
     "A_public"
    ],
    "value": 0.2,
-   "d_headline": -0.4131389202730917,
-   "d_root": -0.07574920256159974
+   "d_headline": -0.5886770574563511,
+   "d_root": -0.10793419714403014
   },
   {
    "param": "risk",
@@ -82,8 +82,8 @@
     "A_sameT"
    ],
    "value": 0.05,
-   "d_headline": -0.3479064591773404,
-   "d_root": -0.06378880215713664
+   "d_headline": -0.4957280483842956,
+   "d_root": -0.0908919554897096
   },
   {
    "param": "q",
@@ -92,18 +92,8 @@
     "D_ASTRAL"
    ],
    "value": 0.55,
-   "d_headline": 0.21160033126008665,
-   "d_root": 0.02486197490029428
-  },
-  {
-   "param": "q",
-   "name": "quality of D_ARROWS3",
-   "ref": [
-    "D_ARROWS3"
-   ],
-   "value": 0.7,
-   "d_headline": 0.18671106738863585,
-   "d_root": 0.03423355624487129
+   "d_headline": 0.22094338096659094,
+   "d_root": 0.026974310241553622
   },
   {
    "param": "w",
@@ -113,30 +103,8 @@
     "C_sft_noadd"
    ],
    "value": 0.8,
-   "d_headline": 0.16937964878563283,
-   "d_root": 0.023031056424841
-  },
-  {
-   "param": "w",
-   "name": "R_F34c -att-> C_nojudge",
-   "ref": [
-    "R_F34c",
-    "C_nojudge"
-   ],
-   "value": 0.4,
-   "d_headline": -0.13452561971653432,
-   "d_root": -0.024665331484374796
-  },
-  {
-   "param": "w",
-   "name": "R_F27 -sup-> C_nojudge",
-   "ref": [
-    "R_F27",
-    "C_nojudge"
-   ],
-   "value": 0.8,
-   "d_headline": 0.12589520496176457,
-   "d_root": 0.02308294114696109
+   "d_headline": 0.17916528878175506,
+   "d_root": 0.03281669642096325
   },
   {
    "param": "q",
@@ -145,40 +113,61 @@
     "D_LEE"
    ],
    "value": 0.2,
-   "d_headline": 0.11055504665672111,
-   "d_root": 0.01839277265358571
+   "d_headline": 0.15166976103403218,
+   "d_root": 0.02620765740739068
+  },
+  {
+   "param": "q",
+   "name": "quality of D_ARROWS3",
+   "ref": [
+    "D_ARROWS3"
+   ],
+   "value": 0.7,
+   "d_headline": 0.14601836415959785,
+   "d_root": 0.026772531227819106
+  },
+  {
+   "param": "q",
+   "name": "quality of D_PG",
+   "ref": [
+    "D_PG"
+   ],
+   "value": 0.7,
+   "d_headline": 0.14111939897176073,
+   "d_root": 0.0258743038080679
   },
   {
    "param": "w",
-   "name": "L_altrove -sup-> C_data_limit",
+   "name": "R_24-1 -sup-> C_nojudge",
    "ref": [
-    "L_altrove",
-    "C_data_limit"
+    "R_24-1",
+    "C_nojudge"
    ],
-   "value": 0.3,
-   "d_headline": 0.08679514132780156,
-   "d_root": 0.01591392729945742
+   "value": 0.15,
+   "d_headline": 0.11378450168536475,
+   "d_root": 0.020862438379899
   },
   {
    "param": "w",
-   "name": "L_alab -sup-> C_data_limit",
+   "name": "R_24-4 -sup-> C_nojudge",
    "ref": [
-    "L_alab",
-    "C_data_limit"
+    "R_24-4",
+    "C_nojudge"
    ],
-   "value": 0.3,
-   "d_headline": 0.08679514132780156,
-   "d_root": 0.01591392729945742
+   "value": 0.4,
+   "d_headline": 0.11378450168536475,
+   "d_root": 0.020862438379899
   },
   {
-   "param": "taint",
-   "name": "taint by B_conf",
+   "param": "w",
+   "name": "R_24s -sup-> C_nojudge",
    "ref": [
-    "B_conf"
+    "R_24s",
+    "C_nojudge"
    ],
-   "value": 0.6,
-   "d_headline": -0.07278050622322364,
-   "d_root": -0.013344337795128359
+   "value": 0.1,
+   "d_headline": 0.11378450168536475,
+   "d_root": 0.020862438379899
   },
   {
    "param": "w",
@@ -188,8 +177,8 @@
     "C_wrong"
    ],
    "value": 0.2,
-   "d_headline": 0.0681960570958495,
-   "d_root": 0.012503777033258565
+   "d_headline": 0.09717180408656044,
+   "d_root": 0.017816492975688217
   },
   {
    "param": "risk",
@@ -198,8 +187,8 @@
     "A_scalar"
    ],
    "value": 0.1,
-   "d_headline": -0.06733262449919977,
-   "d_root": -0.06733262449919977
+   "d_headline": -0.09594150857247123,
+   "d_root": -0.09594150857247123
   },
   {
    "param": "w",
@@ -209,41 +198,8 @@
     "C_wrong"
    ],
    "value": 0.5,
-   "d_headline": 0.06662973581689356,
-   "d_root": 0.012216591338534503
-  },
-  {
-   "param": "w",
-   "name": "R_20h -sup-> C_outside",
-   "ref": [
-    "R_20h",
-    "C_outside"
-   ],
-   "value": 0.5,
-   "d_headline": 0.058114815491675305,
-   "d_root": 0.0027825404713084185
-  },
-  {
-   "param": "w",
-   "name": "R_22A -sup-> C_outside",
-   "ref": [
-    "R_22A",
-    "C_outside"
-   ],
-   "value": 0.7,
-   "d_headline": 0.058114815491675305,
-   "d_root": 0.0027825404713084185
-  },
-  {
-   "param": "w",
-   "name": "R_22C -sup-> C_outside",
-   "ref": [
-    "R_22C",
-    "C_outside"
-   ],
-   "value": 0.5,
-   "d_headline": 0.058114815491675305,
-   "d_root": 0.0027825404713084185
+   "d_headline": 0.09493997029826097,
+   "d_root": 0.017407285269955806
   },
   {
    "param": "sev",
@@ -253,8 +209,8 @@
     "R_F28"
    ],
    "value": 0.4,
-   "d_headline": -0.055524779847411304,
-   "d_root": -0.010180492782112086
+   "d_headline": -0.07911664191521749,
+   "d_root": -0.014506071058296505
   },
   {
    "param": "sev",
@@ -264,30 +220,74 @@
     "R_F24"
    ],
    "value": 0.3,
-   "d_headline": -0.0545568456766796,
-   "d_root": -0.010003021626606852
+   "d_headline": -0.07773744326924836,
+   "d_root": -0.014253194380550577
   },
   {
    "param": "w",
-   "name": "L_yue -sup-> C_reweight",
+   "name": "R_F34c -att-> C_nojudge",
    "ref": [
-    "L_yue",
-    "C_reweight"
+    "R_F34c",
+    "C_nojudge"
    ],
    "value": 0.4,
-   "d_headline": 0.05342879564274892,
-   "d_root": 0.0029187436047838702
+   "d_headline": -0.07637485838387785,
+   "d_root": -0.014003363843110342
   },
   {
    "param": "w",
-   "name": "L_leash -sup-> C_reweight",
+   "name": "R_F27 -sup-> C_nojudge",
    "ref": [
-    "L_leash",
-    "C_reweight"
+    "R_F27",
+    "C_nojudge"
    ],
-   "value": 0.2,
-   "d_headline": 0.05342879564274892,
-   "d_root": 0.0029187436047838702
+   "value": 0.8,
+   "d_headline": 0.07147507270678087,
+   "d_root": 0.013104985986292821
+  },
+  {
+   "param": "w",
+   "name": "R_F24 -sup-> C_wrong",
+   "ref": [
+    "R_F24",
+    "C_wrong"
+   ],
+   "value": 0.8,
+   "d_headline": 0.0680202628605923,
+   "d_root": 0.012471545082981752
+  },
+  {
+   "param": "w",
+   "name": "R_20h -sup-> C_outside",
+   "ref": [
+    "R_20h",
+    "C_outside"
+   ],
+   "value": 0.5,
+   "d_headline": 0.05929708602345586,
+   "d_root": 0.0039648110030889635
+  },
+  {
+   "param": "w",
+   "name": "R_22A -sup-> C_outside",
+   "ref": [
+    "R_22A",
+    "C_outside"
+   ],
+   "value": 0.7,
+   "d_headline": 0.05929708602345586,
+   "d_root": 0.0039648110030889635
+  },
+  {
+   "param": "w",
+   "name": "R_22C -sup-> C_outside",
+   "ref": [
+    "R_22C",
+    "C_outside"
+   ],
+   "value": 0.5,
+   "d_headline": 0.05929708602345586,
+   "d_root": 0.0039648110030889635
   }
  ],
  "revisits": {
@@ -541,10 +541,16 @@
     "x": "X_A",
     "label": "Path A: pair judges on Precursor Genome",
     "date": "2026-12-07",
-    "status": "planned",
+    "status": "done",
     "scale": 3.66,
-    "verdicts": [],
-    "class": "spiral (predicted)"
+    "verdicts": [
+     "pass",
+     "fail",
+     "pass",
+     "fail",
+     "finding"
+    ],
+    "class": "spiral"
    },
    {
     "x": "X_B",
@@ -553,7 +559,7 @@
     "status": "planned",
     "scale": 3.35,
     "verdicts": [],
-    "class": "spiral (predicted)"
+    "class": "shift (predicted)"
    },
    {
     "x": "X_C",
@@ -726,14 +732,7 @@
   ]
  },
  "flags": {
-  "reproposed_after_cancel": [
-   {
-    "planned": "X_A",
-    "cancelled": "X_p15pg",
-    "cancelled_on": "2026-09-24",
-    "note": "cancelled before any data was downloaded; no reason recorded (PHASE15_SUMMARY.md); picked up 2026-12-07 as Phase 24 (X_A), the only untouched lab-truth dataset that can test C_nojudge (R_F27 vs R_F34c) on new chemistry, and the world-model paper's first dataset"
-   }
-  ],
+  "reproposed_after_cancel": [],
   "known_confound_reuse": [
    {
     "experiment": "X_22B",
@@ -844,9 +843,9 @@
   "loop_examples": {
    "Q2": [
     [
+     "X_22D",
      "R_22D",
-     "Q2",
-     "X_22D"
+     "Q2"
     ]
    ],
    "Q8": [
@@ -858,77 +857,68 @@
    ],
    "Q3": [
     [
+     "Q3",
      "X_p13",
-     "R_F23",
-     "Q3"
+     "R_F23"
     ],
     [
-     "R_22B",
      "Q3",
-     "X_22B"
+     "X_p15a",
+     "R_F27"
     ],
     [
-     "R_F27",
      "Q3",
-     "X_p15a"
-    ],
-    [
      "X_p17",
-     "R_F34c",
-     "Q3"
+     "R_F34c"
+    ],
+    [
+     "Q3",
+     "X_22B",
+     "R_22B"
     ]
    ]
   },
   "betti0": 1,
-  "betti1_cycle_rank": 137,
-  "n_nodes": 150,
-  "n_edges": 286
+  "betti1_cycle_rank": 143,
+  "n_nodes": 155,
+  "n_edges": 297
  },
  "swings": [
-  {
-   "x": "X_A",
-   "label": "Path A: pair judges on Precursor Genome",
-   "effective_strength": 0.546,
-   "swing_all_claims": 0.985,
-   "swing_headline": 0.307,
-   "root_if_pass": 0.029,
-   "root_if_fail": 0.085
-  },
   {
    "x": "X_C",
    "label": "Path C: new robot runs",
    "effective_strength": 0.536,
-   "swing_all_claims": 0.968,
-   "swing_headline": 0.302,
-   "root_if_pass": 0.03,
-   "root_if_fail": 0.085
+   "swing_all_claims": 0.657,
+   "swing_headline": 0.189,
+   "root_if_pass": 0.063,
+   "root_if_fail": 0.098
   },
   {
    "x": "X_B",
    "label": "Path B: pooled ~95 targets",
    "effective_strength": 0.249,
-   "swing_all_claims": 0.462,
-   "swing_headline": 0.15,
-   "root_if_pass": 0.046,
-   "root_if_fail": 0.074
+   "swing_all_claims": 0.295,
+   "swing_headline": 0.086,
+   "root_if_pass": 0.077,
+   "root_if_fail": 0.093
   },
   {
    "x": "X_redo",
    "label": "Candidate: redo 22B on same data",
    "effective_strength": 0.187,
-   "swing_all_claims": 0.283,
-   "swing_headline": 0.114,
-   "root_if_pass": 0.05,
-   "root_if_fail": 0.071
+   "swing_all_claims": 0.147,
+   "swing_headline": 0.064,
+   "root_if_pass": 0.08,
+   "root_if_fail": 0.091
   },
   {
    "x": "X_tie10",
    "label": "Candidate: re-score 22B with 10 wt% tie band",
    "effective_strength": 0.229,
-   "swing_all_claims": 0.243,
-   "swing_headline": 0.1,
-   "root_if_pass": 0.051,
-   "root_if_fail": 0.069
+   "swing_all_claims": 0.134,
+   "swing_headline": 0.058,
+   "root_if_pass": 0.08,
+   "root_if_fail": 0.091
   },
   {
    "x": "X_xfer",
@@ -936,8 +926,8 @@
    "effective_strength": 0.177,
    "swing_all_claims": 0.057,
    "swing_headline": 0.0,
-   "root_if_pass": 0.061,
-   "root_if_fail": 0.061
+   "root_if_pass": 0.086,
+   "root_if_fail": 0.086
   }
  ],
  "trajectory": [
@@ -1309,17 +1299,28 @@
     "C_data_limit": 0.521
    },
    "headline_movement": 0.059
+  },
+  {
+   "date": "2026-12-07",
+   "experiments": [
+    "X_A"
+   ],
+   "credence": {
+    "C_root": 0.086,
+    "C_new": 0.385,
+    "C_reweight": 0.664,
+    "C_outside": 0.82,
+    "C_better": 0.249,
+    "C_bottleneck": 0.135,
+    "C_nojudge": 0.618,
+    "C_learned_vs_hand": 0.115,
+    "C_data_limit": 0.571
+   },
+   "headline_movement": 0.139
   }
  ],
  "tensions": {
   "contested": [
-   {
-    "claim": "C_nojudge",
-    "for": 0.591,
-    "against": 0.244,
-    "balance": 0.413,
-    "p": 0.475
-   },
    {
     "claim": "C_sig",
     "for": 0.48,
@@ -1328,22 +1329,36 @@
     "p": 0.668
    },
    {
+    "claim": "C_nojudge",
+    "for": 1.183,
+    "against": 0.244,
+    "balance": 0.207,
+    "p": 0.618
+   },
+   {
     "claim": "C_reweight",
     "for": 2.239,
     "against": 0.388,
     "balance": 0.173,
     "p": 0.664
+   },
+   {
+    "claim": "C_learned_vs_hand",
+    "for": 0.147,
+    "against": 1.0,
+    "balance": 0.147,
+    "p": 0.115
    }
   ],
   "reversals": [
    {
     "claim": "C_nojudge",
-    "earlier": "R_F27",
-    "earlier_date": "2026-09-24",
-    "earlier_sign": 1,
-    "later": "R_F34c",
-    "later_date": "2026-10-28",
-    "later_sign": -1,
+    "earlier": "R_F34c",
+    "earlier_date": "2026-10-28",
+    "earlier_sign": -1,
+    "later": "R_24-4",
+    "later_date": "2026-12-07",
+    "later_sign": 1,
     "status": "standing",
     "weight": 0.244
    },

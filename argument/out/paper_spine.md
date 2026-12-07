@@ -4,7 +4,7 @@ Each section is a claim. Height in the 3D view = credence. Evidence is sorted by
 (strength x data quality x validity after bugs). Edit the JSON, rerun, and this outline changes.
 
 ##  Innovation = new x better; MIRA measures both halves
-Credence 0.06 (not defensible).
+Credence 0.09 (not defensible).
 Limits (assumptions): 'Better' is a single scalar
 
 ### 1. NEW: the model only reweights; new recipes come from outside
@@ -29,11 +29,11 @@ Evidence for: Search adds +7.2 pts new recipes, hits flat [PHASE22_RESULTS.md P-
 Limits (assumptions): Absent from a 200-sample reference = cannot write
 
 ### 2. BETTER: no available judge agrees with the lab
-Credence 0.17 (not defensible).
+Credence 0.25 (not defensible).
 
 #### 2.1. No judge beats a carbonate heuristic on lab data
-Credence 0.48 (contested).
-Evidence for: ARROWS3: no judge beats 'avoid carbonates' [finding 27] (w=0.46); 22B: every judge at chance (0.49-0.52) [PHASE22_RESULTS.md] (w=0.06); Ranker v2 gate: 21/35, bar 24 [finding 19; DECISIONS row 6] (w=0.05); Comparator: zero power on ASTRAL pairs [finding 23] (w=0.02)
+Credence 0.62 (contested).
+Evidence for: ARROWS3: no judge beats 'avoid carbonates' [finding 27] (w=0.46); PG tie stratum: checker 0.513 [0.413,0.611], n=77; finding 34 does not replicate (P-24-4 fails) [docs/phases/PHASE24_RESULTS.md P-24-4] (w=0.36); PG matched T: no judge beats carbonate rule (P-24-1 holds, uninformative: n=86, CI uppers to +0.14) [docs/phases/PHASE24_RESULTS.md P-24-1] (w=0.14); [E] PG Tammann-normalized arm: judges 0.62-0.64 but below 'hotter' 0.77; they pick the hotter recipe 75-79% [docs/phases/PHASE24_RESULTS.md secondary arm [E]] (w=0.09); 22B: every judge at chance (0.49-0.52) [PHASE22_RESULTS.md] (w=0.06); Ranker v2 gate: 21/35, bar 24 [finding 19; DECISIONS row 6] (w=0.05); Comparator: zero power on ASTRAL pairs [finding 23] (w=0.02)
 Evidence against: Tie stratum: only 5-ch checker beats chance (0.584) [finding 34] (w=0.24)
 Limits (assumptions): Judges must be scored on whole recipes; Compare routes at the same temperature
 Caveats (bugs touching this evidence): 22B design: empty tie stratum, confounded training (2026-12-02); Comparator C7 scale: 99.99% of margins (2026-09-19); ASTRAL label = precursor class (confound) (2026-09-19)
@@ -44,8 +44,8 @@ Evidence for: Carbonate shift real, wrong construct [finding 24] (w=0.20); Polic
 Caveats (bugs touching this evidence): Every SFT before Phase 20 truncated (2026-11-16)
 
 #### 2.3. Public lab data is too small to judge a judge
-Credence 0.52 (contested).
-Evidence for: Altrove: temperature carries rankings [arXiv 2611.22623] (w=0.30); A-Lab correction: noisy XRD labels [Nature 2026] (w=0.30); Tie stratum: only 5-ch checker beats chance (0.584) [finding 34] (w=0.18); Comparator: zero power on ASTRAL pairs [finding 23] (w=0.09); 22B: every judge at chance (0.49-0.52) [PHASE22_RESULTS.md] (w=0.07)
+Credence 0.57 (contested).
+Evidence for: PG matched T: no judge beats carbonate rule (P-24-1 holds, uninformative: n=86, CI uppers to +0.14) [docs/phases/PHASE24_RESULTS.md P-24-1] (w=0.36); Altrove: temperature carries rankings [arXiv 2611.22623] (w=0.30); A-Lab correction: noisy XRD labels [Nature 2026] (w=0.30); Tie stratum: only 5-ch checker beats chance (0.584) [finding 34] (w=0.18); PG matched T: paper DFT reaction energy ranks at chance, 0.529 [0.430,0.627] (P-24-2 fails) [docs/phases/PHASE24_RESULTS.md P-24-2] (w=0.18); Comparator: zero power on ASTRAL pairs [finding 23] (w=0.09); 22B: every judge at chance (0.49-0.52) [PHASE22_RESULTS.md] (w=0.07)
 Limits (assumptions): Public lab data only; Judges must be scored on whole recipes
 Caveats (bugs touching this evidence): 22B design: empty tie stratum, confounded training (2026-12-02); Comparator C7 scale: 99.99% of margins (2026-09-19)
 
@@ -73,14 +73,14 @@ Evidence for: Phase 19: RL written later (19E-1 holds) [PHASE19_RESULTS.md] (w=0
 Evidence against: Phase 18: 18A-1, 18B-1, 18C-1 fail [PHASE18_RESULTS.md] (w=0.13)
 Caveats (bugs touching this evidence): Every SFT before Phase 20 truncated (2026-11-16)
 
+### - The judge, not generation, is the bottleneck
+Credence 0.14 (not defensible).
+Evidence for: Math discovery works with exact verifiers [Lean-certified proof, Nov 2026] (w=0.40); Hardening: capacity 17.7%, bar 40% [finding 9; DECISIONS row 2] (w=0.20); Low-T objective: 23.8%, just under bar [finding 15; DECISIONS row 3] (w=0.12)
+Caveats (bugs touching this evidence): Every SFT before Phase 20 truncated (2026-11-16)
+
 ### - Learned judges do not beat hand-built ones
-Credence 0.10 (not defensible).
-Evidence for: 22B: every judge at chance (0.49-0.52) [PHASE22_RESULTS.md] (w=0.06)
+Credence 0.12 (not defensible).
+Evidence for: PG matched T: no judge beats thermo rule (P-24-3 holds, uninformative) [docs/phases/PHASE24_RESULTS.md P-24-3] (w=0.09); 22B: every judge at chance (0.49-0.52) [PHASE22_RESULTS.md] (w=0.06)
 Evidence against: ARROWS3: data-updated physics judge finds routes [Nat. Commun. 2023] (w=0.50); Walters 2026: learned model beats Tammann [arXiv 2611.23527] (w=0.50)
 Limits (assumptions): Judges must be scored on whole recipes
 Caveats (bugs touching this evidence): 22B design: empty tie stratum, confounded training (2026-12-02)
-
-### - The judge, not generation, is the bottleneck
-Credence 0.10 (not defensible).
-Evidence for: Math discovery works with exact verifiers [Lean-certified proof, Nov 2026] (w=0.40); Hardening: capacity 17.7%, bar 40% [finding 9; DECISIONS row 2] (w=0.20); Low-T objective: 23.8%, just under bar [finding 15; DECISIONS row 3] (w=0.12)
-Caveats (bugs touching this evidence): Every SFT before Phase 20 truncated (2026-11-16)

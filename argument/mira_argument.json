@@ -161,7 +161,7 @@
    "n_chem": 39,
    "quality": 0.7,
    "src": "arXiv 2607.09903; github.com/lauren-walters/precursor-genome@78cb026 (ledger sha256 f8b8aabb...); results/phase24/stage0_inventory.json",
-   "status": "opened",
+   "status": "used",
    "license": "CC BY 4.0",
    "note": "quality 0.85->0.7: each pair run once (no replicates, no stated phase-fraction noise), one Tammann temperature per pair, so only 86 decisive product-matched comparisons at matched T"
   },
@@ -522,7 +522,7 @@
    "type": "experiment",
    "label": "Path A: pair judges on Precursor Genome",
    "date": "2026-12-07",
-   "status": "planned",
+   "status": "done",
    "family": "judge-eval",
    "hypothetical": {
     "strength": 0.6,
@@ -533,7 +533,8 @@
     }
    },
    "phase": "24",
-   "note": "Re-proposal of X_p15pg is not a repeat: that task was cancelled 2026-09-24 before any data was downloaded; no Precursor Genome file was opened until 2026-12-07. Gate G24 FAILED on its count criterion under the spec's matched-T outcome (86 decisive < 150; 61 products, 77 carbonate-tied); user instructed 2026-12-07 to proceed without waiting. Primary arm = matched T (underpowered, power rule in prereg); secondary = Tammann-normalized (345 decisive, hotter recipe wins 86% of T-differing items, temperature-confounded)."
+   "note": "Re-proposal of X_p15pg is not a repeat: that task was cancelled 2026-09-24 before any data was downloaded; no Precursor Genome file was opened until 2026-12-07. Gate G24 FAILED on its count criterion under the spec's matched-T outcome (86 decisive < 150; 61 products, 77 carbonate-tied); user instructed 2026-12-07 to proceed without waiting. Primary arm = matched T (underpowered, power rule in prereg); secondary = Tammann-normalized (345 decisive, hotter recipe wins 86% of T-differing items, temperature-confounded).",
+   "src": "docs/phases/PHASE24_RESULTS.md; results/phase24/stage1_scores.json; results/phase24/stage1_items.jsonl; results/phase24/transitions.jsonl; results/phase24/README.md (Stage 2 [E] world-model export); research/phase24/stage2_export.py"
   },
   {
    "id": "X_B",
@@ -1352,6 +1353,51 @@
    "label": "Phase 24 pre-registration: product-matched comparisons, outcome = wt fraction of X, |d|>=5wt%, cluster bootstrap over products",
    "date": "2026-12-07",
    "src": "docs/phases/PHASE24_PREREG.md; research/phase24/stage0_inventory.py; research/phase24/adapter.py; research/phase24/stage1_score.py; results/phase24/stage0_inventory.json; results/phase24/stage0_comparisons.jsonl; results/phase24/stage0_adapter_examples.json"
+  },
+  {
+   "id": "R_24-1",
+   "type": "result",
+   "label": "PG matched T: no judge beats carbonate rule (P-24-1 holds, uninformative: n=86, CI uppers to +0.14)",
+   "verdict": "pass",
+   "q": "Q3",
+   "date": "2026-12-07",
+   "src": "docs/phases/PHASE24_RESULTS.md P-24-1"
+  },
+  {
+   "id": "R_24-2",
+   "type": "result",
+   "label": "PG matched T: paper DFT reaction energy ranks at chance, 0.529 [0.430,0.627] (P-24-2 fails)",
+   "verdict": "fail",
+   "q": "Q3",
+   "date": "2026-12-07",
+   "src": "docs/phases/PHASE24_RESULTS.md P-24-2"
+  },
+  {
+   "id": "R_24-3",
+   "type": "result",
+   "label": "PG matched T: no judge beats thermo rule (P-24-3 holds, uninformative)",
+   "verdict": "pass",
+   "q": "Q3",
+   "date": "2026-12-07",
+   "src": "docs/phases/PHASE24_RESULTS.md P-24-3"
+  },
+  {
+   "id": "R_24-4",
+   "type": "result",
+   "label": "PG tie stratum: checker 0.513 [0.413,0.611], n=77; finding 34 does not replicate (P-24-4 fails)",
+   "verdict": "fail",
+   "q": "Q3",
+   "date": "2026-12-07",
+   "src": "docs/phases/PHASE24_RESULTS.md P-24-4"
+  },
+  {
+   "id": "R_24s",
+   "type": "result",
+   "label": "[E] PG Tammann-normalized arm: judges 0.62-0.64 but below 'hotter' 0.77; they pick the hotter recipe 75-79%",
+   "verdict": "finding",
+   "q": "Q3",
+   "date": "2026-12-07",
+   "src": "docs/phases/PHASE24_RESULTS.md secondary arm [E]"
   }
  ],
  "edges": [
@@ -2876,6 +2922,73 @@
    "s": "X_A",
    "t": "M_comparator",
    "type": "uses"
+  },
+  {
+   "s": "X_A",
+   "t": "R_24-1",
+   "type": "yields"
+  },
+  {
+   "s": "X_A",
+   "t": "R_24-2",
+   "type": "yields"
+  },
+  {
+   "s": "X_A",
+   "t": "R_24-3",
+   "type": "yields"
+  },
+  {
+   "s": "X_A",
+   "t": "R_24-4",
+   "type": "yields"
+  },
+  {
+   "s": "X_A",
+   "t": "R_24s",
+   "type": "yields"
+  },
+  {
+   "s": "R_24-1",
+   "t": "C_nojudge",
+   "type": "supports",
+   "w": 0.15,
+   "note": "consistent on new lab data, but underpowered (G24 count failed, 86<150); not a second independent confirmation"
+  },
+  {
+   "s": "R_24-1",
+   "t": "C_data_limit",
+   "type": "supports",
+   "w": 0.4,
+   "note": "1,035 robot reactions yield only 86 decisive matched-T comparisons; CIs too wide to be informative"
+  },
+  {
+   "s": "R_24-2",
+   "t": "C_data_limit",
+   "type": "supports",
+   "w": 0.2,
+   "note": "published physics also at chance at matched T; CI [0.430,0.627] cannot separate small effects"
+  },
+  {
+   "s": "R_24-3",
+   "t": "C_learned_vs_hand",
+   "type": "supports",
+   "w": 0.1,
+   "note": "learned comparator 0.527 vs hand checker 0.547 vs physics 0.529 at matched T; no ordering resolvable"
+  },
+  {
+   "s": "R_24-4",
+   "t": "C_nojudge",
+   "type": "supports",
+   "w": 0.4,
+   "note": "pre-registered replication of R_F34c's tie-stratum positive fails on new chemistry (0.513, n=77): R_F34c read as specific to ARROWS3 YBCO"
+  },
+  {
+   "s": "R_24s",
+   "t": "C_nojudge",
+   "type": "supports",
+   "w": 0.1,
+   "note": "[E] judges' apparent wins over the rules come from preferring higher T (the temperature hack), not precursor chemistry"
   }
  ]
 }
