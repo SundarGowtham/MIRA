@@ -1,0 +1,212 @@
+[
+ {
+  "product": "Li1.5Co1.5O6",
+  "sample_a": "PG_0822",
+  "sample_b": "PG_0824",
+  "recipe_a": {
+   "target": "Li1.5Co1.5O6",
+   "precursors": [
+    "CoO",
+    "Li2CO3"
+   ],
+   "amounts": [
+    2.0,
+    1.0
+   ],
+   "conditions": {
+    "T": 400.0,
+    "t_h": 1.0,
+    "atmosphere": "air"
+   }
+  },
+  "recipe_b": {
+   "target": "Li1.5Co1.5O6",
+   "precursors": [
+    "CoO",
+    "LiOH"
+   ],
+   "amounts": [
+    1.0,
+    1.0
+   ],
+   "conditions": {
+    "T": 200.0,
+    "t_h": 1.0,
+    "atmosphere": "air"
+   }
+  },
+  "frac_a": 0.262,
+  "frac_b": 0.0,
+  "carbonate_tied": false,
+  "matched_T": false,
+  "route_a_repr": "PredictedRoute(target_formula='Li1.5Co1.5O6', precursors=[PredictedPrecursor(formula='CoO', amount=2.0), PredictedPrecursor(formula='Li2CO3', amount=1.0)], operations=[PredictedOperation(type='HeatingOperation', conditions=PredictedConditions(heating_temperature=[400.0], heating_time=[1.0], heating_atmosphere=['air'], mixing_media=None, atmosphere=None))], reaction_string='')"
+ },
+ {
+  "product": "FeBi25O39",
+  "sample_a": "PG_0612",
+  "sample_b": "PG_0613",
+  "recipe_a": {
+   "target": "FeBi25O39",
+   "precursors": [
+    "Bi2O3",
+    "Fe3O4"
+   ],
+   "amounts": [
+    3.0,
+    2.0
+   ],
+   "conditions": {
+    "T": 500.0,
+    "t_h": 1.0,
+    "atmosphere": "air"
+   }
+  },
+  "recipe_b": {
+   "target": "FeBi25O39",
+   "precursors": [
+    "Bi2O3",
+    "Fe2O3"
+   ],
+   "amounts": [
+    1.0,
+    1.0
+   ],
+   "conditions": {
+    "T": 500.0,
+    "t_h": 1.0,
+    "atmosphere": "air"
+   }
+  },
+  "frac_a": 0.0,
+  "frac_b": 0.0914,
+  "carbonate_tied": true,
+  "matched_T": true,
+  "route_a_repr": "PredictedRoute(target_formula='FeBi25O39', precursors=[PredictedPrecursor(formula='Bi2O3', amount=3.0), PredictedPrecursor(formula='Fe3O4', amount=2.0)], operations=[PredictedOperation(type='HeatingOperation', conditions=PredictedConditions(heating_temperature=[500.0], heating_time=[1.0], heating_atmosphere=['air'], mixing_media=None, atmosphere=None))], reaction_string='')"
+ },
+ {
+  "product": "Ag12P4.032O15.936",
+  "sample_a": "PG_0131",
+  "sample_b": "PG_0134",
+  "recipe_a": {
+   "target": "Ag12P4.032O15.936",
+   "precursors": [
+    "Ag2O",
+    "(NH4)2HPO4"
+   ],
+   "amounts": [
+    1.0,
+    1.0
+   ],
+   "conditions": {
+    "T": 200.0,
+    "t_h": 1.0,
+    "atmosphere": "air"
+   }
+  },
+  "recipe_b": {
+   "target": "Ag12P4.032O15.936",
+   "precursors": [
+    "Ag2O",
+    "NH4H2PO4"
+   ],
+   "amounts": [
+    1.0,
+    1.0
+   ],
+   "conditions": {
+    "T": 200.0,
+    "t_h": 1.0,
+    "atmosphere": "air"
+   }
+  },
+  "frac_a": 0.4955,
+  "frac_b": 0.0,
+  "carbonate_tied": true,
+  "matched_T": true,
+  "route_a_repr": "PredictedRoute(target_formula='Ag12P4.032O15.936', precursors=[PredictedPrecursor(formula='Ag2O', amount=1.0), PredictedPrecursor(formula='(NH4)2HPO4', amount=1.0)], operations=[PredictedOperation(type='HeatingOperation', conditions=PredictedConditions(heating_temperature=[200.0], heating_time=[1.0], heating_atmosphere=['air'], mixing_media=None, atmosphere=None))], reaction_string='')"
+ },
+ {
+  "product": "LiMn2O4",
+  "sample_a": "PG_2226",
+  "sample_b": "PG_2227",
+  "recipe_a": {
+   "target": "LiMn2O4",
+   "precursors": [
+    "Li2CO3",
+    "MnO"
+   ],
+   "amounts": [
+    1.0,
+    2.0
+   ],
+   "conditions": {
+    "T": 400.0,
+    "t_h": 1.0,
+    "atmosphere": "air"
+   }
+  },
+  "recipe_b": {
+   "target": "LiMn2O4",
+   "precursors": [
+    "Li2CO3",
+    "Mn3O4"
+   ],
+   "amounts": [
+    3.0,
+    2.0
+   ],
+   "conditions": {
+    "T": 400.0,
+    "t_h": 1.0,
+    "atmosphere": "air"
+   }
+  },
+  "frac_a": 0.0,
+  "frac_b": 0.7363,
+  "carbonate_tied": true,
+  "matched_T": true,
+  "route_a_repr": "PredictedRoute(target_formula='LiMn2O4', precursors=[PredictedPrecursor(formula='Li2CO3', amount=1.0), PredictedPrecursor(formula='MnO', amount=2.0)], operations=[PredictedOperation(type='HeatingOperation', conditions=PredictedConditions(heating_temperature=[400.0], heating_time=[1.0], heating_atmosphere=['air'], mixing_media=None, atmosphere=None))], reaction_string='')"
+ },
+ {
+  "product": "BaMoO4",
+  "sample_a": "PG_0430",
+  "sample_b": "PG_0530",
+  "recipe_a": {
+   "target": "BaMoO4",
+   "precursors": [
+    "BaCO3",
+    "MoO3"
+   ],
+   "amounts": [
+    1.0,
+    1.0
+   ],
+   "conditions": {
+    "T": 400.0,
+    "t_h": 1.0,
+    "atmosphere": "air"
+   }
+  },
+  "recipe_b": {
+   "target": "BaMoO4",
+   "precursors": [
+    "BaO2",
+    "MoO3"
+   ],
+   "amounts": [
+    1.0,
+    1.0
+   ],
+   "conditions": {
+    "T": 200.0,
+    "t_h": 1.0,
+    "atmosphere": "air"
+   }
+  },
+  "frac_a": 0.495,
+  "frac_b": 0.0,
+  "carbonate_tied": false,
+  "matched_T": false,
+  "route_a_repr": "PredictedRoute(target_formula='BaMoO4', precursors=[PredictedPrecursor(formula='BaCO3', amount=1.0), PredictedPrecursor(formula='MoO3', amount=1.0)], operations=[PredictedOperation(type='HeatingOperation', conditions=PredictedConditions(heating_temperature=[400.0], heating_time=[1.0], heating_atmosphere=['air'], mixing_media=None, atmosphere=None))], reaction_string='')"
+ }
+]

@@ -540,9 +540,9 @@
    {
     "x": "X_A",
     "label": "Path A: pair judges on Precursor Genome",
-    "date": "2026-12-10",
+    "date": "2026-12-07",
     "status": "planned",
-    "scale": 3.73,
+    "scale": 3.66,
     "verdicts": [],
     "class": "spiral (predicted)"
    },
@@ -731,7 +731,7 @@
     "planned": "X_A",
     "cancelled": "X_p15pg",
     "cancelled_on": "2026-09-24",
-    "note": "cancelled before any data was downloaded; no reason recorded (PHASE15_SUMMARY.md)"
+    "note": "cancelled before any data was downloaded; no reason recorded (PHASE15_SUMMARY.md); picked up 2026-12-07 as Phase 24 (X_A), the only untouched lab-truth dataset that can test C_nojudge (R_F27 vs R_F34c) on new chemistry, and the world-model paper's first dataset"
    }
   ],
   "known_confound_reuse": [
@@ -844,55 +844,55 @@
   "loop_examples": {
    "Q2": [
     [
+     "R_22D",
      "Q2",
-     "X_22D",
-     "R_22D"
+     "X_22D"
     ]
    ],
    "Q8": [
     [
-     "X_atoms",
      "R_23Au",
-     "Q8"
+     "Q8",
+     "X_atoms"
     ]
    ],
    "Q3": [
     [
+     "X_p13",
+     "R_F23",
+     "Q3"
+    ],
+    [
+     "R_22B",
+     "Q3",
+     "X_22B"
+    ],
+    [
+     "R_F27",
+     "Q3",
+     "X_p15a"
+    ],
+    [
      "X_p17",
      "R_F34c",
      "Q3"
-    ],
-    [
-     "X_p15a",
-     "R_F27",
-     "Q3"
-    ],
-    [
-     "Q3",
-     "X_p13",
-     "R_F23"
-    ],
-    [
-     "Q3",
-     "X_22B",
-     "R_22B"
     ]
    ]
   },
   "betti0": 1,
-  "betti1_cycle_rank": 134,
-  "n_nodes": 149,
-  "n_edges": 282
+  "betti1_cycle_rank": 137,
+  "n_nodes": 150,
+  "n_edges": 286
  },
  "swings": [
   {
    "x": "X_A",
    "label": "Path A: pair judges on Precursor Genome",
-   "effective_strength": 0.663,
-   "swing_all_claims": 1.178,
-   "swing_headline": 0.358,
-   "root_if_pass": 0.023,
-   "root_if_fail": 0.089
+   "effective_strength": 0.546,
+   "swing_all_claims": 0.985,
+   "swing_headline": 0.307,
+   "root_if_pass": 0.029,
+   "root_if_fail": 0.085
   },
   {
    "x": "X_C",

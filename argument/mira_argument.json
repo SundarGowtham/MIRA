@@ -154,14 +154,16 @@
   {
    "id": "D_PG",
    "type": "dataset",
-   "label": "Precursor Genome (1,000 pairs)",
+   "label": "Precursor Genome (1,035 pairs)",
    "lab_truth": true,
    "unit": "pair",
-   "n_units": 1000,
+   "n_units": 1035,
    "n_chem": 39,
-   "quality": 0.85,
-   "src": "arXiv 2607.09903 (preprint; license unverified)",
-   "status": "unopened"
+   "quality": 0.7,
+   "src": "arXiv 2607.09903; github.com/lauren-walters/precursor-genome@78cb026 (ledger sha256 f8b8aabb...); results/phase24/stage0_inventory.json",
+   "status": "opened",
+   "license": "CC BY 4.0",
+   "note": "quality 0.85->0.7: each pair run once (no replicates, no stated phase-fraction noise), one Tammann temperature per pair, so only 86 decisive product-matched comparisons at matched T"
   },
   {
    "id": "D_ALAB",
@@ -375,7 +377,7 @@
    "phase": "15",
    "status": "cancelled",
    "family": "judge-eval",
-   "note": "cancelled before any data was downloaded; no reason recorded (PHASE15_SUMMARY.md)"
+   "note": "cancelled before any data was downloaded; no reason recorded (PHASE15_SUMMARY.md); picked up 2026-12-07 as Phase 24 (X_A), the only untouched lab-truth dataset that can test C_nojudge (R_F27 vs R_F34c) on new chemistry, and the world-model paper's first dataset"
   },
   {
    "id": "X_E1",
@@ -519,7 +521,7 @@
    "id": "X_A",
    "type": "experiment",
    "label": "Path A: pair judges on Precursor Genome",
-   "date": "2026-12-10",
+   "date": "2026-12-07",
    "status": "planned",
    "family": "judge-eval",
    "hypothetical": {
@@ -529,7 +531,9 @@
      "C_data_limit": -1,
      "C_learned_vs_hand": -1
     }
-   }
+   },
+   "phase": "24",
+   "note": "Re-proposal of X_p15pg is not a repeat: that task was cancelled 2026-09-24 before any data was downloaded; no Precursor Genome file was opened until 2026-12-07. Gate G24 FAILED on its count criterion under the spec's matched-T outcome (86 decisive < 150; 61 products, 77 carbonate-tied); user instructed 2026-12-07 to proceed without waiting. Primary arm = matched T (underpowered, power rule in prereg); secondary = Tammann-normalized (345 decisive, hotter recipe wins 86% of T-differing items, temperature-confounded)."
   },
   {
    "id": "X_B",
@@ -1341,6 +1345,13 @@
    "q": "Q8",
    "date": "2026-12-05",
    "src": "PHASE23_RESULTS.md 23B [E]"
+  },
+  {
+   "id": "M_p24_prereg",
+   "type": "method",
+   "label": "Phase 24 pre-registration: product-matched comparisons, outcome = wt fraction of X, |d|>=5wt%, cluster bootstrap over products",
+   "date": "2026-12-07",
+   "src": "docs/phases/PHASE24_PREREG.md; research/phase24/stage0_inventory.py; research/phase24/adapter.py; research/phase24/stage1_score.py; results/phase24/stage0_inventory.json; results/phase24/stage0_comparisons.jsonl; results/phase24/stage0_adapter_examples.json"
   }
  ],
  "edges": [
@@ -2845,6 +2856,26 @@
    "s": "R_23Be",
    "t": "X_xfer",
    "type": "motivates"
+  },
+  {
+   "s": "X_A",
+   "t": "M_p24_prereg",
+   "type": "uses"
+  },
+  {
+   "s": "X_A",
+   "t": "M_checker",
+   "type": "uses"
+  },
+  {
+   "s": "X_A",
+   "t": "M_ranker",
+   "type": "uses"
+  },
+  {
+   "s": "X_A",
+   "t": "M_comparator",
+   "type": "uses"
   }
  ]
 }
