@@ -61,7 +61,45 @@ variance in the whole hardening probe was **inventory adherence at 85.4%** —
 a 15% failure rate, measured post-hoc and never rewarded. Any future reward
 channel must be something the model fails at a meaningful rate.
 
+## The argument object (`argument/`) — the project's memory of what we claim and why
+
+`argument/mira_argument.json` encodes the whole project as one typed graph: questions, experiments
+(done / running / planned / cancelled), results (verdict + source), claims, datasets, methods,
+assumptions, bugs, literature, and the edges between them. `argument/engine.py` computes from it:
+claim credence, leverage (gradients over every judgment call), revisit classes per question
+(circle / tight / shift / repair / spiral), contradictions, repeats (re-proposals, confound reuse,
+restated claims, recurring bug classes), and the swing of every planned experiment.
+`argument/out/atlas.html` is the visual (open in a browser). Spec: `argument/SCHEMA.md`.
+
+**Rules for any agent working on MIRA:**
+1. **Before proposing or launching a phase**, read `argument/out/diagnostics.json` (`revisits`,
+   `flags`, `tensions`, `swings`). If the planned step is a **circle** (same data, same methods),
+   repeats a cancelled or already-run experiment, or reuses a dataset flagged as confounded for that
+   question, say so to the user before running it.
+2. **Register before running.** Add the phase's nodes first: its question (or reuse one), the
+   experiment with `status: "planned"`, its datasets/methods (`uses`), and a `hypothetical` block
+   naming the claims it could move. Then rebuild: `uv run python argument/build.py`.
+3. **After results**, add result nodes (`verdict`, `q`, `src` = the results doc + prediction id),
+   `supports`/`attacks` edges with a `w` and a `note`, any bug found (`invalidates` with `sev`, or
+   `taints_dataset`), `repairs` edges, and set the experiment's `status` to `done`. Rebuild.
+4. **Never rename or delete node ids** (history and dates hang off them). Edit judgment numbers
+   (`w`, `quality`, `sev`, `risk`) only with a `note` saying why. Never hand-edit `argument/out/`.
+5. Include `argument/` changes in the list of files you hand the user (he commits).
+6. **Logging is mandatory, not optional.** No phase, gate, probe, bug fix or decision is "done" until
+   it is in `argument/mira_argument.json` and `argument/out/` is rebuilt in the same commit as the
+   results. That includes: cancelled or abandoned experiments (`status: "cancelled"` + a `note` with
+   the reason), failed predictions (result node with `verdict: "fail"`), bugs found mid-run, changes
+   of plan the user makes in chat (add a `note` on the affected experiment), and any claim the user
+   or a chat proposes for the paper (`type: "claim"`, `role: "candidate"`).
+7. **End-of-task check.** Before reporting a task finished, run `uv run python argument/build.py`
+   and confirm: (a) every new file under `results/` and `docs/phases/` is cited by some node's `src`;
+   (b) every experiment dated in the past has `status` done or cancelled; (c) `diagnostics.json`
+   `flags` and `tensions` were read, and anything new in them is mentioned in your report.
+   If the object and the docs disagree, the docs win; fix the object and say so.
+
 ## Repo map
+
+- `argument/` — the argument object, engine and atlas (see the section above).
 
 - `validator.py` — the oracle. `VALIDATOR_VERSION` bumps on scoring changes. **The user owns this file; check before touching it.**
 - `core/` — data/model/reward/observability. `core/reward.py::make_check_reward_fns` builds the RL reward vector (currently the 5-channel `RUN3_CHECKS`, uniform weights).
@@ -498,6 +536,7 @@ track), unless Gowtham explicitly asks.
 
 ## Getting up to speed (token-efficient read order)
 
+0. `argument/out/atlas.html` and `argument/out/diagnostics.json` — the current state of every claim, loop and planned step (newer than the findings list below; Phases 18–22 are there, not here).
 1. This file — especially the **Central Diagnosis**, findings 16-18 and 30-34.
    Then `docs/phases/PHASE16_PREREG.md` + `PHASE16_RESULTS.md`, `docs/phases/PHASE17_PREREG.md` + `PHASE17_RESULTS.md` (latest closed phase), and `results/ledger/CLAIMS_LEDGER.md` (every quoted number with its source and status).
 2. `misc/some_claude_files/KIMI_NEW_CHAT_PRIMER.md` — the deep primer (58 lines): validator contract, probe inventory, run-3 spec detail, doc map.
