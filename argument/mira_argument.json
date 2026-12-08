@@ -493,7 +493,7 @@
    "type": "experiment",
    "label": "Candidate: redo 22B on same data",
    "date": "2026-12-05",
-   "status": "planned",
+   "status": "cancelled",
    "family": "judge-eval",
    "hypothetical": {
     "strength": 0.5,
@@ -501,21 +501,23 @@
      "C_nojudge": -1,
      "C_data_limit": -1
     }
-   }
+   },
+   "note": "cancelled 2026-12-07 at the MIRA freeze after Phase 24; both re-test ASTRAL/22B data already flagged as confounded (B_conf), and Phase 24 tested the judges on new lab data instead"
   },
   {
    "id": "X_tie10",
    "type": "experiment",
    "label": "Candidate: re-score 22B with 10 wt% tie band",
    "date": "2026-12-05",
-   "status": "planned",
+   "status": "cancelled",
    "family": "judge-eval",
    "hypothetical": {
     "strength": 0.4,
     "claims": {
      "C_nojudge": -1
     }
-   }
+   },
+   "note": "cancelled 2026-12-07 at the MIRA freeze after Phase 24; both re-test ASTRAL/22B data already flagged as confounded (B_conf), and Phase 24 tested the judges on new lab data instead"
   },
   {
    "id": "X_A",
@@ -541,7 +543,7 @@
    "type": "experiment",
    "label": "Path B: pooled ~95 targets",
    "date": "2026-12-20",
-   "status": "planned",
+   "status": "cancelled",
    "family": "judge-eval",
    "hypothetical": {
     "strength": 0.6,
@@ -550,7 +552,8 @@
      "C_data_limit": -1,
      "C_learned_vs_hand": -1
     }
-   }
+   },
+   "note": "cancelled 2026-12-07 at the MIRA freeze after Phase 24; pools ASTRAL (confound B_conf) and is in the same family as X_redo/X_tie10"
   },
   {
    "id": "X_C",
@@ -854,7 +857,7 @@
    "role": "thesis",
    "nov": 0.0,
    "lab": 0.0,
-   "tag": "Thesis: new \u00d7 better"
+   "tag": "Thesis: new × better"
   },
   {
    "id": "C_new",
@@ -979,7 +982,7 @@
    "role": "candidate",
    "nov": 0.4,
    "lab": 0.85,
-   "tag": "Learned \u2264 hand-built judges"
+   "tag": "Learned ≤ hand-built judges"
   },
   {
    "id": "A_scale",

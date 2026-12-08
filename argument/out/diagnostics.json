@@ -520,24 +520,6 @@
     "class": "circle"
    },
    {
-    "x": "X_redo",
-    "label": "Candidate: redo 22B on same data",
-    "date": "2026-12-05",
-    "status": "planned",
-    "scale": 2.63,
-    "verdicts": [],
-    "class": "repair (predicted)"
-   },
-   {
-    "x": "X_tie10",
-    "label": "Candidate: re-score 22B with 10 wt% tie band",
-    "date": "2026-12-05",
-    "status": "planned",
-    "scale": 2.03,
-    "verdicts": [],
-    "class": "circle (predicted)"
-   },
-   {
     "x": "X_A",
     "label": "Path A: pair judges on Precursor Genome",
     "date": "2026-12-07",
@@ -551,15 +533,6 @@
      "finding"
     ],
     "class": "spiral"
-   },
-   {
-    "x": "X_B",
-    "label": "Path B: pooled ~95 targets",
-    "date": "2026-12-20",
-    "status": "planned",
-    "scale": 3.35,
-    "verdicts": [],
-    "class": "shift (predicted)"
    },
    {
     "x": "X_C",
@@ -743,14 +716,14 @@
    },
    {
     "experiment": "X_redo",
-    "status": "planned",
+    "status": "cancelled",
     "dataset": "D_ASTRAL",
     "known_since": "2026-09-19",
     "bug": "B_conf"
    },
    {
     "experiment": "X_B",
-    "status": "planned",
+    "status": "cancelled",
     "dataset": "D_ASTRAL",
     "known_since": "2026-09-19",
     "bug": "B_conf"
@@ -843,38 +816,38 @@
   "loop_examples": {
    "Q2": [
     [
+     "Q2",
      "X_22D",
-     "R_22D",
-     "Q2"
+     "R_22D"
     ]
    ],
    "Q8": [
     [
+     "X_atoms",
      "R_23Au",
-     "Q8",
-     "X_atoms"
+     "Q8"
     ]
    ],
    "Q3": [
     [
+     "R_F34c",
      "Q3",
-     "X_p13",
-     "R_F23"
+     "X_p17"
     ],
     [
-     "Q3",
-     "X_p15a",
-     "R_F27"
-    ],
-    [
-     "Q3",
-     "X_p17",
-     "R_F34c"
-    ],
-    [
-     "Q3",
      "X_22B",
-     "R_22B"
+     "R_22B",
+     "Q3"
+    ],
+    [
+     "R_F23",
+     "Q3",
+     "X_p13"
+    ],
+    [
+     "X_p15a",
+     "R_F27",
+     "Q3"
     ]
    ]
   },
@@ -892,33 +865,6 @@
    "swing_headline": 0.189,
    "root_if_pass": 0.063,
    "root_if_fail": 0.098
-  },
-  {
-   "x": "X_B",
-   "label": "Path B: pooled ~95 targets",
-   "effective_strength": 0.249,
-   "swing_all_claims": 0.295,
-   "swing_headline": 0.086,
-   "root_if_pass": 0.077,
-   "root_if_fail": 0.093
-  },
-  {
-   "x": "X_redo",
-   "label": "Candidate: redo 22B on same data",
-   "effective_strength": 0.187,
-   "swing_all_claims": 0.147,
-   "swing_headline": 0.064,
-   "root_if_pass": 0.08,
-   "root_if_fail": 0.091
-  },
-  {
-   "x": "X_tie10",
-   "label": "Candidate: re-score 22B with 10 wt% tie band",
-   "effective_strength": 0.229,
-   "swing_all_claims": 0.134,
-   "swing_headline": 0.058,
-   "root_if_pass": 0.08,
-   "root_if_fail": 0.091
   },
   {
    "x": "X_xfer",
