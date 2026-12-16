@@ -1491,6 +1491,59 @@
    "status": "done",
    "family": "decision",
    "note": "User decision relayed 2026-12-16, effective 2026-12-13. Not an experiment on data; it exists so the finding R_25reopen has a source node. Uses no data or method."
+  },
+  {
+   "id": "Q_frame",
+   "type": "question",
+   "label": "Which central question should the MIRA paper ask?",
+   "nov": 0.5,
+   "lab": 0.0,
+   "date": "2026-12-16",
+   "note": "Phase 25P: ranks 18 candidate questions (M1, Q0, Q2, Q3, Q8, C1-C13) by blinded anchored scoring + SMAA-2. Spec docs/phases/PHASE25P_SPEC.md."
+  },
+  {
+   "id": "C_M1central",
+   "type": "claim",
+   "label": "M1 (missing piece: absent, unjoined or unsaid; what supply closes it) is the paper's highest-priority central question",
+   "role": "candidate",
+   "nov": 0.5,
+   "lab": 0.0,
+   "tag": "M1 is the central question",
+   "note": "P-25P-1 (highest first-rank acceptability b1). Added 2026-12-16."
+  },
+  {
+   "id": "D_openalex",
+   "type": "dataset",
+   "label": "OpenAlex crowding counts (36 quoted-phrase queries, 2021-2026)",
+   "lab_truth": false,
+   "unit": "query",
+   "n_units": 36,
+   "n_chem": 0,
+   "quality": 0.2,
+   "src": "results/priority/openalex_counts.json (fetched 2026-12-16)",
+   "note": "OpenAlex stems quoted words; several queries off-target (see results/priority/openalex_counts.md)."
+  },
+  {
+   "id": "M_smaa",
+   "type": "method",
+   "label": "CHNRI anchored scoring by blinded raters + Krippendorff alpha gate + SMAA-2 rank acceptability"
+  },
+  {
+   "id": "X_25P",
+   "type": "experiment",
+   "label": "25P scoring the question map (Stage 1 built; Stage 2 waits on Gate G-A2)",
+   "date": "2026-12-20",
+   "phase": "25P",
+   "status": "planned",
+   "family": "analysis",
+   "hypothetical": {
+    "strength": 0.3,
+    "claims": {
+     "C_M1central": 1
+    }
+   },
+   "note": "Stage 1 (candidates, sheets, OpenAlex counts, rate form, prereg) built 2026-12-16; no rater called. Gate G-A2: Stage 2 only after research/priority/ratings/gowtham.csv is committed. Prereg docs/phases/PHASE25P_PREREG.md.",
+   "src": "docs/phases/PHASE25P_PREREG.md; results/priority/openalex_counts.json; results/priority/openalex_counts.md; results/priority/openalex_adherence.json"
   }
  ],
  "edges": [
@@ -3162,6 +3215,21 @@
    "s": "X_25reopen",
    "t": "R_25reopen",
    "type": "yields"
+  },
+  {
+   "s": "X_25P",
+   "t": "Q_frame",
+   "type": "asks"
+  },
+  {
+   "s": "X_25P",
+   "t": "D_openalex",
+   "type": "uses"
+  },
+  {
+   "s": "X_25P",
+   "t": "M_smaa",
+   "type": "uses"
   }
  ]
 }

@@ -11,6 +11,7 @@
   "C_nojudge": 0.618,
   "C_data_limit": 0.571,
   "C_assoc": 0.5,
+  "C_M1central": 0.5,
   "C_new": 0.385,
   "C_better": 0.249,
   "C_bottleneck": 0.135,
@@ -741,6 +742,17 @@
     "verdicts": [],
     "class": "tight? (predicted)"
    }
+  ],
+  "Q_frame": [
+   {
+    "x": "X_25P",
+    "label": "25P scoring the question map (Stage 1 built; Stage 2 waits on Gate G-A2)",
+    "date": "2026-12-20",
+    "status": "planned",
+    "scale": 0.27,
+    "verdicts": [],
+    "class": "first"
+   }
   ]
  },
  "flags": {
@@ -862,38 +874,38 @@
    ],
    "Q8": [
     [
+     "Q8",
      "X_atoms",
-     "R_23Au",
-     "Q8"
+     "R_23Au"
     ]
    ],
    "Q3": [
     [
-     "R_F27",
-     "Q3",
-     "X_p15a"
-    ],
-    [
-     "X_p13",
-     "R_F23",
+     "X_p17",
+     "R_F34c",
      "Q3"
     ],
     [
+     "R_22B",
      "Q3",
-     "X_p17",
-     "R_F34c"
+     "X_22B"
     ],
     [
      "Q3",
-     "X_22B",
-     "R_22B"
+     "X_p13",
+     "R_F23"
+    ],
+    [
+     "Q3",
+     "X_p15a",
+     "R_F27"
     ]
    ]
   },
-  "betti0": 2,
+  "betti0": 4,
   "betti1_cycle_rank": 152,
-  "n_nodes": 163,
-  "n_edges": 313
+  "n_nodes": 168,
+  "n_edges": 316
  },
  "swings": [
   {
@@ -937,6 +949,15 @@
    "label": "23C transfer (held until 23B reports)",
    "effective_strength": 0.177,
    "swing_all_claims": 0.057,
+   "swing_headline": 0.0,
+   "root_if_pass": 0.086,
+   "root_if_fail": 0.086
+  },
+  {
+   "x": "X_25P",
+   "label": "25P scoring the question map (Stage 1 built; Stage 2 waits on Gate G-A2)",
+   "effective_strength": 0.041,
+   "swing_all_claims": 0.041,
    "swing_headline": 0.0,
    "root_if_pass": 0.086,
    "root_if_fail": 0.086

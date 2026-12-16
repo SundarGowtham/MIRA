@@ -1,0 +1,634 @@
+{
+ "fetched_utc": "2026-12-16T21:12:47.683275+00:00",
+ "queries": {
+  "\"precursor\" \"language model\"": {
+   "candidate": "M1",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22precursor%22%20%22language%20model%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 44,
+   "strict": 16,
+   "stemmed": 44,
+   "all_words": 44,
+   "examples_failing_stemmed": []
+  },
+  "\"hidden knowledge\" \"synthesis\"": {
+   "candidate": "M1",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22hidden%20knowledge%22%20%22synthesis%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 10,
+   "strict": 9,
+   "stemmed": 9,
+   "all_words": 9,
+   "examples_failing_stemmed": [
+    {
+     "title": "Correction: Navigating the AI revolution: challenges and opportunities for integrating emerging technologies into knowledge management systems. Systematic literature review",
+     "id": "https://openalex.org/W4412924944",
+     "missing_phrases": [
+      "hidden knowledge"
+     ],
+     "all_words_present": false
+    }
+   ]
+  },
+  "\"inorganic synthesis\" \"language model\"": {
+   "candidate": "Q0",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22inorganic%20synthesis%22%20%22language%20model%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 4,
+   "strict": 0,
+   "stemmed": 4,
+   "all_words": 4,
+   "examples_failing_stemmed": []
+  },
+  "\"synthesis recipes\" \"novel\"": {
+   "candidate": "Q0",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22synthesis%20recipes%22%20%22novel%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 18,
+   "strict": 13,
+   "stemmed": 13,
+   "all_words": 14,
+   "examples_failing_stemmed": [
+    {
+     "title": "A Cellular Automaton Simulation for Predicting Phase Evolution in Solid-State Reactions",
+     "id": "https://openalex.org/W4405526484",
+     "missing_phrases": [
+      "synthesis recipes"
+     ],
+     "all_words_present": true
+    },
+    {
+     "title": "Global historical biogeography of mangroves based on the paleobotanical record: new approaches and perspectives",
+     "id": "https://openalex.org/W7238770177",
+     "missing_phrases": [
+      "synthesis recipes"
+     ],
+     "all_words_present": false
+    },
+    {
+     "title": "Data\u2010Driven Fine Element Tuning of Halide Double Perovskite for Enhanced Photoluminescence",
+     "id": "https://openalex.org/W4387361221",
+     "missing_phrases": [
+      "synthesis recipes"
+     ],
+     "all_words_present": false
+    }
+   ]
+  },
+  "\"novel synthesis routes\" \"machine learning\"": {
+   "candidate": "Q2",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22novel%20synthesis%20routes%22%20%22machine%20learning%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 4,
+   "strict": 4,
+   "stemmed": 4,
+   "all_words": 4,
+   "examples_failing_stemmed": []
+  },
+  "\"synthesis planning\" \"inorganic\"": {
+   "candidate": "Q2",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22synthesis%20planning%22%20%22inorganic%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 15,
+   "strict": 14,
+   "stemmed": 14,
+   "all_words": 14,
+   "examples_failing_stemmed": [
+    {
+     "title": "Materials by design at high pressures",
+     "id": "https://openalex.org/W4200529467",
+     "missing_phrases": [
+      "synthesis planning"
+     ],
+     "all_words_present": false
+    }
+   ]
+  },
+  "\"synthesis\" \"phase purity\" \"pairwise\"": {
+   "candidate": "Q3",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22synthesis%22%20%22phase%20purity%22%20%22pairwise%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 3,
+   "strict": 3,
+   "stemmed": 3,
+   "all_words": 3,
+   "examples_failing_stemmed": []
+  },
+  "\"LLM-as-a-judge\" \"synthesis\"": {
+   "candidate": "Q3",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22LLM-as-a-judge%22%20%22synthesis%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 45,
+   "strict": 45,
+   "stemmed": 45,
+   "all_words": 45,
+   "examples_failing_stemmed": []
+  },
+  "\"precursor selection\" \"language model\"": {
+   "candidate": "Q8",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22precursor%20selection%22%20%22language%20model%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 0,
+   "strict": 0,
+   "stemmed": 0,
+   "all_words": 0,
+   "examples_failing_stemmed": []
+  },
+  "\"precursor recommendation\" \"solid-state\"": {
+   "candidate": "Q8",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22precursor%20recommendation%22%20%22solid-state%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 1,
+   "strict": 1,
+   "stemmed": 1,
+   "all_words": 1,
+   "examples_failing_stemmed": []
+  },
+  "\"verifiable rewards\" \"pass@k\"": {
+   "candidate": "C1",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22verifiable%20rewards%22%20%22pass%40k%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 50,
+   "strict": 50,
+   "stemmed": 50,
+   "all_words": 50,
+   "examples_failing_stemmed": []
+  },
+  "\"reasoning boundary\" \"reinforcement learning\"": {
+   "candidate": "C1",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22reasoning%20boundary%22%20%22reinforcement%20learning%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 27,
+   "strict": 21,
+   "stemmed": 21,
+   "all_words": 22,
+   "examples_failing_stemmed": [
+    {
+     "title": "Breaking the Exploration Bottleneck: Rubric-Scaffolded Reinforcement Learning for General LLM Reasoning",
+     "id": "https://openalex.org/W4414786804",
+     "missing_phrases": [
+      "reasoning boundary"
+     ],
+     "all_words_present": false
+    },
+    {
+     "title": "Progress and Analysis of Optimization for Large Language Models Based on Reinforcement Learning",
+     "id": "https://openalex.org/W7212428662",
+     "missing_phrases": [
+      "reasoning boundary"
+     ],
+     "all_words_present": false
+    },
+    {
+     "title": "ReVeal: Self-Evolving Code Agents via Reliable Self-Verification",
+     "id": "https://openalex.org/W4415068770",
+     "missing_phrases": [
+      "reasoning boundary"
+     ],
+     "all_words_present": false
+    }
+   ]
+  },
+  "\"open-endedness\" \"scientific discovery\"": {
+   "candidate": "C2",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22open-endedness%22%20%22scientific%20discovery%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 2,
+   "strict": 0,
+   "stemmed": 0,
+   "all_words": 1,
+   "examples_failing_stemmed": [
+    {
+     "title": "BioResearcher: Scenario-Guided Multi-Agent for Translational Medicine",
+     "id": "https://openalex.org/W7160644582",
+     "missing_phrases": [
+      "open-endedness"
+     ],
+     "all_words_present": false
+    },
+    {
+     "title": "Review of Artificial Life: The Quest for a New Creation by Steven Levy",
+     "id": "https://openalex.org/W4393241240",
+     "missing_phrases": [
+      "scientific discovery"
+     ],
+     "all_words_present": true
+    }
+   ]
+  },
+  "\"novelty\" \"reinforcement learning\" \"language models\"": {
+   "candidate": "C2",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22novelty%22%20%22reinforcement%20learning%22%20%22language%20models%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 45,
+   "strict": 37,
+   "stemmed": 43,
+   "all_words": 43,
+   "examples_failing_stemmed": [
+    {
+     "title": "Helix: Evolutionary Reinforcement Learning for Open-Ended Scientific Problem Solving",
+     "id": "https://openalex.org/W7134833769",
+     "missing_phrases": [
+      "novelty"
+     ],
+     "all_words_present": false
+    },
+    {
+     "title": "ChatTracer: Large Language Model Powered Real-time Bluetooth Device Tracking System",
+     "id": "https://openalex.org/W4393399192",
+     "missing_phrases": [
+      "novelty"
+     ],
+     "all_words_present": false
+    }
+   ]
+  },
+  "\"hidden knowledge\" \"language models\"": {
+   "candidate": "C3",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22hidden%20knowledge%22%20%22language%20models%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 27,
+   "strict": 21,
+   "stemmed": 27,
+   "all_words": 27,
+   "examples_failing_stemmed": []
+  },
+  "\"latent knowledge\" \"language models\"": {
+   "candidate": "C3",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22latent%20knowledge%22%20%22language%20models%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 47,
+   "strict": 45,
+   "stemmed": 47,
+   "all_words": 47,
+   "examples_failing_stemmed": []
+  },
+  "\"language model\" \"synthesis recipes\"": {
+   "candidate": "C4",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22language%20model%22%20%22synthesis%20recipes%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 11,
+   "strict": 1,
+   "stemmed": 9,
+   "all_words": 9,
+   "examples_failing_stemmed": [
+    {
+     "title": "NetDeTox: Adversarial and Efficient Evasion of Hardware-Security GNNs via RL-LLM Orchestration",
+     "id": "https://openalex.org/W4416932207",
+     "missing_phrases": [
+      "synthesis recipes"
+     ],
+     "all_words_present": false
+    },
+    {
+     "title": "Foundation Models and LLMs for Materials Science: A Review of Prompting, Fine-Tuning, and What Does Not Transfer",
+     "id": "https://openalex.org/W7214537413",
+     "missing_phrases": [
+      "synthesis recipes"
+     ],
+     "all_words_present": false
+    }
+   ]
+  },
+  "\"precursor selection\" \"solid-state\"": {
+   "candidate": "C4",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22precursor%20selection%22%20%22solid-state%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 22,
+   "strict": 22,
+   "stemmed": 22,
+   "all_words": 22,
+   "examples_failing_stemmed": []
+  },
+  "\"synthesis recipes\" \"phase purity\"": {
+   "candidate": "C5",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22synthesis%20recipes%22%20%22phase%20purity%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 3,
+   "strict": 2,
+   "stemmed": 2,
+   "all_words": 2,
+   "examples_failing_stemmed": [
+    {
+     "title": "Physics-Informed Explainable Machine Learning for Crystallographic Prediction of Pure Hydroxyapatite Nanoparticles",
+     "id": "https://openalex.org/W7242581103",
+     "missing_phrases": [
+      "synthesis recipes"
+     ],
+     "all_words_present": false
+    }
+   ]
+  },
+  "\"LLM-as-a-judge\" \"materials\"": {
+   "candidate": "C5",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22LLM-as-a-judge%22%20%22materials%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 49,
+   "strict": 30,
+   "stemmed": 49,
+   "all_words": 49,
+   "examples_failing_stemmed": []
+  },
+  "\"anthropogenic biases\"": {
+   "candidate": "C6",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22anthropogenic%20biases%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 10,
+   "strict": 6,
+   "stemmed": 6,
+   "all_words": 6,
+   "examples_failing_stemmed": [
+    {
+     "title": "Are We Missing the Point?: Reconsidering Methods for Detecting Referential Components of Ape Gestural Communication",
+     "id": "https://openalex.org/W7165543013",
+     "missing_phrases": [
+      "anthropogenic biases"
+     ],
+     "all_words_present": false
+    },
+    {
+     "title": "Water Justice and Groundwater Subsidies in India: Equitable and Sustainable Access and Regulation",
+     "id": "https://openalex.org/W4399140678",
+     "missing_phrases": [
+      "anthropogenic biases"
+     ],
+     "all_words_present": false
+    },
+    {
+     "title": "Comment on egusphere-2024-3939",
+     "id": "https://openalex.org/W4408026904",
+     "missing_phrases": [
+      "anthropogenic biases"
+     ],
+     "all_words_present": false
+    }
+   ]
+  },
+  "\"literature bias\" \"materials\"": {
+   "candidate": "C6",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22literature%20bias%22%20%22materials%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 1,
+   "strict": 1,
+   "stemmed": 1,
+   "all_words": 1,
+   "examples_failing_stemmed": []
+  },
+  "\"novelty\" \"generative models\" \"materials discovery\"": {
+   "candidate": "C7",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22novelty%22%20%22generative%20models%22%20%22materials%20discovery%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 14,
+   "strict": 10,
+   "stemmed": 13,
+   "all_words": 13,
+   "examples_failing_stemmed": [
+    {
+     "title": "Generative and multimodal AI for materials prediction and design: progress, challenges, and perspectives",
+     "id": "https://openalex.org/W7172348844",
+     "missing_phrases": [
+      "generative models"
+     ],
+     "all_words_present": false
+    }
+   ]
+  },
+  "\"measuring innovation\" \"generative\"": {
+   "candidate": "C7",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22measuring%20innovation%22%20%22generative%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 1,
+   "strict": 0,
+   "stemmed": 0,
+   "all_words": 1,
+   "examples_failing_stemmed": [
+    {
+     "title": "Artificial Intelligence and Innovation Capability in Firms: A Systematic Review with Bibliometric Mapping",
+     "id": "https://openalex.org/W7251744268",
+     "missing_phrases": [
+      "measuring innovation"
+     ],
+     "all_words_present": true
+    }
+   ]
+  },
+  "\"solid-state synthesis\" \"reaction pathway\"": {
+   "candidate": "C8",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22solid-state%20synthesis%22%20%22reaction%20pathway%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 28,
+   "strict": 16,
+   "stemmed": 28,
+   "all_words": 28,
+   "examples_failing_stemmed": []
+  },
+  "\"world model\" \"materials synthesis\"": {
+   "candidate": "C8",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22world%20model%22%20%22materials%20synthesis%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 0,
+   "strict": 0,
+   "stemmed": 0,
+   "all_words": 0,
+   "examples_failing_stemmed": []
+  },
+  "\"disruptive\" \"papers and patents\"": {
+   "candidate": "C9",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22disruptive%22%20%22papers%20and%20patents%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 11,
+   "strict": 5,
+   "stemmed": 5,
+   "all_words": 5,
+   "examples_failing_stemmed": [
+    {
+     "title": "Dataset Artefacts are the Hidden Drivers of the Declining Disruptiveness in Science",
+     "id": "https://openalex.org/W4392120930",
+     "missing_phrases": [
+      "disruptive"
+     ],
+     "all_words_present": false
+    },
+    {
+     "title": "Historical Dynamics of Disruption in Science and Technology",
+     "id": "https://openalex.org/W3190814217",
+     "missing_phrases": [
+      "disruptive"
+     ],
+     "all_words_present": false
+    },
+    {
+     "title": "In search of innovative potential: The challenge of measuring disruptiveness of research using bibliometric data",
+     "id": "https://openalex.org/W4399580116",
+     "missing_phrases": [
+      "disruptive"
+     ],
+     "all_words_present": false
+    }
+   ]
+  },
+  "\"scientific progress\" \"slowing\"": {
+   "candidate": "C9",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22scientific%20progress%22%20%22slowing%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 39,
+   "strict": 3,
+   "stemmed": 34,
+   "all_words": 34,
+   "examples_failing_stemmed": [
+    {
+     "title": "Scientific progress",
+     "id": "https://openalex.org/W4252536372",
+     "missing_phrases": [
+      "slowing"
+     ],
+     "all_words_present": false
+    },
+    {
+     "title": "Building Europe\u2019s capacity for new approach methodologies",
+     "id": "https://openalex.org/W7223252225",
+     "missing_phrases": [
+      "slowing"
+     ],
+     "all_words_present": false
+    },
+    {
+     "title": "Tracking and mainstreaming replications in the social, cognitive, and behavioral sciences",
+     "id": "https://openalex.org/W4416959060",
+     "missing_phrases": [
+      "slowing"
+     ],
+     "all_words_present": false
+    }
+   ]
+  },
+  "\"literature-based discovery\" \"materials\"": {
+   "candidate": "C10",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22literature-based%20discovery%22%20%22materials%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 20,
+   "strict": 15,
+   "stemmed": 19,
+   "all_words": 20,
+   "examples_failing_stemmed": [
+    {
+     "title": "PathMap.org (alpha version) Application Interface View",
+     "id": "https://openalex.org/W7162287742",
+     "missing_phrases": [
+      "literature-based discovery"
+     ],
+     "all_words_present": true
+    }
+   ]
+  },
+  "\"word embeddings\" \"materials science\"": {
+   "candidate": "C10",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22word%20embeddings%22%20%22materials%20science%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 20,
+   "strict": 15,
+   "stemmed": 20,
+   "all_words": 20,
+   "examples_failing_stemmed": []
+  },
+  "\"two-hop\" \"language models\"": {
+   "candidate": "C11",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22two-hop%22%20%22language%20models%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 45,
+   "strict": 30,
+   "stemmed": 45,
+   "all_words": 45,
+   "examples_failing_stemmed": []
+  },
+  "\"latent multi-hop reasoning\"": {
+   "candidate": "C11",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22latent%20multi-hop%20reasoning%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 8,
+   "strict": 8,
+   "stemmed": 8,
+   "all_words": 8,
+   "examples_failing_stemmed": []
+  },
+  "\"chain-of-thought\" \"faithfulness\"": {
+   "candidate": "C12",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22chain-of-thought%22%20%22faithfulness%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 48,
+   "strict": 44,
+   "stemmed": 44,
+   "all_words": 44,
+   "examples_failing_stemmed": [
+    {
+     "title": "Faithful Logical Reasoning via Symbolic Chain-of-Thought",
+     "id": "https://openalex.org/W4402671211",
+     "missing_phrases": [
+      "faithfulness"
+     ],
+     "all_words_present": false
+    },
+    {
+     "title": "Chain-of-Thought Reasoning In The Wild Is Not Always Faithful",
+     "id": "https://openalex.org/W4416030400",
+     "missing_phrases": [
+      "faithfulness"
+     ],
+     "all_words_present": false
+    },
+    {
+     "title": "GeoSteer: Faithful Chain-of-Thought Steering via Latent Manifold Gradients",
+     "id": "https://openalex.org/W7124435695",
+     "missing_phrases": [
+      "faithfulness"
+     ],
+     "all_words_present": false
+    }
+   ]
+  },
+  "\"unfaithful\" \"chain-of-thought\"": {
+   "candidate": "C12",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22unfaithful%22%20%22chain-of-thought%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 46,
+   "strict": 33,
+   "stemmed": 34,
+   "all_words": 34,
+   "examples_failing_stemmed": [
+    {
+     "title": "Chain-of-Thought Unfaithfulness as Disguised Accuracy",
+     "id": "https://openalex.org/W4392181812",
+     "missing_phrases": [
+      "unfaithful"
+     ],
+     "all_words_present": false
+    },
+    {
+     "title": "When Chain of Thought is Necessary, Language Models Struggle to Evade Monitors",
+     "id": "https://openalex.org/W4415971848",
+     "missing_phrases": [
+      "unfaithful"
+     ],
+     "all_words_present": false
+    },
+    {
+     "title": "Measuring Chain-of-Thought Monitorability Through Faithfulness and Verbosity",
+     "id": "https://openalex.org/W4415923624",
+     "missing_phrases": [
+      "unfaithful"
+     ],
+     "all_words_present": false
+    }
+   ]
+  },
+  "\"argument mapping\" \"research\"": {
+   "candidate": "C13",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22argument%20mapping%22%20%22research%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 46,
+   "strict": 42,
+   "stemmed": 43,
+   "all_words": 44,
+   "examples_failing_stemmed": [
+    {
+     "title": "Argumentation Mapping in Collaborative Spatial Decision Making",
+     "id": "https://openalex.org/W4256212089",
+     "missing_phrases": [
+      "argument mapping"
+     ],
+     "all_words_present": true
+    },
+    {
+     "title": "Argument Mapping Method and Learners\u2019 Critical Thinking Dispositions in Physics",
+     "id": "https://openalex.org/W4405598386",
+     "missing_phrases": [
+      "research"
+     ],
+     "all_words_present": false
+    },
+    {
+     "title": "Influence of Teaching Strategies in Developing Critical Thinking Skills: A Review",
+     "id": "https://openalex.org/W4403337822",
+     "missing_phrases": [
+      "research"
+     ],
+     "all_words_present": false
+    }
+   ]
+  },
+  "\"hypothesis generation\" \"knowledge graph\"": {
+   "candidate": "C13",
+   "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22hypothesis%20generation%22%20%22knowledge%20graph%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cabstract_inverted_index",
+   "n_with_abstract": 44,
+   "strict": 30,
+   "stemmed": 44,
+   "all_words": 44,
+   "examples_failing_stemmed": []
+  }
+ }
+}

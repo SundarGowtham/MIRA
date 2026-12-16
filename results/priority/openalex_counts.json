@@ -1,0 +1,4445 @@
+{
+ "spec": "docs/phases/PHASE25P_SPEC.md Stage 1 step 2",
+ "fetched_utc": "2026-12-16T21:11:33.302808+00:00",
+ "unfiltered_total_url": "https://api.openalex.org/works",
+ "unfiltered_total": 299967218,
+ "user_agent": "research-literature-count-script/1.0",
+ "institution_counting": "last author = last entry of the work's authorships list; distinct OpenAlex institution IDs over the top-50 hits (all institutions of that authorship). Works whose last author has no institution ID are excluded from the distinct count and tallied in last_author_no_institution.",
+ "growth_definition": "2024-26 / max(2021-23, 1) of the query that sets crowding",
+ "queries": {
+  "M1": [
+   {
+    "query": "\"precursor\" \"language model\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22precursor%22%20%22language%20model%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 267,
+      "db_response_time_ms": 34,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 6,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"precursor\" \"language model\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"precursor\" \"language model\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"precursor\" \"language model\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22precursor%22 %22language model%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 165
+      },
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 61
+      },
+      {
+       "key": "2024",
+       "key_display_name": "2024",
+       "count": 27
+      },
+      {
+       "key": "2023",
+       "key_display_name": "2023",
+       "count": 8
+      },
+      {
+       "key": "2022",
+       "key_display_name": "2022",
+       "count": 5
+      },
+      {
+       "key": "2021",
+       "key_display_name": "2021",
+       "count": 1
+      }
+     ]
+    },
+    "by_year": {
+     "2021": 1,
+     "2022": 5,
+     "2023": 8,
+     "2024": 27,
+     "2025": 61,
+     "2026": 165
+    },
+    "meta_count": 267,
+    "n_2021_23": 14,
+    "n_2024_26": 253,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22precursor%22%20%22language%20model%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 50,
+     "sample_titles": [
+      {
+       "title": "Accurate prediction of synthesizability and precursors of 3D crystal structures via large language models",
+       "year": 2025,
+       "id": "https://openalex.org/W4412441324"
+      },
+      {
+       "title": "A Microkernel Language Model: Design Principles and a Recurrent Binding Precursor",
+       "year": 2026,
+       "id": "https://openalex.org/W7204524900"
+      },
+      {
+       "title": "Early Format Contamination as a Precursor to Emergent Misalignment in Small Language Models",
+       "year": 2026,
+       "id": "https://openalex.org/W7238816377"
+      },
+      {
+       "title": "AI-based Large Language Model: The Precursor in Enhancing Student\u2019s Communicative Skills",
+       "year": 2025,
+       "id": "https://openalex.org/W7162336750"
+      },
+      {
+       "title": "DeepNeuropePred: A robust and universal tool to predict cleavage sites from neuropeptide precursors by protein language model",
+       "year": 2023,
+       "id": "https://openalex.org/W4389328470"
+      }
+     ],
+     "distinct_last_author_institutions": 41,
+     "last_author_no_institution": 15,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 44,
+      "n_title_abstract_contains_all_phrases": 16,
+      "n_title_contains_all_phrases": 7
+     }
+    }
+   },
+   {
+    "query": "\"hidden knowledge\" \"synthesis\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22hidden%20knowledge%22%20%22synthesis%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 11,
+      "db_response_time_ms": 17,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 4,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"hidden knowledge\" \"synthesis\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"hidden knowledge\" \"synthesis\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"hidden knowledge\" \"synthesis\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22hidden knowledge%22 %22synthesis%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2023",
+       "key_display_name": "2023",
+       "count": 3
+      },
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 3
+      },
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 3
+      },
+      {
+       "key": "2024",
+       "key_display_name": "2024",
+       "count": 2
+      }
+     ]
+    },
+    "by_year": {
+     "2023": 3,
+     "2024": 2,
+     "2025": 3,
+     "2026": 3
+    },
+    "meta_count": 11,
+    "n_2021_23": 3,
+    "n_2024_26": 8,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22hidden%20knowledge%22%20%22synthesis%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 11,
+     "sample_titles": [
+      {
+       "title": "Machine learning accelerates the investigation of targeted MOFs: Performance prediction, rational design and intelligent synthesis",
+       "year": 2023,
+       "id": "https://openalex.org/W4323869466"
+      },
+      {
+       "title": "DATA MINING IN INFORMATION TECHNOLOGY-BASED ECONOMIC SYSTEMS",
+       "year": 2026,
+       "id": "https://openalex.org/W7162941368"
+      },
+      {
+       "title": "Machine-learning-assisted analysis of transition metal dichalcogenide thin-film growth",
+       "year": 2023,
+       "id": "https://openalex.org/W4321370665"
+      },
+      {
+       "title": "The invisible hand of generative AI: quasi-agency and knowledge transformation in data-driven decision-making",
+       "year": 2026,
+       "id": "https://openalex.org/W7204851142"
+      },
+      {
+       "title": "From the Philosopher\u2019s Stone to AI: Epistemologies of the Renaissance and the Digital Age",
+       "year": 2025,
+       "id": "https://openalex.org/W4411872950"
+      }
+     ],
+     "distinct_last_author_institutions": 10,
+     "last_author_no_institution": 2,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 10,
+      "n_title_abstract_contains_all_phrases": 9,
+      "n_title_contains_all_phrases": 0
+     }
+    }
+   }
+  ],
+  "Q0": [
+   {
+    "query": "\"inorganic synthesis\" \"language model\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22inorganic%20synthesis%22%20%22language%20model%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 6,
+      "db_response_time_ms": 26,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 3,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"inorganic synthesis\" \"language model\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"inorganic synthesis\" \"language model\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"inorganic synthesis\" \"language model\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22inorganic synthesis%22 %22language model%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 4
+      },
+      {
+       "key": "2024",
+       "key_display_name": "2024",
+       "count": 1
+      },
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 1
+      }
+     ]
+    },
+    "by_year": {
+     "2024": 1,
+     "2025": 1,
+     "2026": 4
+    },
+    "meta_count": 6,
+    "n_2021_23": 0,
+    "n_2024_26": 6,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22inorganic%20synthesis%22%20%22language%20model%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 6,
+     "sample_titles": [
+      {
+       "title": "Large Language Models for Inorganic Synthesis Predictions",
+       "year": 2024,
+       "id": "https://openalex.org/W4400524753"
+      },
+      {
+       "title": "InSynth-R1: A reinforcement learning-based inorganic synthesis reasoner with large language models",
+       "year": 2026,
+       "id": "https://openalex.org/W7238867219"
+      },
+      {
+       "title": "Language Models Enable Data-Augmented Synthesis Planning for Inorganic Materials",
+       "year": 2025,
+       "id": "https://openalex.org/W4416716440"
+      },
+      {
+       "title": "Predicting Inorganic Material Synthesis Pathways Based on Language Models",
+       "year": 2026,
+       "id": "https://openalex.org/W7165684516"
+      },
+      {
+       "title": "Coupling Language Models with Physics-based Simulation for Synthesis of Inorganic Materials",
+       "year": 2026,
+       "id": "https://openalex.org/W7163205992"
+      }
+     ],
+     "distinct_last_author_institutions": 8,
+     "last_author_no_institution": 0,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 4,
+      "n_title_abstract_contains_all_phrases": 0,
+      "n_title_contains_all_phrases": 0
+     }
+    }
+   },
+   {
+    "query": "\"synthesis recipes\" \"novel\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22synthesis%20recipes%22%20%22novel%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 20,
+      "db_response_time_ms": 13,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 6,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"synthesis recipes\" \"novel\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"synthesis recipes\" \"novel\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"synthesis recipes\" \"novel\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22synthesis recipes%22 %22novel%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2023",
+       "key_display_name": "2023",
+       "count": 6
+      },
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 5
+      },
+      {
+       "key": "2022",
+       "key_display_name": "2022",
+       "count": 3
+      },
+      {
+       "key": "2024",
+       "key_display_name": "2024",
+       "count": 3
+      },
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 2
+      },
+      {
+       "key": "2021",
+       "key_display_name": "2021",
+       "count": 1
+      }
+     ]
+    },
+    "by_year": {
+     "2021": 1,
+     "2022": 3,
+     "2023": 6,
+     "2024": 3,
+     "2025": 2,
+     "2026": 5
+    },
+    "meta_count": 20,
+    "n_2021_23": 10,
+    "n_2024_26": 10,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22synthesis%20recipes%22%20%22novel%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 20,
+     "sample_titles": [
+      {
+       "title": "Development of a baseline model for MAX/MXene synthesis recipes extraction via pre-trained model with domain knowledge",
+       "year": 2022,
+       "id": "https://openalex.org/W4313334122"
+      },
+      {
+       "title": "Novel surfactant-free microencapsulation of molten salt using TiO2 shell for high temperature thermal energy storage: Thermal performance and thermal reliability",
+       "year": 2023,
+       "id": "https://openalex.org/W4323309865"
+      },
+      {
+       "title": "A critical reflection on attempts to machine-learn materials synthesis insights from text-mined literature recipes",
+       "year": 2025,
+       "id": "https://openalex.org/W4401549128"
+      },
+      {
+       "title": "An autonomous laboratory for the accelerated synthesis of inorganic materials",
+       "year": 2023,
+       "id": "https://openalex.org/W4389132715"
+      },
+      {
+       "title": "Retrieval-Guided Reinforcement Learning for Boolean Circuit Minimization",
+       "year": 2024,
+       "id": "https://openalex.org/W4391159117"
+      }
+     ],
+     "distinct_last_author_institutions": 18,
+     "last_author_no_institution": 2,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 18,
+      "n_title_abstract_contains_all_phrases": 13,
+      "n_title_contains_all_phrases": 0
+     }
+    }
+   }
+  ],
+  "Q2": [
+   {
+    "query": "\"novel synthesis routes\" \"machine learning\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22novel%20synthesis%20routes%22%20%22machine%20learning%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 4,
+      "db_response_time_ms": 18,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 2,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"novel synthesis routes\" \"machine learning\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"novel synthesis routes\" \"machine learning\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"novel synthesis routes\" \"machine learning\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22novel synthesis routes%22 %22machine learning%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 2
+      },
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 2
+      }
+     ]
+    },
+    "by_year": {
+     "2025": 2,
+     "2026": 2
+    },
+    "meta_count": 4,
+    "n_2021_23": 0,
+    "n_2024_26": 4,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22novel%20synthesis%20routes%22%20%22machine%20learning%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 4,
+     "sample_titles": [
+      {
+       "title": "On the use of chemical bonding descriptors in machine learning",
+       "year": 2025,
+       "id": "https://openalex.org/W4416772895"
+      },
+      {
+       "title": "Machine Learning-Augmented Hypergraph Optimization for MultiPharmaceutical Green Synthesis: An Extension of the Graph-Theoretical Framework",
+       "year": 2026,
+       "id": "https://openalex.org/W7161431457"
+      },
+      {
+       "title": "Aluminum Nanoparticles, a New Approach in Sustainable Chemistry and Usage in Medicine",
+       "year": 2025,
+       "id": "https://openalex.org/W4411816339"
+      },
+      {
+       "title": "Current Advancements in Science and Technology",
+       "year": 2026,
+       "id": "https://openalex.org/W7204895505"
+      }
+     ],
+     "distinct_last_author_institutions": 3,
+     "last_author_no_institution": 1,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 4,
+      "n_title_abstract_contains_all_phrases": 4,
+      "n_title_contains_all_phrases": 0
+     }
+    }
+   },
+   {
+    "query": "\"synthesis planning\" \"inorganic\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22synthesis%20planning%22%20%22inorganic%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 16,
+      "db_response_time_ms": 17,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 6,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"synthesis planning\" \"inorganic\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"synthesis planning\" \"inorganic\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"synthesis planning\" \"inorganic\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22synthesis planning%22 %22inorganic%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 8
+      },
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 3
+      },
+      {
+       "key": "2023",
+       "key_display_name": "2023",
+       "count": 2
+      },
+      {
+       "key": "2021",
+       "key_display_name": "2021",
+       "count": 1
+      },
+      {
+       "key": "2022",
+       "key_display_name": "2022",
+       "count": 1
+      },
+      {
+       "key": "2024",
+       "key_display_name": "2024",
+       "count": 1
+      }
+     ]
+    },
+    "by_year": {
+     "2021": 1,
+     "2022": 1,
+     "2023": 2,
+     "2024": 1,
+     "2025": 3,
+     "2026": 8
+    },
+    "meta_count": 16,
+    "n_2021_23": 4,
+    "n_2024_26": 12,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22synthesis%20planning%22%20%22inorganic%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 16,
+     "sample_titles": [
+      {
+       "title": "Language Models Enable Data-Augmented Synthesis Planning for Inorganic Materials",
+       "year": 2025,
+       "id": "https://openalex.org/W4416716440"
+      },
+      {
+       "title": "Retro-Rank-In: A Ranking-Based Approach for Inorganic Materials Synthesis Planning",
+       "year": 2025,
+       "id": "https://openalex.org/W4407248347"
+      },
+      {
+       "title": "CondMSP: Condition-Informed and Resource-Aware Inorganic Materials Synthesis Planning",
+       "year": 2026,
+       "id": "https://openalex.org/W7221804237"
+      },
+      {
+       "title": "MSP-LLM: A Structured Large Language Model Framework for Inorganic Material Synthesis Planning",
+       "year": 2026,
+       "id": "https://openalex.org/W7128541587"
+      },
+      {
+       "title": "Interpretable physics-informed retrieval-augmented generation language model for end-to-end inorganic crystal synthesis planning",
+       "year": 2026,
+       "id": "https://openalex.org/W7204606854"
+      }
+     ],
+     "distinct_last_author_institutions": 16,
+     "last_author_no_institution": 2,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 15,
+      "n_title_abstract_contains_all_phrases": 14,
+      "n_title_contains_all_phrases": 5
+     }
+    }
+   }
+  ],
+  "Q3": [
+   {
+    "query": "\"synthesis\" \"phase purity\" \"pairwise\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22synthesis%22%20%22phase%20purity%22%20%22pairwise%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 3,
+      "db_response_time_ms": 15,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 2,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"synthesis\" \"phase purity\" \"pairwise\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"synthesis\" \"phase purity\" \"pairwise\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"synthesis\" \"phase purity\" \"pairwise\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22synthesis%22 %22phase purity%22 %22pairwise%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 2
+      },
+      {
+       "key": "2023",
+       "key_display_name": "2023",
+       "count": 1
+      }
+     ]
+    },
+    "by_year": {
+     "2023": 1,
+     "2026": 2
+    },
+    "meta_count": 3,
+    "n_2021_23": 1,
+    "n_2024_26": 2,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22synthesis%22%20%22phase%20purity%22%20%22pairwise%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 3,
+     "sample_titles": [
+      {
+       "title": "What Do LLMs Use to Judge Synthesis Recipes? An Experimental Analysis on 240 Solid-State Syntheses",
+       "year": 2026,
+       "id": "https://openalex.org/W7236068052"
+      },
+      {
+       "title": "Supramolecular Structure of Tris(1,10-phenanthroline)zinc(II)-Cation and N,N\u2032,N\u2033-tris(carboxymethyl)-1,3,5-benzenetricarboxamide-Anion: Synthesis, Crystal Structure, Vibrational Spectra, and Theoretical Investigations",
+       "year": 2023,
+       "id": "https://openalex.org/W4361003957"
+      },
+      {
+       "title": "Agentic LLM Reasoning in a Self-Driving Laboratory for Air-Sensitive Lithium Halide Spinel Conductors",
+       "year": 2026,
+       "id": "https://openalex.org/W7154499347"
+      }
+     ],
+     "distinct_last_author_institutions": 4,
+     "last_author_no_institution": 1,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 3,
+      "n_title_abstract_contains_all_phrases": 3,
+      "n_title_contains_all_phrases": 0
+     }
+    }
+   },
+   {
+    "query": "\"LLM-as-a-judge\" \"synthesis\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22LLM-as-a-judge%22%20%22synthesis%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 106,
+      "db_response_time_ms": 73,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 3,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"LLM-as-a-judge\" \"synthesis\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"LLM-as-a-judge\" \"synthesis\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"LLM-as-a-judge\" \"synthesis\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22LLM-as-a-judge%22 %22synthesis%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 89
+      },
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 16
+      },
+      {
+       "key": "2024",
+       "key_display_name": "2024",
+       "count": 1
+      }
+     ]
+    },
+    "by_year": {
+     "2024": 1,
+     "2025": 16,
+     "2026": 89
+    },
+    "meta_count": 106,
+    "n_2021_23": 0,
+    "n_2024_26": 106,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22LLM-as-a-judge%22%20%22synthesis%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 50,
+     "sample_titles": [
+      {
+       "title": "Preference Leakage: A Contamination Problem in LLM-as-a-judge",
+       "year": 2026,
+       "id": "https://openalex.org/W4407176798"
+      },
+      {
+       "title": "Evaluating Scoring Bias in LLM-as-a-Judge",
+       "year": 2026,
+       "id": "https://openalex.org/W4416261438"
+      },
+      {
+       "title": "Improve LLM-as-a-Judge Ability as a General Ability",
+       "year": 2025,
+       "id": "https://openalex.org/W4416036315"
+      },
+      {
+       "title": "Analysis of LLM-as-a-Judge Position Bias Mechanism Based on Controlled Synthesis Data",
+       "year": 2026,
+       "id": "https://openalex.org/W7160912225"
+      },
+      {
+       "title": "Improve LLM-as-a-Judge Ability as a General Ability",
+       "year": 2025,
+       "id": "https://openalex.org/W7106854875"
+      }
+     ],
+     "distinct_last_author_institutions": 37,
+     "last_author_no_institution": 14,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 45,
+      "n_title_abstract_contains_all_phrases": 45,
+      "n_title_contains_all_phrases": 2
+     }
+    }
+   }
+  ],
+  "Q8": [
+   {
+    "query": "\"precursor selection\" \"language model\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22precursor%20selection%22%20%22language%20model%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 2,
+      "db_response_time_ms": 17,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 1,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"precursor selection\" \"language model\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"precursor selection\" \"language model\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"precursor selection\" \"language model\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22precursor selection%22 %22language model%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 2
+      }
+     ]
+    },
+    "by_year": {
+     "2026": 2
+    },
+    "meta_count": 2,
+    "n_2021_23": 0,
+    "n_2024_26": 2,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22precursor%20selection%22%20%22language%20model%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 2,
+     "sample_titles": [
+      {
+       "title": "InSynth-R1: A reinforcement learning-based inorganic synthesis reasoner with large language models",
+       "year": 2026,
+       "id": "https://openalex.org/W7238867219"
+      },
+      {
+       "title": "Automated extraction of synthesis recipes from the literature using large language models: Application to zeolite ZSM-5",
+       "year": 2026,
+       "id": "https://openalex.org/W7164901980"
+      }
+     ],
+     "distinct_last_author_institutions": 2,
+     "last_author_no_institution": 0,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 0,
+      "n_title_abstract_contains_all_phrases": 0,
+      "n_title_contains_all_phrases": 0
+     }
+    }
+   },
+   {
+    "query": "\"precursor recommendation\" \"solid-state\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22precursor%20recommendation%22%20%22solid-state%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 2,
+      "db_response_time_ms": 14,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 2,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"precursor recommendation\" \"solid-state\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"precursor recommendation\" \"solid-state\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"precursor recommendation\" \"solid-state\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22precursor recommendation%22 %22solid-state%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2023",
+       "key_display_name": "2023",
+       "count": 1
+      },
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 1
+      }
+     ]
+    },
+    "by_year": {
+     "2023": 1,
+     "2026": 1
+    },
+    "meta_count": 2,
+    "n_2021_23": 1,
+    "n_2024_26": 1,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22precursor%20recommendation%22%20%22solid-state%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 2,
+     "sample_titles": [
+      {
+       "title": "Precursor recommendation for inorganic synthesis by machine learning materials similarity from scientific literature",
+       "year": 2023,
+       "id": "https://openalex.org/W4377862923"
+      },
+      {
+       "title": "AI-driven synthesis route prediction and design for inorganic crystalline materials: past, present, and future",
+       "year": 2026,
+       "id": "https://openalex.org/W7242566800"
+      }
+     ],
+     "distinct_last_author_institutions": 3,
+     "last_author_no_institution": 0,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 1,
+      "n_title_abstract_contains_all_phrases": 1,
+      "n_title_contains_all_phrases": 0
+     }
+    }
+   }
+  ],
+  "C1": [
+   {
+    "query": "\"verifiable rewards\" \"pass@k\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22verifiable%20rewards%22%20%22pass%40k%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 87,
+      "db_response_time_ms": 42,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 2,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"verifiable rewards\" \"pass@k\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"verifiable rewards\" \"pass@k\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"verifiable rewards\" \"pass@k\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22verifiable rewards%22 %22pass%40k%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 73
+      },
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 14
+      }
+     ]
+    },
+    "by_year": {
+     "2025": 14,
+     "2026": 73
+    },
+    "meta_count": 87,
+    "n_2021_23": 0,
+    "n_2024_26": 87,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22verifiable%20rewards%22%20%22pass%40k%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 50,
+     "sample_titles": [
+      {
+       "title": "Reinforcement Learning with Verifiable Rewards Implicitly Incentivizes Correct Reasoning in Base LLMs",
+       "year": 2026,
+       "id": "https://openalex.org/W4415311663"
+      },
+      {
+       "title": "Negative-Only Policy Optimization for One-Sided Verifiable Rewards",
+       "year": 2026,
+       "id": "https://openalex.org/W7225984617"
+      },
+      {
+       "title": "Margin-Guided Token Credit for Reinforcement Learning with Verifiable Rewards",
+       "year": 2026,
+       "id": "https://openalex.org/W7225812895"
+      },
+      {
+       "title": "Learning from Failures: Correction-Oriented Policy Optimization with Verifiable Rewards",
+       "year": 2026,
+       "id": "https://openalex.org/W7161294921"
+      },
+      {
+       "title": "Reinforcement Learning with Verifiable Rewards (RLVR) for Mathematical Reasoning in Large Language Models",
+       "year": 2026,
+       "id": "https://openalex.org/W7239432154"
+      }
+     ],
+     "distinct_last_author_institutions": 42,
+     "last_author_no_institution": 12,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 50,
+      "n_title_abstract_contains_all_phrases": 50,
+      "n_title_contains_all_phrases": 0
+     }
+    }
+   },
+   {
+    "query": "\"reasoning boundary\" \"reinforcement learning\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22reasoning%20boundary%22%20%22reinforcement%20learning%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 27,
+      "db_response_time_ms": 22,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 2,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"reasoning boundary\" \"reinforcement learning\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"reasoning boundary\" \"reinforcement learning\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"reasoning boundary\" \"reinforcement learning\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22reasoning boundary%22 %22reinforcement learning%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 21
+      },
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 6
+      }
+     ]
+    },
+    "by_year": {
+     "2025": 6,
+     "2026": 21
+    },
+    "meta_count": 27,
+    "n_2021_23": 0,
+    "n_2024_26": 27,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22reasoning%20boundary%22%20%22reinforcement%20learning%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 27,
+     "sample_titles": [
+      {
+       "title": "ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models",
+       "year": 2025,
+       "id": "https://openalex.org/W4414859475"
+      },
+      {
+       "title": "The Reasoning Boundary Paradox: How Reinforcement Learning Constrains Language Models",
+       "year": 2025,
+       "id": "https://openalex.org/W4414927448"
+      },
+      {
+       "title": "Reinforcement Learning with Verifiable Rewards Implicitly Incentivizes Correct Reasoning in Base LLMs",
+       "year": 2026,
+       "id": "https://openalex.org/W4415311663"
+      },
+      {
+       "title": "Beyond Pass@k: Breadth-Depth Metrics for Reasoning Boundaries",
+       "year": 2025,
+       "id": "https://openalex.org/W4415313666"
+      },
+      {
+       "title": "When RLVR Shrinks the Reasoning Boundary: Diagnosing Pass@k Inversion",
+       "year": 2026,
+       "id": "https://openalex.org/W7170567086"
+      }
+     ],
+     "distinct_last_author_institutions": 17,
+     "last_author_no_institution": 8,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 27,
+      "n_title_abstract_contains_all_phrases": 21,
+      "n_title_contains_all_phrases": 1
+     }
+    }
+   }
+  ],
+  "C2": [
+   {
+    "query": "\"open-endedness\" \"scientific discovery\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22open-endedness%22%20%22scientific%20discovery%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 2,
+      "db_response_time_ms": 14,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 2,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"open-endedness\" \"scientific discovery\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"open-endedness\" \"scientific discovery\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"open-endedness\" \"scientific discovery\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22open-endedness%22 %22scientific discovery%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2024",
+       "key_display_name": "2024",
+       "count": 1
+      },
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 1
+      }
+     ]
+    },
+    "by_year": {
+     "2024": 1,
+     "2026": 1
+    },
+    "meta_count": 2,
+    "n_2021_23": 0,
+    "n_2024_26": 2,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22open-endedness%22%20%22scientific%20discovery%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 2,
+     "sample_titles": [
+      {
+       "title": "BioResearcher: Scenario-Guided Multi-Agent for Translational Medicine",
+       "year": 2026,
+       "id": "https://openalex.org/W7160644582"
+      },
+      {
+       "title": "Review of Artificial Life: The Quest for a New Creation by Steven Levy",
+       "year": 2024,
+       "id": "https://openalex.org/W4393241240"
+      }
+     ],
+     "distinct_last_author_institutions": 0,
+     "last_author_no_institution": 2,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 2,
+      "n_title_abstract_contains_all_phrases": 0,
+      "n_title_contains_all_phrases": 0
+     }
+    }
+   },
+   {
+    "query": "\"novelty\" \"reinforcement learning\" \"language models\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22novelty%22%20%22reinforcement%20learning%22%20%22language%20models%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 102,
+      "db_response_time_ms": 21,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 5,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"novelty\" \"reinforcement learning\" \"language models\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"novelty\" \"reinforcement learning\" \"language models\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"novelty\" \"reinforcement learning\" \"language models\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22novelty%22 %22reinforcement learning%22 %22language models%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 59
+      },
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 26
+      },
+      {
+       "key": "2024",
+       "key_display_name": "2024",
+       "count": 9
+      },
+      {
+       "key": "2023",
+       "key_display_name": "2023",
+       "count": 7
+      },
+      {
+       "key": "2022",
+       "key_display_name": "2022",
+       "count": 1
+      }
+     ]
+    },
+    "by_year": {
+     "2022": 1,
+     "2023": 7,
+     "2024": 9,
+     "2025": 26,
+     "2026": 59
+    },
+    "meta_count": 102,
+    "n_2021_23": 8,
+    "n_2024_26": 94,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22novelty%22%20%22reinforcement%20learning%22%20%22language%20models%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 50,
+     "sample_titles": [
+      {
+       "title": "Guiding Pretraining in Reinforcement Learning with Large Language Models",
+       "year": 2023,
+       "id": "https://openalex.org/W4321011670"
+      },
+      {
+       "title": "Optimizing Novelty of Top-k Recommendations using Large Language Models and Reinforcement Learning",
+       "year": 2024,
+       "id": "https://openalex.org/W4401863765"
+      },
+      {
+       "title": "Novelty Adaptation Through Hybrid Large Language Model (LLM)-Symbolic Planning and LLM-guided Reinforcement Learning",
+       "year": 2026,
+       "id": "https://openalex.org/W7135243329"
+      },
+      {
+       "title": "DrugGen enhances drug discovery with large language models and reinforcement learning",
+       "year": 2025,
+       "id": "https://openalex.org/W4409568991"
+      },
+      {
+       "title": "MAPoRL: Multi-Agent Post-Co-Training for Collaborative Large Language Models with Reinforcement Learning",
+       "year": 2025,
+       "id": "https://openalex.org/W4412889721"
+      }
+     ],
+     "distinct_last_author_institutions": 41,
+     "last_author_no_institution": 12,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 45,
+      "n_title_abstract_contains_all_phrases": 37,
+      "n_title_contains_all_phrases": 2
+     }
+    }
+   }
+  ],
+  "C3": [
+   {
+    "query": "\"hidden knowledge\" \"language models\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22hidden%20knowledge%22%20%22language%20models%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 34,
+      "db_response_time_ms": 24,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 4,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"hidden knowledge\" \"language models\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"hidden knowledge\" \"language models\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"hidden knowledge\" \"language models\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22hidden knowledge%22 %22language models%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 14
+      },
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 11
+      },
+      {
+       "key": "2024",
+       "key_display_name": "2024",
+       "count": 5
+      },
+      {
+       "key": "2023",
+       "key_display_name": "2023",
+       "count": 4
+      }
+     ]
+    },
+    "by_year": {
+     "2023": 4,
+     "2024": 5,
+     "2025": 14,
+     "2026": 11
+    },
+    "meta_count": 34,
+    "n_2021_23": 4,
+    "n_2024_26": 30,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22hidden%20knowledge%22%20%22language%20models%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 34,
+     "sample_titles": [
+      {
+       "title": "Uncovering Hidden Knowledge: Polygraph Techniques for Large Language Models",
+       "year": 2026,
+       "id": "https://openalex.org/W7213876900"
+      },
+      {
+       "title": "The First to Know: How Token Distributions Reveal Hidden Knowledge in Large Vision-Language Models?",
+       "year": 2024,
+       "id": "https://openalex.org/W4404721902"
+      },
+      {
+       "title": "Regularized Mask Tuning: Uncovering Hidden Knowledge in Pre-trained Vision-Language Models",
+       "year": 2023,
+       "id": "https://openalex.org/W4390873936"
+      },
+      {
+       "title": "Zero-Shot Visual Question Answering Based on Large Language Model for Extracting Hidden Knowledge",
+       "year": 2023,
+       "id": "https://openalex.org/W4396234767"
+      },
+      {
+       "title": "AiGet: Transforming Everyday Moments into Hidden Knowledge Discovery with AI Assistance on Smart Glasses",
+       "year": 2025,
+       "id": "https://openalex.org/W4406890873"
+      }
+     ],
+     "distinct_last_author_institutions": 30,
+     "last_author_no_institution": 7,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 27,
+      "n_title_abstract_contains_all_phrases": 21,
+      "n_title_contains_all_phrases": 3
+     }
+    }
+   },
+   {
+    "query": "\"latent knowledge\" \"language models\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22latent%20knowledge%22%20%22language%20models%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 175,
+      "db_response_time_ms": 23,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 6,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"latent knowledge\" \"language models\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"latent knowledge\" \"language models\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"latent knowledge\" \"language models\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22latent knowledge%22 %22language models%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 77
+      },
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 53
+      },
+      {
+       "key": "2024",
+       "key_display_name": "2024",
+       "count": 19
+      },
+      {
+       "key": "2023",
+       "key_display_name": "2023",
+       "count": 11
+      },
+      {
+       "key": "2022",
+       "key_display_name": "2022",
+       "count": 9
+      },
+      {
+       "key": "2021",
+       "key_display_name": "2021",
+       "count": 6
+      }
+     ]
+    },
+    "by_year": {
+     "2021": 6,
+     "2022": 9,
+     "2023": 11,
+     "2024": 19,
+     "2025": 53,
+     "2026": 77
+    },
+    "meta_count": 175,
+    "n_2021_23": 26,
+    "n_2024_26": 149,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22latent%20knowledge%22%20%22language%20models%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 50,
+     "sample_titles": [
+      {
+       "title": "Discovering Latent Knowledge in Language Models Without Supervision",
+       "year": 2023,
+       "id": "https://openalex.org/W4310926773"
+      },
+      {
+       "title": "Eliciting Latent Knowledge from \"Quirky\" Language Models",
+       "year": 2024,
+       "id": "https://openalex.org/W4389363262"
+      },
+      {
+       "title": "Latent Knowledge Suppression and Epistemic Asymmetry in Language Models",
+       "year": 2026,
+       "id": "https://openalex.org/W7161733346"
+      },
+      {
+       "title": "Evaluating Latent Knowledge Stability in Multimodal Large Language Models",
+       "year": 2026,
+       "id": "https://openalex.org/W7239883669"
+      },
+      {
+       "title": "Unveiling Latent Knowledge in Chemistry Language Models through Sparse Autoencoders",
+       "year": 2025,
+       "id": "https://openalex.org/W7114783656"
+      }
+     ],
+     "distinct_last_author_institutions": 43,
+     "last_author_no_institution": 11,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 47,
+      "n_title_abstract_contains_all_phrases": 45,
+      "n_title_contains_all_phrases": 9
+     }
+    }
+   }
+  ],
+  "C4": [
+   {
+    "query": "\"language model\" \"synthesis recipes\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22language%20model%22%20%22synthesis%20recipes%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 16,
+      "db_response_time_ms": 13,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 3,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"language model\" \"synthesis recipes\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"language model\" \"synthesis recipes\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"language model\" \"synthesis recipes\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22language model%22 %22synthesis recipes%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 9
+      },
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 5
+      },
+      {
+       "key": "2023",
+       "key_display_name": "2023",
+       "count": 2
+      }
+     ]
+    },
+    "by_year": {
+     "2023": 2,
+     "2025": 5,
+     "2026": 9
+    },
+    "meta_count": 16,
+    "n_2021_23": 2,
+    "n_2024_26": 14,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22language%20model%22%20%22synthesis%20recipes%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 16,
+     "sample_titles": [
+      {
+       "title": "Automated extraction of synthesis recipes from the literature using large language models: Application to zeolite ZSM-5",
+       "year": 2026,
+       "id": "https://openalex.org/W7164901980"
+      },
+      {
+       "title": "What Do LLMs Use to Judge Synthesis Recipes? An Experimental Analysis on 240 Solid-State Syntheses",
+       "year": 2026,
+       "id": "https://openalex.org/W7236068052"
+      },
+      {
+       "title": "Fine-tuning large language models to generate single-atom catalyst synthesis procedures",
+       "year": 2025,
+       "id": "https://openalex.org/W7116417244"
+      },
+      {
+       "title": "An autonomous laboratory for the accelerated synthesis of inorganic materials",
+       "year": 2023,
+       "id": "https://openalex.org/W4389132715"
+      },
+      {
+       "title": "Artificial Intelligence for Learning Material Synthesis Processes of Thermoelectric Materials",
+       "year": 2023,
+       "id": "https://openalex.org/W4386923320"
+      }
+     ],
+     "distinct_last_author_institutions": 13,
+     "last_author_no_institution": 4,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 11,
+      "n_title_abstract_contains_all_phrases": 1,
+      "n_title_contains_all_phrases": 0
+     }
+    }
+   },
+   {
+    "query": "\"precursor selection\" \"solid-state\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22precursor%20selection%22%20%22solid-state%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 27,
+      "db_response_time_ms": 60,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 5,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"precursor selection\" \"solid-state\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"precursor selection\" \"solid-state\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"precursor selection\" \"solid-state\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22precursor selection%22 %22solid-state%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 10
+      },
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 8
+      },
+      {
+       "key": "2024",
+       "key_display_name": "2024",
+       "count": 6
+      },
+      {
+       "key": "2023",
+       "key_display_name": "2023",
+       "count": 2
+      },
+      {
+       "key": "2021",
+       "key_display_name": "2021",
+       "count": 1
+      }
+     ]
+    },
+    "by_year": {
+     "2021": 1,
+     "2023": 2,
+     "2024": 6,
+     "2025": 8,
+     "2026": 10
+    },
+    "meta_count": 27,
+    "n_2021_23": 3,
+    "n_2024_26": 24,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22precursor%20selection%22%20%22solid-state%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 27,
+     "sample_titles": [
+      {
+       "title": "Autonomous and dynamic precursor selection for solid-state materials synthesis",
+       "year": 2023,
+       "id": "https://openalex.org/W4388088380"
+      },
+      {
+       "title": "Preparation and Optimization of Mn2+-Activated Na2ZnGeO4 Phosphors: Insights into Precursor Selection and Microwave-Assisted Solid-State Synthesis",
+       "year": 2025,
+       "id": "https://openalex.org/W4412654611"
+      },
+      {
+       "title": "Selective formation of metastable polymorphs in solid-state synthesis",
+       "year": 2024,
+       "id": "https://openalex.org/W4390959397"
+      },
+      {
+       "title": "Observing and Modeling the Sequential Pairwise Reactions that Drive Solid\u2010State Ceramic Synthesis",
+       "year": 2021,
+       "id": "https://openalex.org/W3157183757"
+      },
+      {
+       "title": "Enhanced Electrochemical Performance of LMFP Cathodes: Insight into Manganese Precursor Selection and Phase Crystallization",
+       "year": 2025,
+       "id": "https://openalex.org/W4412527248"
+      }
+     ],
+     "distinct_last_author_institutions": 26,
+     "last_author_no_institution": 2,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 22,
+      "n_title_abstract_contains_all_phrases": 22,
+      "n_title_contains_all_phrases": 2
+     }
+    }
+   }
+  ],
+  "C5": [
+   {
+    "query": "\"synthesis recipes\" \"phase purity\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22synthesis%20recipes%22%20%22phase%20purity%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 3,
+      "db_response_time_ms": 11,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 2,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"synthesis recipes\" \"phase purity\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"synthesis recipes\" \"phase purity\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"synthesis recipes\" \"phase purity\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22synthesis recipes%22 %22phase purity%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 2
+      },
+      {
+       "key": "2024",
+       "key_display_name": "2024",
+       "count": 1
+      }
+     ]
+    },
+    "by_year": {
+     "2024": 1,
+     "2026": 2
+    },
+    "meta_count": 3,
+    "n_2021_23": 0,
+    "n_2024_26": 3,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22synthesis%20recipes%22%20%22phase%20purity%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 3,
+     "sample_titles": [
+      {
+       "title": "What Do LLMs Use to Judge Synthesis Recipes? An Experimental Analysis on 240 Solid-State Syntheses",
+       "year": 2026,
+       "id": "https://openalex.org/W7236068052"
+      },
+      {
+       "title": "Navigating phase diagram complexity to guide robotic inorganic materials synthesis",
+       "year": 2024,
+       "id": "https://openalex.org/W4394620159"
+      },
+      {
+       "title": "Physics-Informed Explainable Machine Learning for Crystallographic Prediction of Pure Hydroxyapatite Nanoparticles",
+       "year": 2026,
+       "id": "https://openalex.org/W7242581103"
+      }
+     ],
+     "distinct_last_author_institutions": 1,
+     "last_author_no_institution": 2,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 3,
+      "n_title_abstract_contains_all_phrases": 2,
+      "n_title_contains_all_phrases": 0
+     }
+    }
+   },
+   {
+    "query": "\"LLM-as-a-judge\" \"materials\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22LLM-as-a-judge%22%20%22materials%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 91,
+      "db_response_time_ms": 14,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 2,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"LLM-as-a-judge\" \"materials\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"LLM-as-a-judge\" \"materials\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"LLM-as-a-judge\" \"materials\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22LLM-as-a-judge%22 %22materials%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 74
+      },
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 17
+      }
+     ]
+    },
+    "by_year": {
+     "2025": 17,
+     "2026": 74
+    },
+    "meta_count": 91,
+    "n_2021_23": 0,
+    "n_2024_26": 91,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22LLM-as-a-judge%22%20%22materials%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 50,
+     "sample_titles": [
+      {
+       "title": "Towards Fully-Automated Materials Discovery via Large-Scale Synthesis Dataset and Expert-Level LLM-as-a-Judge",
+       "year": 2025,
+       "id": "https://openalex.org/W4416017578"
+      },
+      {
+       "title": "LLM-as-a-Judge for Scalable Test Coverage Evaluation: Accuracy, Operational Reliability, and Cost",
+       "year": 2025,
+       "id": "https://openalex.org/W4416959262"
+      },
+      {
+       "title": "Effect of evaluation prompt strategies on LLM-as-a-judge reliability in critical care",
+       "year": 2026,
+       "id": "https://openalex.org/W7172301513"
+      },
+      {
+       "title": "Predicting Disagreement with Human Raters in LLM-as-a-Judge Difficulty Assessment without Using Generation-Time Probability Signals",
+       "year": 2026,
+       "id": "https://openalex.org/W7166565759"
+      },
+      {
+       "title": "Predicting Disagreement with Human Raters in LLM-as-a-Judge Difficulty Assessment without Using Generation-Time Probability Signals",
+       "year": 2026,
+       "id": "https://openalex.org/W7161052083"
+      }
+     ],
+     "distinct_last_author_institutions": 37,
+     "last_author_no_institution": 13,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 49,
+      "n_title_abstract_contains_all_phrases": 30,
+      "n_title_contains_all_phrases": 1
+     }
+    }
+   }
+  ],
+  "C6": [
+   {
+    "query": "\"anthropogenic biases\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22anthropogenic%20biases%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 16,
+      "db_response_time_ms": 33,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 6,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"anthropogenic biases\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"anthropogenic biases\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"anthropogenic biases\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22anthropogenic biases%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 7
+      },
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 4
+      },
+      {
+       "key": "2024",
+       "key_display_name": "2024",
+       "count": 2
+      },
+      {
+       "key": "2021",
+       "key_display_name": "2021",
+       "count": 1
+      },
+      {
+       "key": "2022",
+       "key_display_name": "2022",
+       "count": 1
+      },
+      {
+       "key": "2023",
+       "key_display_name": "2023",
+       "count": 1
+      }
+     ]
+    },
+    "by_year": {
+     "2021": 1,
+     "2022": 1,
+     "2023": 1,
+     "2024": 2,
+     "2025": 4,
+     "2026": 7
+    },
+    "meta_count": 16,
+    "n_2021_23": 3,
+    "n_2024_26": 13,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22anthropogenic%20biases%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 16,
+     "sample_titles": [
+      {
+       "title": "Across space and time: A review of sampling, preservational, analytical, and anthropogenic biases in fossil data across macroecological scales",
+       "year": 2023,
+       "id": "https://openalex.org/W4385621646"
+      },
+      {
+       "title": "Spatial sampling heterogeneity limits the detectability of deep time latitudinal biodiversity gradients",
+       "year": 2021,
+       "id": "https://openalex.org/W3132168534"
+      },
+      {
+       "title": "Are We Missing the Point?: Reconsidering Methods for Detecting Referential Components of Ape Gestural Communication",
+       "year": 2026,
+       "id": "https://openalex.org/W7165543013"
+      },
+      {
+       "title": "Accelerating Battery Material Optimization through iterative Machine Learning",
+       "year": 2025,
+       "id": "https://openalex.org/W4414580836"
+      },
+      {
+       "title": "A comprehensive analysis of the rising sea levels in Tuvalu",
+       "year": 2024,
+       "id": "https://openalex.org/W4400256196"
+      }
+     ],
+     "distinct_last_author_institutions": 17,
+     "last_author_no_institution": 2,
+     "works_no_authorships": 1,
+     "adherence": {
+      "n_with_abstract": 10,
+      "n_title_abstract_contains_all_phrases": 6,
+      "n_title_contains_all_phrases": 1
+     }
+    }
+   },
+   {
+    "query": "\"literature bias\" \"materials\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22literature%20bias%22%20%22materials%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 2,
+      "db_response_time_ms": 35,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 2,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"literature bias\" \"materials\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"literature bias\" \"materials\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"literature bias\" \"materials\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22literature bias%22 %22materials%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2023",
+       "key_display_name": "2023",
+       "count": 1
+      },
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 1
+      }
+     ]
+    },
+    "by_year": {
+     "2023": 1,
+     "2026": 1
+    },
+    "meta_count": 2,
+    "n_2021_23": 1,
+    "n_2024_26": 1,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22literature%20bias%22%20%22materials%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 2,
+     "sample_titles": [
+      {
+       "title": "Next-generation carbon-negative composites: A paradigm shift in materials science through CO\u2082\u2013derived carbon fiber synthesis",
+       "year": 2026,
+       "id": "https://openalex.org/W7170186673"
+      },
+      {
+       "title": "Generalized uncertainty in surrogate models for concrete strength prediction",
+       "year": 2023,
+       "id": "https://openalex.org/W4327595084"
+      }
+     ],
+     "distinct_last_author_institutions": 1,
+     "last_author_no_institution": 1,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 1,
+      "n_title_abstract_contains_all_phrases": 1,
+      "n_title_contains_all_phrases": 0
+     }
+    }
+   }
+  ],
+  "C7": [
+   {
+    "query": "\"novelty\" \"generative models\" \"materials discovery\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22novelty%22%20%22generative%20models%22%20%22materials%20discovery%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 14,
+      "db_response_time_ms": 16,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 4,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"novelty\" \"generative models\" \"materials discovery\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"novelty\" \"generative models\" \"materials discovery\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"novelty\" \"generative models\" \"materials discovery\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22novelty%22 %22generative models%22 %22materials discovery%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 9
+      },
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 3
+      },
+      {
+       "key": "2022",
+       "key_display_name": "2022",
+       "count": 1
+      },
+      {
+       "key": "2023",
+       "key_display_name": "2023",
+       "count": 1
+      }
+     ]
+    },
+    "by_year": {
+     "2022": 1,
+     "2023": 1,
+     "2025": 3,
+     "2026": 9
+    },
+    "meta_count": 14,
+    "n_2021_23": 2,
+    "n_2024_26": 12,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22novelty%22%20%22generative%20models%22%20%22materials%20discovery%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 14,
+     "sample_titles": [
+      {
+       "title": "Transport novelty distance: a distributional metric for evaluating material generative models",
+       "year": 2026,
+       "id": "https://openalex.org/W4417291483"
+      },
+      {
+       "title": "LeMat-GenBench: a unified evaluation framework for crystal generative models",
+       "year": 2026,
+       "id": "https://openalex.org/W7109210909"
+      },
+      {
+       "title": "Toward Greater Autonomy in Materials Discovery Agents: Unifying Planning, Physics, and Scientists",
+       "year": 2026,
+       "id": "https://openalex.org/W4417114649"
+      },
+      {
+       "title": "The Illusion of Novelty in Generative Materials Models",
+       "year": 2023,
+       "id": "https://openalex.org/W7211867379"
+      },
+      {
+       "title": "GEM-x: Exploration-driven Materials Discovery using Gaussian Mixtures and Ensemble Learning",
+       "year": 2026,
+       "id": "https://openalex.org/W7241672648"
+      }
+     ],
+     "distinct_last_author_institutions": 14,
+     "last_author_no_institution": 2,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 14,
+      "n_title_abstract_contains_all_phrases": 10,
+      "n_title_contains_all_phrases": 0
+     }
+    }
+   },
+   {
+    "query": "\"measuring innovation\" \"generative\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22measuring%20innovation%22%20%22generative%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 1,
+      "db_response_time_ms": 22,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 1,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"measuring innovation\" \"generative\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"measuring innovation\" \"generative\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"measuring innovation\" \"generative\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22measuring innovation%22 %22generative%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 1
+      }
+     ]
+    },
+    "by_year": {
+     "2026": 1
+    },
+    "meta_count": 1,
+    "n_2021_23": 0,
+    "n_2024_26": 1,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22measuring%20innovation%22%20%22generative%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 1,
+     "sample_titles": [
+      {
+       "title": "Artificial Intelligence and Innovation Capability in Firms: A Systematic Review with Bibliometric Mapping",
+       "year": 2026,
+       "id": "https://openalex.org/W7251744268"
+      }
+     ],
+     "distinct_last_author_institutions": 0,
+     "last_author_no_institution": 1,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 1,
+      "n_title_abstract_contains_all_phrases": 0,
+      "n_title_contains_all_phrases": 0
+     }
+    }
+   }
+  ],
+  "C8": [
+   {
+    "query": "\"solid-state synthesis\" \"reaction pathway\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22solid-state%20synthesis%22%20%22reaction%20pathway%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 34,
+      "db_response_time_ms": 44,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 6,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"solid-state synthesis\" \"reaction pathway\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"solid-state synthesis\" \"reaction pathway\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"solid-state synthesis\" \"reaction pathway\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22solid-state synthesis%22 %22reaction pathway%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 11
+      },
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 9
+      },
+      {
+       "key": "2024",
+       "key_display_name": "2024",
+       "count": 5
+      },
+      {
+       "key": "2021",
+       "key_display_name": "2021",
+       "count": 4
+      },
+      {
+       "key": "2023",
+       "key_display_name": "2023",
+       "count": 3
+      },
+      {
+       "key": "2022",
+       "key_display_name": "2022",
+       "count": 2
+      }
+     ]
+    },
+    "by_year": {
+     "2021": 4,
+     "2022": 2,
+     "2023": 3,
+     "2024": 5,
+     "2025": 9,
+     "2026": 11
+    },
+    "meta_count": 34,
+    "n_2021_23": 9,
+    "n_2024_26": 25,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22solid-state%20synthesis%22%20%22reaction%20pathway%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 34,
+     "sample_titles": [
+      {
+       "title": "Reaction Pathway Informed Strategy for Fast Solid-State Synthesis of Garnet-Type Solid Electrolyte",
+       "year": 2025,
+       "id": "https://openalex.org/W4417280724"
+      },
+      {
+       "title": "Structural properties, thermodynamic stability and reaction pathways for solid-state synthesis of Bi 2 WO 6 polymorphs",
+       "year": 2025,
+       "id": "https://openalex.org/W4404367749"
+      },
+      {
+       "title": "A high throughput synthetic workflow for solid state synthesis of oxides",
+       "year": 2024,
+       "id": "https://openalex.org/W4390507320"
+      },
+      {
+       "title": "Effect of Reaction Equilibria Manipulation on Reaction Pathway for Fast Solid-State Synthesis of Li 6.5 La 3 Zr 1.5 Ta 0.5 O 12",
+       "year": 2026,
+       "id": "https://openalex.org/W7168891808"
+      },
+      {
+       "title": "Green precursor-assisted solid-state synthesis of LaFeO3 perovskite",
+       "year": 2026,
+       "id": "https://openalex.org/W7172203537"
+      }
+     ],
+     "distinct_last_author_institutions": 27,
+     "last_author_no_institution": 3,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 28,
+      "n_title_abstract_contains_all_phrases": 16,
+      "n_title_contains_all_phrases": 2
+     }
+    }
+   },
+   {
+    "query": "\"world model\" \"materials synthesis\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22world%20model%22%20%22materials%20synthesis%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 0,
+      "db_response_time_ms": 39,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 0,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"world model\" \"materials synthesis\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"world model\" \"materials synthesis\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"world model\" \"materials synthesis\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22world model%22 %22materials synthesis%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": []
+    },
+    "by_year": {},
+    "meta_count": 0,
+    "n_2021_23": 0,
+    "n_2024_26": 0,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22world%20model%22%20%22materials%20synthesis%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 0,
+     "sample_titles": [],
+     "distinct_last_author_institutions": 0,
+     "last_author_no_institution": 0,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 0,
+      "n_title_abstract_contains_all_phrases": 0,
+      "n_title_contains_all_phrases": 0
+     }
+    }
+   }
+  ],
+  "C9": [
+   {
+    "query": "\"disruptive\" \"papers and patents\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22disruptive%22%20%22papers%20and%20patents%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 18,
+      "db_response_time_ms": 59,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 6,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"disruptive\" \"papers and patents\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"disruptive\" \"papers and patents\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"disruptive\" \"papers and patents\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22disruptive%22 %22papers and patents%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2023",
+       "key_display_name": "2023",
+       "count": 6
+      },
+      {
+       "key": "2024",
+       "key_display_name": "2024",
+       "count": 4
+      },
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 3
+      },
+      {
+       "key": "2022",
+       "key_display_name": "2022",
+       "count": 2
+      },
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 2
+      },
+      {
+       "key": "2021",
+       "key_display_name": "2021",
+       "count": 1
+      }
+     ]
+    },
+    "by_year": {
+     "2021": 1,
+     "2022": 2,
+     "2023": 6,
+     "2024": 4,
+     "2025": 2,
+     "2026": 3
+    },
+    "meta_count": 18,
+    "n_2021_23": 9,
+    "n_2024_26": 9,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22disruptive%22%20%22papers%20and%20patents%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 18,
+     "sample_titles": [
+      {
+       "title": "Papers and patents are becoming less disruptive over time",
+       "year": 2023,
+       "id": "https://openalex.org/W4313545395"
+      },
+      {
+       "title": "Papers and patents are becoming less disruptive over time",
+       "year": 2022,
+       "id": "https://openalex.org/W4393644253"
+      },
+      {
+       "title": "Faculty Opinions recommendation of Papers and patents are becoming less disruptive over time.",
+       "year": 2023,
+       "id": "https://openalex.org/W4319863705"
+      },
+      {
+       "title": "IS DISRUPTION DECREASING, OR IS IT ACCELERATING?",
+       "year": 2023,
+       "id": "https://openalex.org/W4386238391"
+      },
+      {
+       "title": "Park Michael / Leahey Erin / Funk Russell J., \u00ab Papers and Patents Are Becoming Less Disruptive over Time \u00bb , Nature , vol. 613, n\u00b0 7942, 5 janvier 2023, p. 138-144. URL : https://www.nature.com/articles/s41586-022-05543-x . Consult\u00e9 le 31 mars 2023",
+       "year": 2023,
+       "id": "https://openalex.org/W4382052648"
+      }
+     ],
+     "distinct_last_author_institutions": 16,
+     "last_author_no_institution": 3,
+     "works_no_authorships": 1,
+     "adherence": {
+      "n_with_abstract": 11,
+      "n_title_abstract_contains_all_phrases": 5,
+      "n_title_contains_all_phrases": 4
+     }
+    }
+   },
+   {
+    "query": "\"scientific progress\" \"slowing\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22scientific%20progress%22%20%22slowing%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 210,
+      "db_response_time_ms": 19,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 6,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"scientific progress\" \"slowing\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"scientific progress\" \"slowing\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"scientific progress\" \"slowing\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22scientific progress%22 %22slowing%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 70
+      },
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 40
+      },
+      {
+       "key": "2022",
+       "key_display_name": "2022",
+       "count": 28
+      },
+      {
+       "key": "2021",
+       "key_display_name": "2021",
+       "count": 27
+      },
+      {
+       "key": "2024",
+       "key_display_name": "2024",
+       "count": 23
+      },
+      {
+       "key": "2023",
+       "key_display_name": "2023",
+       "count": 22
+      }
+     ]
+    },
+    "by_year": {
+     "2021": 27,
+     "2022": 28,
+     "2023": 22,
+     "2024": 23,
+     "2025": 40,
+     "2026": 70
+    },
+    "meta_count": 210,
+    "n_2021_23": 77,
+    "n_2024_26": 133,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22scientific%20progress%22%20%22slowing%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 50,
+     "sample_titles": [
+      {
+       "title": "Has scientific progress in accounting slowed down?",
+       "year": 2025,
+       "id": "https://openalex.org/W4417122392"
+      },
+      {
+       "title": "Obsession with authorship hinders collaboration and slows scientific progress.",
+       "year": 2026,
+       "id": "https://openalex.org/W7155388951"
+      },
+      {
+       "title": "Obsession with authorship hinders collaboration and slows scientific progress",
+       "year": 2026,
+       "id": "https://openalex.org/W7155359309"
+      },
+      {
+       "title": "The Moving Bottleneck \u2013 Why Scientific Progress Looks Slow, and Why that is Good News",
+       "year": 2026,
+       "id": "https://openalex.org/W7220850799"
+      },
+      {
+       "title": "Scientific progress",
+       "year": 2021,
+       "id": "https://openalex.org/W4252536372"
+      }
+     ],
+     "distinct_last_author_institutions": 47,
+     "last_author_no_institution": 12,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 39,
+      "n_title_abstract_contains_all_phrases": 3,
+      "n_title_contains_all_phrases": 0
+     }
+    }
+   }
+  ],
+  "C10": [
+   {
+    "query": "\"literature-based discovery\" \"materials\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22literature-based%20discovery%22%20%22materials%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 21,
+      "db_response_time_ms": 21,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 3,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"literature-based discovery\" \"materials\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"literature-based discovery\" \"materials\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"literature-based discovery\" \"materials\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22literature-based discovery%22 %22materials%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 18
+      },
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 2
+      },
+      {
+       "key": "2024",
+       "key_display_name": "2024",
+       "count": 1
+      }
+     ]
+    },
+    "by_year": {
+     "2024": 1,
+     "2025": 2,
+     "2026": 18
+    },
+    "meta_count": 21,
+    "n_2021_23": 0,
+    "n_2024_26": 21,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22literature-based%20discovery%22%20%22materials%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 21,
+     "sample_titles": [
+      {
+       "title": "Protocol-bounded semantic alignment of pain catastrophizing and traditional Korean medicine pattern constructs: a computational literature-based discovery study",
+       "year": 2026,
+       "id": "https://openalex.org/W7163913684"
+      },
+      {
+       "title": "Automated extraction of synthesis parameters of pulsed laser-deposited materials from scientific literature",
+       "year": 2024,
+       "id": "https://openalex.org/W4393983658"
+      },
+      {
+       "title": "Integrating resilience engineering into sustainability education: evaluating a SAMPL model for competency-driven building material selection",
+       "year": 2026,
+       "id": "https://openalex.org/W7169653005"
+      },
+      {
+       "title": "Item Bank for the creation of the PRIVAT study appraisal tool (dataset)",
+       "year": 2026,
+       "id": "https://openalex.org/W7136031153"
+      },
+      {
+       "title": "SciLitMiner: An Intelligent System for Scientific Literature Mining and Knowledge Discovery",
+       "year": 2025,
+       "id": "https://openalex.org/W4417192129"
+      }
+     ],
+     "distinct_last_author_institutions": 8,
+     "last_author_no_institution": 13,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 20,
+      "n_title_abstract_contains_all_phrases": 15,
+      "n_title_contains_all_phrases": 0
+     }
+    }
+   },
+   {
+    "query": "\"word embeddings\" \"materials science\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22word%20embeddings%22%20%22materials%20science%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 23,
+      "db_response_time_ms": 19,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 6,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"word embeddings\" \"materials science\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"word embeddings\" \"materials science\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"word embeddings\" \"materials science\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22word embeddings%22 %22materials science%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2022",
+       "key_display_name": "2022",
+       "count": 6
+      },
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 6
+      },
+      {
+       "key": "2024",
+       "key_display_name": "2024",
+       "count": 4
+      },
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 3
+      },
+      {
+       "key": "2021",
+       "key_display_name": "2021",
+       "count": 2
+      },
+      {
+       "key": "2023",
+       "key_display_name": "2023",
+       "count": 2
+      }
+     ]
+    },
+    "by_year": {
+     "2021": 2,
+     "2022": 6,
+     "2023": 2,
+     "2024": 4,
+     "2025": 3,
+     "2026": 6
+    },
+    "meta_count": 23,
+    "n_2021_23": 10,
+    "n_2024_26": 13,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22word%20embeddings%22%20%22materials%20science%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 23,
+     "sample_titles": [
+      {
+       "title": "Materials Word Embedding Models",
+       "year": 2026,
+       "id": "https://openalex.org/W7140553873"
+      },
+      {
+       "title": "ARTS: autonomous research topic selection system using word embeddings and network analysis",
+       "year": 2022,
+       "id": "https://openalex.org/W4220910569"
+      },
+      {
+       "title": "Diachronic word embeddings for mapping terminology change in dental restorative materials literature",
+       "year": 2026,
+       "id": "https://openalex.org/W7252434876"
+      },
+      {
+       "title": "Quantifying the advantage of domain-specific pre-training on named entity recognition tasks in materials science",
+       "year": 2022,
+       "id": "https://openalex.org/W4224442790"
+      },
+      {
+       "title": "Word embeddings as autonomous predictors in materials design\u2014the effect of inherent variability on information transfer",
+       "year": 2026,
+       "id": "https://openalex.org/W7128424185"
+      }
+     ],
+     "distinct_last_author_institutions": 22,
+     "last_author_no_institution": 5,
+     "works_no_authorships": 1,
+     "adherence": {
+      "n_with_abstract": 20,
+      "n_title_abstract_contains_all_phrases": 15,
+      "n_title_contains_all_phrases": 0
+     }
+    }
+   }
+  ],
+  "C11": [
+   {
+    "query": "\"two-hop\" \"language models\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22two-hop%22%20%22language%20models%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 93,
+      "db_response_time_ms": 31,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 5,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"two-hop\" \"language models\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"two-hop\" \"language models\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"two-hop\" \"language models\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22two-hop%22 %22language models%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 75
+      },
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 11
+      },
+      {
+       "key": "2024",
+       "key_display_name": "2024",
+       "count": 5
+      },
+      {
+       "key": "2021",
+       "key_display_name": "2021",
+       "count": 1
+      },
+      {
+       "key": "2023",
+       "key_display_name": "2023",
+       "count": 1
+      }
+     ]
+    },
+    "by_year": {
+     "2021": 1,
+     "2023": 1,
+     "2024": 5,
+     "2025": 11,
+     "2026": 75
+    },
+    "meta_count": 93,
+    "n_2021_23": 2,
+    "n_2024_26": 91,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22two-hop%22%20%22language%20models%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 50,
+     "sample_titles": [
+      {
+       "title": "Why Knowing Both Hops Is Not Enough: Understanding Two-Hop Generalization in Language Models",
+       "year": 2026,
+       "id": "https://openalex.org/W7202112900"
+      },
+      {
+       "title": "Depth Without Composition: Why Pretrained Looped Language Models Fail Latent Two-Hop Reasoning",
+       "year": 2026,
+       "id": "https://openalex.org/W7251523499"
+      },
+      {
+       "title": "Cross-Loop Query Handoff: How Later Loops Redirect Two-Hop Retrieval in the Ouro Looped Language Models",
+       "year": 2026,
+       "id": "https://openalex.org/W7223943608"
+      },
+      {
+       "title": "Bounded Numerical Experience Memory with Frozen Language Model Features: Local Correction, Two-Hop Queries, and State Interventions",
+       "year": 2026,
+       "id": "https://openalex.org/W7221474904"
+      },
+      {
+       "title": "Lessons from Studying Two-Hop Latent Reasoning",
+       "year": 2024,
+       "id": "https://openalex.org/W4404987354"
+      }
+     ],
+     "distinct_last_author_institutions": 26,
+     "last_author_no_institution": 23,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 45,
+      "n_title_abstract_contains_all_phrases": 30,
+      "n_title_contains_all_phrases": 3
+     }
+    }
+   },
+   {
+    "query": "\"latent multi-hop reasoning\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22latent%20multi-hop%20reasoning%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 8,
+      "db_response_time_ms": 24,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 3,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"latent multi-hop reasoning\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"latent multi-hop reasoning\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"latent multi-hop reasoning\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22latent multi-hop reasoning%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 4
+      },
+      {
+       "key": "2024",
+       "key_display_name": "2024",
+       "count": 2
+      },
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 2
+      }
+     ]
+    },
+    "by_year": {
+     "2024": 2,
+     "2025": 4,
+     "2026": 2
+    },
+    "meta_count": 8,
+    "n_2021_23": 0,
+    "n_2024_26": 8,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22latent%20multi-hop%20reasoning%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 8,
+     "sample_titles": [
+      {
+       "title": "Do Large Language Models Perform Latent Multi-Hop Reasoning without Exploiting Shortcuts?",
+       "year": 2025,
+       "id": "https://openalex.org/W4412888864"
+      },
+      {
+       "title": "Layer-Order Inversion: Rethinking Latent Multi-Hop Reasoning in Large Language Models",
+       "year": 2026,
+       "id": "https://openalex.org/W7119505063"
+      },
+      {
+       "title": "Effect of Document Packing on the Latent Multi-Hop Reasoning Capabilities of Large Language Models",
+       "year": 2025,
+       "id": "https://openalex.org/W4417469644"
+      },
+      {
+       "title": "Do Large Language Models Latently Perform Multi-Hop Reasoning?",
+       "year": 2024,
+       "id": "https://openalex.org/W4402671982"
+      },
+      {
+       "title": "Back Attention: Understanding and Enhancing Multi-Hop Reasoning in Large Language Models",
+       "year": 2025,
+       "id": "https://openalex.org/W4416036439"
+      }
+     ],
+     "distinct_last_author_institutions": 11,
+     "last_author_no_institution": 1,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 8,
+      "n_title_abstract_contains_all_phrases": 8,
+      "n_title_contains_all_phrases": 3
+     }
+    }
+   }
+  ],
+  "C12": [
+   {
+    "query": "\"chain-of-thought\" \"faithfulness\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22chain-of-thought%22%20%22faithfulness%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 467,
+      "db_response_time_ms": 58,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 4,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"chain-of-thought\" \"faithfulness\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"chain-of-thought\" \"faithfulness\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"chain-of-thought\" \"faithfulness\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22chain-of-thought%22 %22faithfulness%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 342
+      },
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 83
+      },
+      {
+       "key": "2024",
+       "key_display_name": "2024",
+       "count": 26
+      },
+      {
+       "key": "2023",
+       "key_display_name": "2023",
+       "count": 16
+      }
+     ]
+    },
+    "by_year": {
+     "2023": 16,
+     "2024": 26,
+     "2025": 83,
+     "2026": 342
+    },
+    "meta_count": 467,
+    "n_2021_23": 16,
+    "n_2024_26": 451,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22chain-of-thought%22%20%22faithfulness%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 50,
+     "sample_titles": [
+      {
+       "title": "Faithful Chain-of-Thought Reasoning",
+       "year": 2023,
+       "id": "https://openalex.org/W4392637287"
+      },
+      {
+       "title": "Measuring Faithfulness in Chain-of-Thought Reasoning",
+       "year": 2023,
+       "id": "https://openalex.org/W4385327568"
+      },
+      {
+       "title": "Faithful Logical Reasoning via Symbolic Chain-of-Thought",
+       "year": 2024,
+       "id": "https://openalex.org/W4402671211"
+      },
+      {
+       "title": "Chain-of-Thought Reasoning In The Wild Is Not Always Faithful",
+       "year": 2026,
+       "id": "https://openalex.org/W4416030400"
+      },
+      {
+       "title": "Measuring Chain of Thought Faithfulness by Unlearning Reasoning Steps",
+       "year": 2025,
+       "id": "https://openalex.org/W4416036789"
+      }
+     ],
+     "distinct_last_author_institutions": 33,
+     "last_author_no_institution": 15,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 48,
+      "n_title_abstract_contains_all_phrases": 44,
+      "n_title_contains_all_phrases": 37
+     }
+    }
+   },
+   {
+    "query": "\"unfaithful\" \"chain-of-thought\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22unfaithful%22%20%22chain-of-thought%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 110,
+      "db_response_time_ms": 13,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 4,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"unfaithful\" \"chain-of-thought\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"unfaithful\" \"chain-of-thought\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"unfaithful\" \"chain-of-thought\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22unfaithful%22 %22chain-of-thought%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 81
+      },
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 20
+      },
+      {
+       "key": "2024",
+       "key_display_name": "2024",
+       "count": 6
+      },
+      {
+       "key": "2023",
+       "key_display_name": "2023",
+       "count": 3
+      }
+     ]
+    },
+    "by_year": {
+     "2023": 3,
+     "2024": 6,
+     "2025": 20,
+     "2026": 81
+    },
+    "meta_count": 110,
+    "n_2021_23": 3,
+    "n_2024_26": 107,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22unfaithful%22%20%22chain-of-thought%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 50,
+     "sample_titles": [
+      {
+       "title": "Chain-of-Thought Unfaithfulness as Disguised Accuracy",
+       "year": 2024,
+       "id": "https://openalex.org/W4392181812"
+      },
+      {
+       "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
+       "year": 2023,
+       "id": "https://openalex.org/W7133228402"
+      },
+      {
+       "title": "Faithful and Unfaithful Error Recovery in Chain of Thought",
+       "year": 2024,
+       "id": "https://openalex.org/W7252421429"
+      },
+      {
+       "title": "Multi-round, Chain-of-thought Post-editing for Unfaithful Summaries",
+       "year": 2025,
+       "id": "https://openalex.org/W4406735017"
+      },
+      {
+       "title": "Analysing Chain of Thought Dynamics: Active Guidance or Unfaithful Post-hoc Rationalisation?",
+       "year": 2025,
+       "id": "https://openalex.org/W4416035397"
+      }
+     ],
+     "distinct_last_author_institutions": 30,
+     "last_author_no_institution": 21,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 46,
+      "n_title_abstract_contains_all_phrases": 33,
+      "n_title_contains_all_phrases": 9
+     }
+    }
+   }
+  ],
+  "C13": [
+   {
+    "query": "\"argument mapping\" \"research\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22argument%20mapping%22%20%22research%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 76,
+      "db_response_time_ms": 22,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 6,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"argument mapping\" \"research\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"argument mapping\" \"research\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"argument mapping\" \"research\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22argument mapping%22 %22research%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 21
+      },
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 16
+      },
+      {
+       "key": "2022",
+       "key_display_name": "2022",
+       "count": 12
+      },
+      {
+       "key": "2023",
+       "key_display_name": "2023",
+       "count": 11
+      },
+      {
+       "key": "2024",
+       "key_display_name": "2024",
+       "count": 10
+      },
+      {
+       "key": "2021",
+       "key_display_name": "2021",
+       "count": 6
+      }
+     ]
+    },
+    "by_year": {
+     "2021": 6,
+     "2022": 12,
+     "2023": 11,
+     "2024": 10,
+     "2025": 16,
+     "2026": 21
+    },
+    "meta_count": 76,
+    "n_2021_23": 29,
+    "n_2024_26": 47,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22argument%20mapping%22%20%22research%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 50,
+     "sample_titles": [
+      {
+       "title": "Research on the application strategy of chemistry teaching based on digital science argument mapping",
+       "year": 2023,
+       "id": "https://openalex.org/W4389988406"
+      },
+      {
+       "title": "Research on the Effectiveness of Project-Based Learning Promoted by the Integration of Chat GPT and Argument Mapping",
+       "year": 2024,
+       "id": "https://openalex.org/W4403424830"
+      },
+      {
+       "title": "Argument Mapping in Higher Education: A Systematic Review",
+       "year": 2025,
+       "id": "https://openalex.org/W4415199566"
+      },
+      {
+       "title": "Design and empirical research of critical thinking training model based on digital science argument mapping",
+       "year": 2024,
+       "id": "https://openalex.org/W4402897171"
+      },
+      {
+       "title": "Argumentation Mapping in Collaborative Spatial Decision Making",
+       "year": 2023,
+       "id": "https://openalex.org/W4256212089"
+      }
+     ],
+     "distinct_last_author_institutions": 41,
+     "last_author_no_institution": 4,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 46,
+      "n_title_abstract_contains_all_phrases": 42,
+      "n_title_contains_all_phrases": 3
+     }
+    }
+   },
+   {
+    "query": "\"hypothesis generation\" \"knowledge graph\"",
+    "url_group_by": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22hypothesis%20generation%22%20%22knowledge%20graph%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "raw_group_by_response": {
+     "meta": {
+      "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+      "count": 215,
+      "db_response_time_ms": 36,
+      "page": 1,
+      "per_page": 200,
+      "groups_count": 6,
+      "x_query": {
+       "oql": "get the count of works with (stemmed \"hypothesis generation\" \"knowledge graph\") in the title or abstract by year from 2021\u20132026",
+       "x_new_oql": "get the count of works with (stemmed \"hypothesis generation\" \"knowledge graph\") in the title or abstract by year from 2021\u20132026",
+       "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+         {
+          "column_id": "publication_year",
+          "value": 2021,
+          "operator": ">="
+         },
+         {
+          "column_id": "publication_year",
+          "value": 2026,
+          "operator": "<="
+         },
+         {
+          "column_id": "title_and_abstract.search",
+          "value": "\"hypothesis generation\" \"knowledge graph\"",
+          "operator": "has"
+         }
+        ],
+        "group_by": [
+         {
+          "column_id": "publication_year"
+         }
+        ]
+       },
+       "url": "/works?filter=publication_year:2021-2026,title_and_abstract.search:%22hypothesis generation%22 %22knowledge graph%22&group_by=publication_year",
+       "order": "oldest first",
+       "order_default": true
+      },
+      "cost_usd": 0.001
+     },
+     "group_by": [
+      {
+       "key": "2026",
+       "key_display_name": "2026",
+       "count": 126
+      },
+      {
+       "key": "2025",
+       "key_display_name": "2025",
+       "count": 51
+      },
+      {
+       "key": "2024",
+       "key_display_name": "2024",
+       "count": 18
+      },
+      {
+       "key": "2023",
+       "key_display_name": "2023",
+       "count": 13
+      },
+      {
+       "key": "2022",
+       "key_display_name": "2022",
+       "count": 6
+      },
+      {
+       "key": "2021",
+       "key_display_name": "2021",
+       "count": 1
+      }
+     ]
+    },
+    "by_year": {
+     "2021": 1,
+     "2022": 6,
+     "2023": 13,
+     "2024": 18,
+     "2025": 51,
+     "2026": 126
+    },
+    "meta_count": 215,
+    "n_2021_23": 20,
+    "n_2024_26": 195,
+    "rejected": false,
+    "reject_reason": null,
+    "top50": {
+     "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22hypothesis%20generation%22%20%22knowledge%20graph%22%2Cpublication_year%3A2021-2026&per_page=50&sort=relevance_score%3Adesc&select=id%2Ctitle%2Cpublication_year%2Cauthorships%2Cabstract_inverted_index",
+     "sort": "relevance_score:desc",
+     "n_hits_returned": 50,
+     "sample_titles": [
+      {
+       "title": "Research hypothesis generation over scientific knowledge graphs",
+       "year": 2025,
+       "id": "https://openalex.org/W4408254643"
+      },
+      {
+       "title": "Knowledge Graph-driven Drug Repurposing with Hypothesis-Generation",
+       "year": 2024,
+       "id": "https://openalex.org/W4396732293"
+      },
+      {
+       "title": "Controllable Logical Hypothesis Generation for Abductive Reasoning in Knowledge Graphs",
+       "year": 2026,
+       "id": "https://openalex.org/W4415036535"
+      },
+      {
+       "title": "Advancing Abductive Reasoning in Knowledge Graphs through Complex Logical Hypothesis Generation",
+       "year": 2024,
+       "id": "https://openalex.org/W4402672070"
+      },
+      {
+       "title": "Knowledge Graph-Based Hypothesis Generation and Experimental Validation in Yeast",
+       "year": 2026,
+       "id": "https://openalex.org/W7225867486"
+      }
+     ],
+     "distinct_last_author_institutions": 45,
+     "last_author_no_institution": 4,
+     "works_no_authorships": 0,
+     "adherence": {
+      "n_with_abstract": 44,
+      "n_title_abstract_contains_all_phrases": 30,
+      "n_title_contains_all_phrases": 6
+     }
+    }
+   }
+  ]
+ },
+ "parse_diagnostics": [
+  {
+   "phrase": "\"LLM-as-a-judge\"",
+   "quoted": {
+    "query": "\"LLM-as-a-judge\"",
+    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22LLM-as-a-judge%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "count_2021_2026": 2828,
+    "error": null
+   },
+   "quoted_spaced": {
+    "query": "\"LLM as a judge\"",
+    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22LLM%20as%20a%20judge%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "count_2021_2026": 2828,
+    "error": null
+   },
+   "unquoted": {
+    "query": "LLM-as-a-judge",
+    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3ALLM-as-a-judge%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "count_2021_2026": 11037,
+    "error": null
+   }
+  },
+  {
+   "phrase": "\"pass@k\"",
+   "quoted": {
+    "query": "\"pass@k\"",
+    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22pass%40k%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "count_2021_2026": 591,
+    "error": null
+   },
+   "quoted_spaced": {
+    "query": "\"pass k\"",
+    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22pass%20k%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "count_2021_2026": 591,
+    "error": null
+   },
+   "unquoted": {
+    "query": "pass@k",
+    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3Apass%40k%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "count_2021_2026": 11921,
+    "error": null
+   }
+  },
+  {
+   "phrase": "\"chain-of-thought\"",
+   "quoted": {
+    "query": "\"chain-of-thought\"",
+    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22chain-of-thought%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "count_2021_2026": 12842,
+    "error": null
+   },
+   "quoted_spaced": {
+    "query": "\"chain of thought\"",
+    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22chain%20of%20thought%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "count_2021_2026": 12842,
+    "error": null
+   },
+   "unquoted": {
+    "query": "chain-of-thought",
+    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3Achain-of-thought%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "count_2021_2026": 20278,
+    "error": null
+   }
+  },
+  {
+   "phrase": "\"two-hop\"",
+   "quoted": {
+    "query": "\"two-hop\"",
+    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22two-hop%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "count_2021_2026": 1268,
+    "error": null
+   },
+   "quoted_spaced": {
+    "query": "\"two hop\"",
+    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22two%20hop%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "count_2021_2026": 1268,
+    "error": null
+   },
+   "unquoted": {
+    "query": "two-hop",
+    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3Atwo-hop%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "count_2021_2026": 15909,
+    "error": null
+   }
+  },
+  {
+   "phrase": "\"open-endedness\"",
+   "quoted": {
+    "query": "\"open-endedness\"",
+    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22open-endedness%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "count_2021_2026": 594,
+    "error": null
+   },
+   "quoted_spaced": {
+    "query": "\"open endedness\"",
+    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22open%20endedness%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "count_2021_2026": 594,
+    "error": null
+   },
+   "unquoted": {
+    "query": "open-endedness",
+    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3Aopen-endedness%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "count_2021_2026": 599,
+    "error": null
+   }
+  },
+  {
+   "phrase": "\"literature-based discovery\"",
+   "quoted": {
+    "query": "\"literature-based discovery\"",
+    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22literature-based%20discovery%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "count_2021_2026": 363,
+    "error": null
+   },
+   "quoted_spaced": {
+    "query": "\"literature based discovery\"",
+    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22literature%20based%20discovery%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "count_2021_2026": 363,
+    "error": null
+   },
+   "unquoted": {
+    "query": "literature-based discovery",
+    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3Aliterature-based%20discovery%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "count_2021_2026": 13759,
+    "error": null
+   }
+  },
+  {
+   "phrase": "\"solid-state\"",
+   "quoted": {
+    "query": "\"solid-state\"",
+    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22solid-state%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "count_2021_2026": 135514,
+    "error": null
+   },
+   "quoted_spaced": {
+    "query": "\"solid state\"",
+    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3A%22solid%20state%22%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "count_2021_2026": 135514,
+    "error": null
+   },
+   "unquoted": {
+    "query": "solid-state",
+    "url": "https://api.openalex.org/works?filter=title_and_abstract.search%3Asolid-state%2Cpublication_year%3A2021-2026&group_by=publication_year",
+    "count_2021_2026": 189444,
+    "error": null
+   }
+  }
+ ],
+ "per_candidate": {
+  "M1": {
+   "crowding": 253,
+   "crowding_query": "\"precursor\" \"language model\"",
+   "growth": 18.071,
+   "n_rejected_queries": 0
+  },
+  "Q0": {
+   "crowding": 10,
+   "crowding_query": "\"synthesis recipes\" \"novel\"",
+   "growth": 1.0,
+   "n_rejected_queries": 0
+  },
+  "Q2": {
+   "crowding": 12,
+   "crowding_query": "\"synthesis planning\" \"inorganic\"",
+   "growth": 3.0,
+   "n_rejected_queries": 0
+  },
+  "Q3": {
+   "crowding": 106,
+   "crowding_query": "\"LLM-as-a-judge\" \"synthesis\"",
+   "growth": 106.0,
+   "n_rejected_queries": 0
+  },
+  "Q8": {
+   "crowding": 2,
+   "crowding_query": "\"precursor selection\" \"language model\"",
+   "growth": 2.0,
+   "n_rejected_queries": 0
+  },
+  "C1": {
+   "crowding": 87,
+   "crowding_query": "\"verifiable rewards\" \"pass@k\"",
+   "growth": 87.0,
+   "n_rejected_queries": 0
+  },
+  "C2": {
+   "crowding": 94,
+   "crowding_query": "\"novelty\" \"reinforcement learning\" \"language models\"",
+   "growth": 11.75,
+   "n_rejected_queries": 0
+  },
+  "C3": {
+   "crowding": 149,
+   "crowding_query": "\"latent knowledge\" \"language models\"",
+   "growth": 5.731,
+   "n_rejected_queries": 0
+  },
+  "C4": {
+   "crowding": 24,
+   "crowding_query": "\"precursor selection\" \"solid-state\"",
+   "growth": 8.0,
+   "n_rejected_queries": 0
+  },
+  "C5": {
+   "crowding": 91,
+   "crowding_query": "\"LLM-as-a-judge\" \"materials\"",
+   "growth": 91.0,
+   "n_rejected_queries": 0
+  },
+  "C6": {
+   "crowding": 13,
+   "crowding_query": "\"anthropogenic biases\"",
+   "growth": 4.333,
+   "n_rejected_queries": 0
+  },
+  "C7": {
+   "crowding": 12,
+   "crowding_query": "\"novelty\" \"generative models\" \"materials discovery\"",
+   "growth": 6.0,
+   "n_rejected_queries": 0
+  },
+  "C8": {
+   "crowding": 25,
+   "crowding_query": "\"solid-state synthesis\" \"reaction pathway\"",
+   "growth": 2.778,
+   "n_rejected_queries": 0
+  },
+  "C9": {
+   "crowding": 133,
+   "crowding_query": "\"scientific progress\" \"slowing\"",
+   "growth": 1.727,
+   "n_rejected_queries": 0
+  },
+  "C10": {
+   "crowding": 21,
+   "crowding_query": "\"literature-based discovery\" \"materials\"",
+   "growth": 21.0,
+   "n_rejected_queries": 0
+  },
+  "C11": {
+   "crowding": 91,
+   "crowding_query": "\"two-hop\" \"language models\"",
+   "growth": 45.5,
+   "n_rejected_queries": 0
+  },
+  "C12": {
+   "crowding": 451,
+   "crowding_query": "\"chain-of-thought\" \"faithfulness\"",
+   "growth": 28.188,
+   "n_rejected_queries": 0
+  },
+  "C13": {
+   "crowding": 195,
+   "crowding_query": "\"hypothesis generation\" \"knowledge graph\"",
+   "growth": 9.75,
+   "n_rejected_queries": 0
+  }
+ }
+}

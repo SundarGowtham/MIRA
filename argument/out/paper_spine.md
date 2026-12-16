@@ -76,6 +76,9 @@ Caveats (bugs touching this evidence): Every SFT before Phase 20 truncated (2026
 ### - The missing atom is in the model but never joined to the target (association, not vocabulary)
 Credence 0.50 (contested).
 
+### - M1 (missing piece: absent, unjoined or unsaid; what supply closes it) is the paper's highest-priority central question
+Credence 0.50 (contested).
+
 ### - The judge, not generation, is the bottleneck
 Credence 0.14 (not defensible).
 Evidence for: Math discovery works with exact verifiers [Lean-certified proof, Nov 2026] (w=0.40); Hardening: capacity 17.7%, bar 40% [finding 9; DECISIONS row 2] (w=0.20); Low-T objective: 23.8%, just under bar [finding 15; DECISIONS row 3] (w=0.12)

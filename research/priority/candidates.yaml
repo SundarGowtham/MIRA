@@ -1,0 +1,340 @@
+# Phase 25P candidates (spec table, verbatim). Not rater-facing: contains keys.
+# Neutral IDs from random.Random(2512).shuffle over table order; counts from results/priority/openalex_counts.json (fetched 2026-12-16T21:11:33.302808+00:00).
+- key: M1
+  id: X12
+  question: When a trained scientific generator never writes a better recipe, is the missing piece absent
+    from the model, present but never joined to the target, or known but never said, and what structured
+    outside supply closes the gap?
+  evidence: 'MIRA 23A/23B: 17 of 18 never-written ASTRAL sets blocked by one precursor; 15 of 17 written
+    for other targets; element-filtered swap recovers 8/18, LLM mutation 1/18, unfiltered 0/18. Adjacent:
+    Gekhman et al. 2025 (hidden knowledge); Allen-Zhu & Li (stored vs extractable); Swanson 1986 (ABC);
+    Schaper & Louis 2014 (arrival of the frequent).'
+  scope_note: '"Never-written" = absent from 1,024 Base samples per target.'
+  queries:
+  - query: '"precursor" "language model"'
+    n_2021_23: 14
+    n_2024_26: 253
+    distinct_last_author_institutions_top50: 41
+    rejected: false
+  - query: '"hidden knowledge" "synthesis"'
+    n_2021_23: 3
+    n_2024_26: 8
+    distinct_last_author_institutions_top50: 10
+    rejected: false
+  crowding: 253
+  growth: 18.071
+- key: Q0
+  id: X10
+  question: Can a model of synthesis innovate, writing recipes that are both new and better in the lab?
+  evidence: 'MIRA 22D, 23A, 24. Adjacent: Simonton 2012; Boden.'
+  scope_note: null
+  queries:
+  - query: '"inorganic synthesis" "language model"'
+    n_2021_23: 0
+    n_2024_26: 6
+    distinct_last_author_institutions_top50: 8
+    rejected: false
+  - query: '"synthesis recipes" "novel"'
+    n_2021_23: 10
+    n_2024_26: 10
+    distinct_last_author_institutions_top50: 18
+    rejected: false
+  crowding: 10
+  growth: 1.0
+- key: Q2
+  id: X06
+  question: 'Where can new recipes come from: training, search or outside data?'
+  evidence: MIRA 20, 22A, 22C, 23.
+  scope_note: null
+  queries:
+  - query: '"novel synthesis routes" "machine learning"'
+    n_2021_23: 0
+    n_2024_26: 4
+    distinct_last_author_institutions_top50: 3
+    rejected: false
+  - query: '"synthesis planning" "inorganic"'
+    n_2021_23: 4
+    n_2024_26: 12
+    distinct_last_author_institutions_top50: 16
+    rejected: false
+  crowding: 12
+  growth: 3.0
+- key: Q3
+  id: X18
+  question: Does any judge (model, rule, physics) agree with the lab on which recipe is better?
+  evidence: MIRA 24 (86 matched pairs; no evidence any beats chance; "pick the hotter" 0.771). van Tilborg
+    et al. 2026 (0.72, temperature-driven).
+  scope_note: 86 = decisive comparisons at matched temperature (Precursor Genome). 0.771 = agreement of
+    "pick the hotter recipe" across temperatures (345 decisive comparisons), where temperature, not precursor
+    choice, decides most outcomes.
+  queries:
+  - query: '"synthesis" "phase purity" "pairwise"'
+    n_2021_23: 1
+    n_2024_26: 2
+    distinct_last_author_institutions_top50: 4
+    rejected: false
+  - query: '"LLM-as-a-judge" "synthesis"'
+    n_2021_23: 0
+    n_2024_26: 106
+    distinct_last_author_institutions_top50: 37
+    rejected: false
+  crowding: 106
+  growth: 106.0
+- key: Q8
+  id: X13
+  question: Where do new precursors (atoms) come from?
+  evidence: 'MIRA 23A/23B: 17 of 18 never-written ASTRAL sets blocked by one precursor; 15 of 17 written
+    for other targets; element-filtered swap recovers 8/18, LLM mutation 1/18, unfiltered 0/18.'
+  scope_note: '"Never-written" = absent from 1,024 Base samples per target.'
+  queries:
+  - query: '"precursor selection" "language model"'
+    n_2021_23: 0
+    n_2024_26: 2
+    distinct_last_author_institutions_top50: 2
+    rejected: false
+  - query: '"precursor recommendation" "solid-state"'
+    n_2021_23: 1
+    n_2024_26: 1
+    distinct_last_author_institutions_top50: 3
+    rejected: false
+  crowding: 2
+  growth: 2.0
+- key: C1
+  id: X08
+  question: Does RL expand a model's capability boundary or only sharpen it?
+  evidence: Yue et al. NeurIPS 2025; ProRL 2025; MIRA 20, 22C.
+  scope_note: null
+  queries:
+  - query: '"verifiable rewards" "pass@k"'
+    n_2021_23: 0
+    n_2024_26: 87
+    distinct_last_author_institutions_top50: 42
+    rejected: false
+  - query: '"reasoning boundary" "reinforcement learning"'
+    n_2021_23: 0
+    n_2024_26: 27
+    distinct_last_author_institutions_top50: 17
+    rejected: false
+  crowding: 87
+  growth: 87.0
+- key: C2
+  id: X07
+  question: 'Where does genuine novelty come from in scientific generators: selection or variation?'
+  evidence: Replicator = Bayes identity (Harper 2009; Shalizi 2009); Wagner 2014; MIRA 22A (63% combinations,
+    37% new atoms).
+  scope_note: null
+  queries:
+  - query: '"open-endedness" "scientific discovery"'
+    n_2021_23: 0
+    n_2024_26: 2
+    distinct_last_author_institutions_top50: 0
+    rejected: false
+  - query: '"novelty" "reinforcement learning" "language models"'
+    n_2021_23: 8
+    n_2024_26: 94
+    distinct_last_author_institutions_top50: 41
+    rejected: false
+  crowding: 94
+  growth: 11.75
+- key: C3
+  id: X09
+  question: Do scientific generators hold knowledge they do not express?
+  evidence: 'Gekhman et al. 2025 (40% gap); MIRA: KPO3 in 141 traces, never in the answer.'
+  scope_note: 141 = reasoning traces for one target (KNiPO4) out of 1,024 Base samples that mention KPO3;
+    none of the 1,011 parsed answers for that target lists KPO3 as a precursor.
+  queries:
+  - query: '"hidden knowledge" "language models"'
+    n_2021_23: 4
+    n_2024_26: 30
+    distinct_last_author_institutions_top50: 30
+    rejected: false
+  - query: '"latent knowledge" "language models"'
+    n_2021_23: 26
+    n_2024_26: 149
+    distinct_last_author_institutions_top50: 43
+    rejected: false
+  crowding: 149
+  growth: 5.731
+- key: C4
+  id: X05
+  question: Can a generator write synthesis routes that a robot lab proved better than the textbook?
+  evidence: Chen et al. Nature Synthesis 2024 (ASTRAL); Prein et al. 2025; Kim, Jung & Schrier 2024; MIRA
+    22D.
+  scope_note: null
+  queries:
+  - query: '"language model" "synthesis recipes"'
+    n_2021_23: 2
+    n_2024_26: 14
+    distinct_last_author_institutions_top50: 13
+    rejected: false
+  - query: '"precursor selection" "solid-state"'
+    n_2021_23: 3
+    n_2024_26: 24
+    distinct_last_author_institutions_top50: 26
+    rejected: false
+  crowding: 24
+  growth: 8.0
+- key: C5
+  id: X02
+  question: Can any judge recognize a better experiment before it is run?
+  evidence: van Tilborg et al. 2026; MIRA 24.
+  scope_note: null
+  queries:
+  - query: '"synthesis recipes" "phase purity"'
+    n_2021_23: 0
+    n_2024_26: 3
+    distinct_last_author_institutions_top50: 1
+    rejected: false
+  - query: '"LLM-as-a-judge" "materials"'
+    n_2021_23: 0
+    n_2024_26: 91
+    distinct_last_author_institutions_top50: 37
+    rejected: false
+  crowding: 91
+  growth: 91.0
+- key: C6
+  id: X15
+  question: Does training on the literature trap models in conventional practice, and how do they escape?
+  evidence: 'Jia et al. Nature 2019; Sun & David 2025; MIRA: corpus SFT hits 7/35 → 2/35.'
+  scope_note: 'Rule-picked ASTRAL hits out of 35 targets, 32 samples each: Base 7/35, after SFT on the
+    literature corpus 2/35.'
+  queries:
+  - query: '"anthropogenic biases"'
+    n_2021_23: 3
+    n_2024_26: 13
+    distinct_last_author_institutions_top50: 17
+    rejected: false
+  - query: '"literature bias" "materials"'
+    n_2021_23: 1
+    n_2024_26: 1
+    distinct_last_author_institutions_top50: 1
+    rejected: false
+  crowding: 13
+  growth: 4.333
+- key: C7
+  id: X17
+  question: How should innovation in a generative model be defined and measured (new × better)?
+  evidence: Uzzi 2013; CD index; MIRA innovation matrix.
+  scope_note: null
+  queries:
+  - query: '"novelty" "generative models" "materials discovery"'
+    n_2021_23: 2
+    n_2024_26: 12
+    distinct_last_author_institutions_top50: 14
+    rejected: false
+  - query: '"measuring innovation" "generative"'
+    n_2021_23: 0
+    n_2024_26: 1
+    distinct_last_author_institutions_top50: 0
+    rejected: false
+  crowding: 12
+  growth: 6.0
+- key: C8
+  id: X01
+  question: Can a learned world model of solid-state reactions serve as the judge?
+  evidence: ReactCA 2024; McDermott reaction networks; Precursor Genome (Walters et al. 2026).
+  scope_note: null
+  queries:
+  - query: '"solid-state synthesis" "reaction pathway"'
+    n_2021_23: 9
+    n_2024_26: 25
+    distinct_last_author_institutions_top50: 27
+    rejected: false
+  - query: '"world model" "materials synthesis"'
+    n_2021_23: 0
+    n_2024_26: 0
+    distinct_last_author_institutions_top50: 0
+    rejected: false
+  crowding: 25
+  growth: 2.778
+- key: C9
+  id: X03
+  question: Has science slowed, and can machines change how questions are asked?
+  evidence: Park et al. 2023; Holst et al. 2026; Bloom et al. 2020.
+  scope_note: null
+  queries:
+  - query: '"disruptive" "papers and patents"'
+    n_2021_23: 9
+    n_2024_26: 9
+    distinct_last_author_institutions_top50: 16
+    rejected: false
+  - query: '"scientific progress" "slowing"'
+    n_2021_23: 77
+    n_2024_26: 133
+    distinct_last_author_institutions_top50: 47
+    rejected: false
+  crowding: 133
+  growth: 1.727
+- key: C10
+  id: X14
+  question: Can literature-based discovery find new materials or routes?
+  evidence: Swanson 1986; Tshitoyan et al. 2019; Sourati & Evans 2023.
+  scope_note: null
+  queries:
+  - query: '"literature-based discovery" "materials"'
+    n_2021_23: 0
+    n_2024_26: 21
+    distinct_last_author_institutions_top50: 8
+    rejected: false
+  - query: '"word embeddings" "materials science"'
+    n_2021_23: 10
+    n_2024_26: 13
+    distinct_last_author_institutions_top50: 22
+    rejected: false
+  crowding: 21
+  growth: 21.0
+- key: C11
+  id: X16
+  question: Do models leave their own A–B–C links unjoined (Swanson inside the weights)?
+  evidence: '"Two-hop curse" line; MIRA 23A.'
+  scope_note: null
+  queries:
+  - query: '"two-hop" "language models"'
+    n_2021_23: 2
+    n_2024_26: 91
+    distinct_last_author_institutions_top50: 26
+    rejected: false
+  - query: '"latent multi-hop reasoning"'
+    n_2021_23: 0
+    n_2024_26: 8
+    distinct_last_author_institutions_top50: 11
+    rejected: false
+  crowding: 91
+  growth: 45.5
+- key: C12
+  id: X04
+  question: What happens to items a model mentions in its reasoning but drops from its answer?
+  evidence: CoT-faithfulness work (Turpin et al. 2023); MIRA KPO3.
+  scope_note: 'KPO3: mentioned in 141 of Base''s reasoning traces for KNiPO4, never listed in the answer
+    for that target.'
+  queries:
+  - query: '"chain-of-thought" "faithfulness"'
+    n_2021_23: 16
+    n_2024_26: 451
+    distinct_last_author_institutions_top50: 33
+    rejected: false
+  - query: '"unfaithful" "chain-of-thought"'
+    n_2021_23: 3
+    n_2024_26: 107
+    distinct_last_author_institutions_top50: 30
+    rejected: false
+  crowding: 451
+  growth: 28.188
+- key: C13
+  id: X11
+  question: Can a computable map of a project's argument steer research?
+  evidence: MIRA `argument/`; Sourati & Evans 2023.
+  scope_note: null
+  queries:
+  - query: '"argument mapping" "research"'
+    n_2021_23: 29
+    n_2024_26: 47
+    distinct_last_author_institutions_top50: 41
+    rejected: false
+  - query: '"hypothesis generation" "knowledge graph"'
+    n_2021_23: 20
+    n_2024_26: 195
+    distinct_last_author_institutions_top50: 45
+    rejected: false
+  crowding: 195
+  growth: 9.75
