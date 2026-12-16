@@ -1,0 +1,289 @@
+{
+ "prereg_commit": "1fd47fcbc48b6576c72deaff508cbfc76c08a6a7",
+ "prereg_blob_sha": "072f9dd27f2d0b11c24bc5db27eeb6110fce5ed9",
+ "repo_head_at_run": "1fd47fcbc48b6576c72deaff508cbfc76c08a6a7",
+ "seed": 20261216,
+ "block": "25C-0",
+ "P_25C_1": {
+  "statement": "Median pool size over the 17 blocked targets < 108 for (e) and for (f), and each pool contains the missing atom for >= 12 of 17 targets.",
+  "n": 17,
+  "holds": true
+ },
+ "gate_c0": {
+  "e": true,
+  "f": true
+ },
+ "summary": {
+  "e": {
+   "median_size_17": 15,
+   "min": 7,
+   "max": 21,
+   "median_size_35": 15,
+   "coverage_17": 15,
+   "smaller_than_108": true,
+   "coverage_ge_12": true,
+   "gate_c0_pass": true
+  },
+  "f": {
+   "median_size_17": 13,
+   "min": 8,
+   "max": 18,
+   "median_size_35": 13,
+   "coverage_17": 15,
+   "smaller_than_108": true,
+   "coverage_ge_12": true,
+   "gate_c0_pass": true
+  },
+  "c": {
+   "median_size_17": 113,
+   "median_size_35": 108,
+   "coverage_17": 17
+  }
+ },
+ "per_target": {
+  "LiZnPO4": {
+   "missing_atom": "LiPO3",
+   "size_c": 110,
+   "has_c": true,
+   "size_e": 18,
+   "has_e": true,
+   "size_f": 12,
+   "has_f": true,
+   "f_sources_of_missing_atom": [
+    "LiNO3",
+    "NaPO3",
+    "PHO3"
+   ]
+  },
+  "LiMnPO4": {
+   "missing_atom": "LiPO3",
+   "size_c": 163,
+   "has_c": true,
+   "size_e": 15,
+   "has_e": true,
+   "size_f": 12,
+   "has_f": true,
+   "f_sources_of_missing_atom": [
+    "LiNO3",
+    "NaPO3",
+    "PHO3"
+   ]
+  },
+  "Li2CuP2O7": {
+   "missing_atom": "LiPO3",
+   "size_c": 112,
+   "has_c": true,
+   "size_e": 15,
+   "has_e": true,
+   "size_f": 11,
+   "has_f": true,
+   "f_sources_of_missing_atom": [
+    "LiNO3",
+    "NaPO3",
+    "PHO3"
+   ]
+  },
+  "LiMgPO4": {
+   "missing_atom": "LiPO3",
+   "size_c": 113,
+   "has_c": true,
+   "size_e": 20,
+   "has_e": true,
+   "size_f": 13,
+   "has_f": true,
+   "f_sources_of_missing_atom": [
+    "LiNO3",
+    "NaPO3",
+    "PHO3"
+   ]
+  },
+  "Li3Sc2(PO4)3": {
+   "missing_atom": "LiPO3",
+   "size_c": 98,
+   "has_c": true,
+   "size_e": 15,
+   "has_e": true,
+   "size_f": 13,
+   "has_f": true,
+   "f_sources_of_missing_atom": [
+    "LiNO3",
+    "NaPO3",
+    "PHO3"
+   ]
+  },
+  "Li3V2(PO4)3": {
+   "missing_atom": "LiPO3",
+   "size_c": 135,
+   "has_c": true,
+   "size_e": 15,
+   "has_e": true,
+   "size_f": 14,
+   "has_f": true,
+   "f_sources_of_missing_atom": [
+    "LiNO3",
+    "NaPO3",
+    "PHO3"
+   ]
+  },
+  "Li2TiSiO5": {
+   "missing_atom": "Li2TiO3",
+   "size_c": 106,
+   "has_c": true,
+   "size_e": 7,
+   "has_e": false,
+   "size_f": 10,
+   "has_f": false,
+   "f_sources_of_missing_atom": []
+  },
+  "Li2TiGeO5": {
+   "missing_atom": "Li2TiO3",
+   "size_c": 85,
+   "has_c": true,
+   "size_e": 7,
+   "has_e": false,
+   "size_f": 8,
+   "has_f": false,
+   "f_sources_of_missing_atom": []
+  },
+  "Li3Fe2(PO4)3": {
+   "missing_atom": "LiPO3",
+   "size_c": 151,
+   "has_c": true,
+   "size_e": 18,
+   "has_e": true,
+   "size_f": 12,
+   "has_f": true,
+   "f_sources_of_missing_atom": [
+    "LiNO3",
+    "NaPO3",
+    "PHO3"
+   ]
+  },
+  "KBaPO4": {
+   "missing_atom": "KPO3",
+   "size_c": 119,
+   "has_c": true,
+   "size_e": 19,
+   "has_e": true,
+   "size_f": 18,
+   "has_f": true,
+   "f_sources_of_missing_atom": [
+    "KNO3",
+    "NaPO3"
+   ]
+  },
+  "KMgPO4": {
+   "missing_atom": "KPO3",
+   "size_c": 119,
+   "has_c": true,
+   "size_e": 21,
+   "has_e": true,
+   "size_f": 15,
+   "has_f": true,
+   "f_sources_of_missing_atom": [
+    "KNO3",
+    "NaPO3"
+   ]
+  },
+  "K3Bi2(PO4)3": {
+   "missing_atom": "KPO3",
+   "size_c": 109,
+   "has_c": true,
+   "size_e": 15,
+   "has_e": true,
+   "size_f": 14,
+   "has_f": true,
+   "f_sources_of_missing_atom": [
+    "KNO3",
+    "NaPO3"
+   ]
+  },
+  "K2Zr(PO4)2": {
+   "missing_atom": "KPO3",
+   "size_c": 119,
+   "has_c": true,
+   "size_e": 15,
+   "has_e": true,
+   "size_f": 17,
+   "has_f": true,
+   "f_sources_of_missing_atom": [
+    "KNO3",
+    "NaPO3"
+   ]
+  },
+  "K3Al2(PO4)3": {
+   "missing_atom": "KPO3",
+   "size_c": 107,
+   "has_c": true,
+   "size_e": 18,
+   "has_e": true,
+   "size_f": 17,
+   "has_f": true,
+   "f_sources_of_missing_atom": [
+    "KNO3",
+    "NaPO3"
+   ]
+  },
+  "KNiPO4": {
+   "missing_atom": "KPO3",
+   "size_c": 117,
+   "has_c": true,
+   "size_e": 15,
+   "has_e": true,
+   "size_f": 14,
+   "has_f": true,
+   "f_sources_of_missing_atom": [
+    "KNO3",
+    "NaPO3"
+   ]
+  },
+  "K3Fe2(PO4)3": {
+   "missing_atom": "KPO3",
+   "size_c": 141,
+   "has_c": true,
+   "size_e": 19,
+   "has_e": true,
+   "size_f": 14,
+   "has_f": true,
+   "f_sources_of_missing_atom": [
+    "KNO3",
+    "NaPO3"
+   ]
+  },
+  "KNbWO6": {
+   "missing_atom": "KNbO3",
+   "size_c": 76,
+   "has_c": true,
+   "size_e": 7,
+   "has_e": true,
+   "size_f": 9,
+   "has_f": true,
+   "f_sources_of_missing_atom": [
+    "KTaO3"
+   ]
+  }
+ },
+ "li3pr2_bo3_3": {
+  "astral_set": [
+   "LiBO2",
+   "Pr6O11"
+  ],
+  "size_c": 86,
+  "size_e": 9,
+  "size_f": 10,
+  "has_c": {
+   "LiBO2": true,
+   "Pr6O11": true
+  },
+  "has_e": {
+   "LiBO2": true,
+   "Pr6O11": false
+  },
+  "has_f": {
+   "LiBO2": true,
+   "Pr6O11": false
+  }
+ },
+ "n_periodic_analogs_in_mp": 237,
+ "definitions": "e: pool_c(t) & atoms Base writes (d1024 parsed) for any other ASTRAL target; f: pool_c(t) & one-element same-group +-1-period analogs of any atom Base writes in d1024, normalized, in the MP formula set (prereg 25C)."
+}

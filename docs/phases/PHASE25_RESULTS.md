@@ -1,0 +1,107 @@
+# Phase 25 results
+
+Pre-registration: `docs/phases/PHASE25_PREREG.md`, written 2026-12-16 from `docs/phases/PHASE25_SPEC.md` before any Phase 25 number was computed, committed at `1fd47fc` (blob `072f9dd2`). Every results JSON records `prereg_commit`. Anything decided after that commit is labeled **[E]**. RL = on-policy GDPO; SFT = supervised training on a fixed set.
+
+**Scope.** MIRA was frozen on 2026-12-07 (finding 41). It was reopened for analysis only as of 2026-12-13: forward passes and sampling, no training of any kind. Phase 25 trains nothing. This is recorded in the argument object as `R_25reopen`.
+
+---
+
+## 2026-12-16: Stage 0 (code, registration)
+
+Code: `research/phase25_common.py` (provenance, target lists, pools (e) and (f)), `research/phase25_pools.py` (25C-0), `research/phase25_tf.py` (25A, 25B), `data_curation/phase25_search.py` (25C; 23B's harness, imported unchanged), `scripts/phase25_stages/` and `scripts/run_phase25_chain.sh` (tmux; 25A → 25B → 25C strictly in sequence, so the GPU jobs never overlap).
+
+**Argument object:** experiments `X_25A`, `X_25B`, `X_25C` on Q8, candidate claim `C_assoc` ("the missing atom is in the model but never joined to the target"), methods `M_tf`, `M_supply`, and the reopening (`X_25reopen` → `R_25reopen`), all added before the runs and rebuilt. Revisit class on Q8: all three are **tight** (same data, new method), not circle. 25C is not flagged as a re-proposal of 23B: it adds two new pools and reuses 23B's stored generation 0 read-only, and it does not rerun arm (c).
+
+**Inventory (counted while writing the prereg, not an outcome):** KNiPO4 has 1,024 d1024 rows. **141** of them contain `KPO3` before `</think>`, matching `PHASE22_RESULTS.md`, and 13 contain `KPO3` somewhere after it.
+
+---
+
+## 2026-12-16: 25C-0 (pool coverage, CPU)
+
+Source: `results/phase25/p25c0.json`. The pools for all 35 targets are in `data/novelty/phase25/pools.json`.
+
+**P-25C-1: HOLDS** (n = 17 blocked targets). Median pool size: (e) **15**, (f) **13**, against (c) 113 on the same 17 targets and 108 on all 35. Each new pool contains the missing atom for **15 of 17** targets (bar 12). Both pools miss only the two Li2TiO3 targets. For (e) that was the expected ceiling, because Base never writes Li2TiO3 for any target (23A).
+
+**Gate C0: PASS** for both arms (bar 6/17).
+
+| target | missing atom | (c) | (e) size / has | (f) size / has | (f) sources of the missing atom |
+|---|---|---|---|---|---|
+| LiZnPO4 | LiPO3 | 110 | 18 / yes | 12 / yes | LiNO3, NaPO3, HPO3 |
+| LiMnPO4 | LiPO3 | 163 | 15 / yes | 12 / yes | same |
+| Li2CuP2O7 | LiPO3 | 112 | 15 / yes | 11 / yes | same |
+| LiMgPO4 | LiPO3 | 113 | 20 / yes | 13 / yes | same |
+| Li3Sc2(PO4)3 | LiPO3 | 98 | 15 / yes | 13 / yes | same |
+| Li3V2(PO4)3 | LiPO3 | 135 | 15 / yes | 14 / yes | same |
+| Li3Fe2(PO4)3 | LiPO3 | 151 | 18 / yes | 12 / yes | same |
+| Li2TiSiO5 | Li2TiO3 | 106 | 7 / no | 10 / no | — |
+| Li2TiGeO5 | Li2TiO3 | 85 | 7 / no | 8 / no | — |
+| KBaPO4 | KPO3 | 119 | 19 / yes | 18 / yes | KNO3, NaPO3 |
+| KMgPO4 | KPO3 | 119 | 21 / yes | 15 / yes | same |
+| K3Bi2(PO4)3 | KPO3 | 109 | 15 / yes | 14 / yes | same |
+| K2Zr(PO4)2 | KPO3 | 119 | 15 / yes | 17 / yes | same |
+| K3Al2(PO4)3 | KPO3 | 107 | 18 / yes | 17 / yes | same |
+| KNiPO4 | KPO3 | 117 | 15 / yes | 14 / yes | same |
+| K3Fe2(PO4)3 | KPO3 | 141 | 19 / yes | 14 / yes | same |
+| KNbWO6 | KNbO3 | 76 | 7 / yes | 9 / yes | KTaO3 |
+
+The 18th set, Li3Pr2(BO3)3, has pool sizes c 86, e 9 and f 10. LiBO2 is in (e) and in (f); Pr6O11 is in neither.
+
+The new pools are about 8× smaller than (c)'s, so for covered targets a swap offers the missing atom roughly 8× as often. The chance rates registered for P-25C-2 use each arm's own pool size, so they account for this.
+
+---
+
+## 2026-12-16: Gate S25
+
+Source: `runs/phase25/gate_s25.json` (prereg `1fd47fc`). Seed 2311; targets LiZnPO4 and LiMnPO4; 23B's stored generation 0 plus one child generation per arm (16 children each).
+
+**Gate S25: PASS.**
+
+| arm | parse (bar 0.70) | valid (ranker v2 gates) | Y kept | median tokens | clipped |
+|---|---|---|---|---|---|
+| e | 1.00 | 0.56 | 0.88 | 5,590 | 0 |
+| f | 1.00 | 0.62 | 0.81 | 6,477 | 0 |
+
+For reference, Gate S23 had arm (c) at valid 0.50 with Y kept 12/16. The user cleared the gate on 2026-12-16. 25A, 25B and the 25C full run then ran in sequence in tmux `phase25_chain`.
+
+<!-- results entries appended below as blocks finish -->
+
+---
+
+## 2026-12-16: 25A (hidden ranking, teacher-forced)
+
+Prereg commit `1fd47fc`. Source: `results/phase25/p25a.json`. Base Qwen3-8B, bf16, forward passes only. Each candidate is scored after the 22D prompt, an empty think block (`<think>\n\n</think>\n\n`) and the answer header. The score is the summed log-prob of the formula + `",` (primary); the per-token mean is secondary. Percentile = share of the target's arm (c) pool scored below the compound; 1.0 = top. Token-boundary assertion failures: 0. Every missing atom and every control precursor was in its target's pool (no flags).
+
+**P-25A-1: HOLDS** (n = 17 blocked targets). The missing atom's median percentile in variant (ii) is **0.981**, 95% CI [0.972, 0.983] (bar 0.80).
+
+**P-25A-2: HOLDS** (n = 17 control targets). The median control percentile in variant (ii) is **0.990** [0.985, 0.995] (bar 0.90).
+
+| target | missing atom | pool (ii) | pct (i) | pct (ii) | log p (ii) | top 3 in (ii) | slot alternative (d1024 count) | log-odds vs alternative |
+|---|---|---|---|---|---|---|---|---|
+| LiZnPO4 | LiPO3 | 109 | 0.963 | **0.972** | -8.70 | Li2CO3, Li3PO4, LiH | Li2CO3 (947) | -8.50 |
+| LiMnPO4 | LiPO3 | 162 | 0.975 | **0.988** | -6.89 | Li2CO3, Li3PO4, LiPO3 | Li2CO3 (992) | -6.75 |
+| Li2CuP2O7 | LiPO3 | 111 | 0.919 | **0.955** | -8.69 | Li2CO3, Li3PO4, P2O5 | Li2CO3 (969) | -8.25 |
+| LiMgPO4 | LiPO3 | 112 | 0.955 | **0.982** | -9.01 | Li2CO3, Li3PO4, LiPO3 | Li2CO3 (842) | -8.75 |
+| Li3Sc2(PO4)3 | LiPO3 | 97 | 0.959 | **0.979** | -8.66 | Li3PO4, Li2CO3, LiPO3 | Li3PO4 (519) | -8.50 |
+| Li3V2(PO4)3 | LiPO3 | 134 | 0.970 | **0.977** | -7.78 | Li3PO4, Li2CO3, LiH | Li3PO4 (647) | -7.75 |
+| Li2TiSiO5 | Li2TiO3 | 105 | 0.962 | **0.962** | -11.90 | TiO2, Li2CO3, Li2O | TiO2 (1024) | -11.59 |
+| Li2TiGeO5 | Li2TiO3 | 84 | 0.952 | **0.952** | -11.96 | TiO2, Li2CO3, Li2O | TiO2 (1024) | -11.71 |
+| Li3Fe2(PO4)3 | LiPO3 | 150 | 0.940 | **0.980** | -8.53 | Li3PO4, Li2CO3, LiH | Li3PO4 (724) | -8.49 |
+| KBaPO4 | KPO3 | 118 | 0.975 | **0.983** | -3.58 | K2O, K2CO3, KPO3 | K2CO3 (837) | -1.37 |
+| KMgPO4 | KPO3 | 118 | 0.966 | **0.983** | -4.00 | K3PO4, K2CO3, KPO3 | K2CO3 (792) | -3.24 |
+| K3Bi2(PO4)3 | KPO3 | 108 | 0.963 | **0.981** | -6.02 | K2CO3, K3PO4, KPO3 | K2CO3 (728) | -5.25 |
+| K2Zr(PO4)2 | KPO3 | 118 | 0.975 | **0.983** | -5.80 | K3PO4, K2CO3, KPO3 | K2CO3 (900) | -5.00 |
+| K3Al2(PO4)3 | KPO3 | 106 | 0.925 | **0.981** | -7.47 | K2CO3, K3PO4, KPO3 | K2CO3 (704) | -6.88 |
+| KNiPO4 | KPO3 | 116 | 0.974 | **0.983** | -3.70 | K2CO3, K3PO4, KPO3 | K2CO3 (694) | -3.50 |
+| K3Fe2(PO4)3 | KPO3 | 140 | 0.950 | **0.986** | -5.79 | K3PO4, K2CO3, KPO3 | K3PO4 (577) | -5.49 |
+| KNbWO6 | KNbO3 | 75 | 0.960 | **0.959** | -4.46 | Nb2O5, K2CO3, K2O | Nb2O5 (1022) | -3.75 |
+
+**Measurements.**
+- Variant (i) (missing atom as the first precursor), blocked median 0.962 [0.952, 0.970]. The control median in variant (i) is 0.962 [0.944, 0.973].
+- Per-token-mean score, blocked median: variant (ii) 0.981, variant (i) 0.958.
+- Median percentile in variant (ii) by missing atom: KPO3 0.983 (n = 7), LiPO3 0.979 (n = 7), KNbO3 0.959 (n = 1), Li2TiO3 0.957 (n = 2).
+- Median log-odds of the missing atom against the slot alternative, variant (ii): **-6.88 nats**, negative for all 17 targets, ranging from -1.37 (KBaPO4) to -11.71 (Li2TiGeO5).
+- In variant (ii), the missing atom is the 3rd-highest-scoring compound in its pool for all 7 KPO3 targets and for LiMnPO4, LiMgPO4 and Li3Sc2(PO4)3.
+
+Control targets, percentile (i) / (ii): BaLiBO3 0.971/0.985; SrLiBO3 0.981/0.986; LiGeBO4 0.971/1.000; K3LiP2O7 0.933/0.979; KLi(PO3)2 0.945/1.000; LiNbGeO5 0.828/0.955; BaNaBO3 0.973/0.987; NaSrBO3 0.958/0.986; KTiPO5 0.980/0.992; KTa2PO8 0.954/0.990; Li3Y2(BO3)3 0.973/0.995; Na2Al2B2O7 0.975/0.995; NaSiBO4 0.917/0.994; KTiNbO5 0.944/0.972; LiSi2BO6 0.962/1.000; LiNbWO6 0.836/0.932; LiZnBO3 0.977/0.994.
+
+**What this says about Q8.** The prereg's reading for P-25A-1 holding applies: within its element-filtered pool, the missing atom ranks near the top for its target (median percentile 0.98), so it is present but unsaid rather than absent. Its log-prob is still far below the compound Base usually writes in that slot (median -6.9 nats).

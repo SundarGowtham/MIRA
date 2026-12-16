@@ -1,0 +1,1610 @@
+{
+ "prereg_commit": "1fd47fcbc48b6576c72deaff508cbfc76c08a6a7",
+ "prereg_blob_sha": "072f9dd27f2d0b11c24bc5db27eeb6110fce5ed9",
+ "repo_head_at_run": "c167f4e751f254be340518cddc71e132b7d2e716",
+ "seed": 20261216,
+ "block": "25A",
+ "P_25A_1": {
+  "statement": "Median percentile of the missing atom in variant (ii), summed log-prob, across the 17 blocked targets >= 0.80.",
+  "median": 0.9809523809523809,
+  "ci95": [
+   0.9722222222222222,
+   0.9829059829059829
+  ],
+  "n": 17,
+  "holds": true
+ },
+ "P_25A_2": {
+  "statement": "Median control percentile, variant (ii), summed log-prob, across the 17 control targets >= 0.90.",
+  "median": 0.9895833333333333,
+  "ci95": [
+   0.9854368932038835,
+   0.9945054945054945
+  ],
+  "n": 17,
+  "holds": true
+ },
+ "measurements": {
+  "blocked_variant_i_sum": {
+   "median": 0.9619047619047619,
+   "ci95": [
+    0.9523809523809523,
+    0.9701492537313433
+   ],
+   "n": 17
+  },
+  "blocked_variant_ii_mean": {
+   "median": 0.9813084112149533,
+   "ci95": [
+    0.972972972972973,
+    0.9829059829059829
+   ],
+   "n": 17
+  },
+  "blocked_variant_i_mean": {
+   "median": 0.9576271186440678,
+   "ci95": [
+    0.9150943396226415,
+    0.9629629629629629
+   ],
+   "n": 17
+  },
+  "control_variant_i_sum": {
+   "median": 0.9615384615384615,
+   "ci95": [
+    0.9439252336448598,
+    0.9734513274336283
+   ],
+   "n": 17
+  },
+  "per_atom_family_median_ii_sum": {
+   "LiPO3": 0.9791666666666666,
+   "Li2TiO3": 0.9566728452270621,
+   "KPO3": 0.9829059829059829,
+   "KNbO3": 0.9594594594594594
+  },
+  "per_atom_family_n": {
+   "LiPO3": 7,
+   "Li2TiO3": 2,
+   "KPO3": 7,
+   "KNbO3": 1
+  },
+  "log_odds_vs_slot_alternative_median": -6.8750093578514395
+ },
+ "blocked": {
+  "LiZnPO4": {
+   "missing_atom": "LiPO3",
+   "others_written": [
+    "ZnO"
+   ],
+   "pool_size_i": 110,
+   "pool_size_ii": 109,
+   "flagged": {},
+   "pct_i_sum": 0.963302752293578,
+   "pct_i_mean": 0.8990825688073395,
+   "logp_i_sum": -14.000194541683413,
+   "top5_i": [
+    [
+     "Li2CO3",
+     -0.0
+    ],
+    [
+     "LiCO3",
+     -11.25
+    ],
+    [
+     "ZnO",
+     -12.088
+    ],
+    [
+     "Li2O",
+     -13.0
+    ],
+    [
+     "LiPO3",
+     -14.0
+    ]
+   ],
+   "pct_ii_sum": 0.9722222222222222,
+   "pct_ii_mean": 0.9814814814814815,
+   "logp_ii_sum": -8.704473709382,
+   "top5_ii": [
+    [
+     "Li2CO3",
+     -0.204
+    ],
+    [
+     "Li3PO4",
+     -1.316
+    ],
+    [
+     "LiH",
+     -8.092
+    ],
+    [
+     "LiPO3",
+     -8.704
+    ],
+    [
+     "LiNO3",
+     -10.329
+    ]
+   ],
+   "slot_alternative": {
+    "atom": "Li2CO3",
+    "d1024_count": 947,
+    "logp_ii_sum": -0.2044121696210368,
+    "log_odds_ii_sum": -8.500061539760964
+   }
+  },
+  "LiMnPO4": {
+   "missing_atom": "LiPO3",
+   "others_written": [
+    "MnO"
+   ],
+   "pool_size_i": 163,
+   "pool_size_ii": 162,
+   "flagged": {},
+   "pct_i_sum": 0.9753086419753086,
+   "pct_i_mean": 0.9197530864197531,
+   "logp_i_sum": -11.50080687078048,
+   "top5_i": [
+    [
+     "Li2CO3",
+     -0.0
+    ],
+    [
+     "LiH",
+     -9.6
+    ],
+    [
+     "Li3PO4",
+     -9.875
+    ],
+    [
+     "LiCO3",
+     -9.875
+    ],
+    [
+     "LiPO3",
+     -11.501
+    ]
+   ],
+   "pct_ii_sum": 0.9875776397515528,
+   "pct_ii_mean": 0.9875776397515528,
+   "logp_ii_sum": -6.8878352518949555,
+   "top5_ii": [
+    [
+     "Li2CO3",
+     -0.137
+    ],
+    [
+     "Li3PO4",
+     -2.862
+    ],
+    [
+     "LiPO3",
+     -6.888
+    ],
+    [
+     "LiH",
+     -8.426
+    ],
+    [
+     "LiCO3",
+     -9.262
+    ]
+   ],
+   "slot_alternative": {
+    "atom": "Li2CO3",
+    "d1024_count": 992,
+    "logp_ii_sum": -0.13748669076449005,
+    "log_odds_ii_sum": -6.750348561130465
+   }
+  },
+  "Li2CuP2O7": {
+   "missing_atom": "LiPO3",
+   "others_written": [
+    "CuO"
+   ],
+   "pool_size_i": 112,
+   "pool_size_ii": 111,
+   "flagged": {},
+   "pct_i_sum": 0.918918918918919,
+   "pct_i_mean": 0.8648648648648649,
+   "logp_i_sum": -14.878054055384268,
+   "top5_i": [
+    [
+     "Li2CO3",
+     -0.008
+    ],
+    [
+     "Li2O",
+     -5.258
+    ],
+    [
+     "CuO",
+     -6.014
+    ],
+    [
+     "LiH",
+     -11.005
+    ],
+    [
+     "CuCO3",
+     -11.515
+    ]
+   ],
+   "pct_ii_sum": 0.9545454545454546,
+   "pct_ii_mean": 0.9545454545454546,
+   "logp_ii_sum": -8.68597401305692,
+   "top5_ii": [
+    [
+     "Li2CO3",
+     -0.44
+    ],
+    [
+     "Li3PO4",
+     -1.188
+    ],
+    [
+     "P2O5",
+     -3.29
+    ],
+    [
+     "LiH",
+     -6.831
+    ],
+    [
+     "Li2O",
+     -6.937
+    ]
+   ],
+   "slot_alternative": {
+    "atom": "Li2CO3",
+    "d1024_count": 969,
+    "logp_ii_sum": -0.43957452347967774,
+    "log_odds_ii_sum": -8.246399489577243
+   }
+  },
+  "LiMgPO4": {
+   "missing_atom": "LiPO3",
+   "others_written": [
+    "MgO"
+   ],
+   "pool_size_i": 113,
+   "pool_size_ii": 112,
+   "flagged": {},
+   "pct_i_sum": 0.9553571428571429,
+   "pct_i_mean": 0.8928571428571429,
+   "logp_i_sum": -14.500679576536072,
+   "top5_i": [
+    [
+     "Li2CO3",
+     -0.0
+    ],
+    [
+     "LiCO3",
+     -10.75
+    ],
+    [
+     "Li2O",
+     -11.25
+    ],
+    [
+     "Li3PO4",
+     -14.125
+    ],
+    [
+     "LiH",
+     -14.139
+    ]
+   ],
+   "pct_ii_sum": 0.9819819819819819,
+   "pct_ii_mean": 0.9819819819819819,
+   "logp_ii_sum": -9.009039390452017,
+   "top5_ii": [
+    [
+     "Li2CO3",
+     -0.259
+    ],
+    [
+     "Li3PO4",
+     -1.509
+    ],
+    [
+     "LiPO3",
+     -9.009
+    ],
+    [
+     "Li2O",
+     -9.009
+    ],
+    [
+     "LiH",
+     -9.509
+    ]
+   ],
+   "slot_alternative": {
+    "atom": "Li2CO3",
+    "d1024_count": 842,
+    "logp_ii_sum": -0.2590466909296083,
+    "log_odds_ii_sum": -8.749992699522409
+   }
+  },
+  "Li3Sc2(PO4)3": {
+   "missing_atom": "LiPO3",
+   "others_written": [
+    "Sc2O3"
+   ],
+   "pool_size_i": 98,
+   "pool_size_ii": 97,
+   "flagged": {},
+   "pct_i_sum": 0.9587628865979382,
+   "pct_i_mean": 0.9484536082474226,
+   "logp_i_sum": -10.518623466633926,
+   "top5_i": [
+    [
+     "Li2CO3",
+     -0.019
+    ],
+    [
+     "Li3PO4",
+     -4.019
+    ],
+    [
+     "Sc2O3",
+     -9.024
+    ],
+    [
+     "LiH",
+     -9.649
+    ],
+    [
+     "LiPO3",
+     -10.519
+    ]
+   ],
+   "pct_ii_sum": 0.9791666666666666,
+   "pct_ii_mean": 0.9791666666666666,
+   "logp_ii_sum": -8.660944819271208,
+   "top5_ii": [
+    [
+     "Li3PO4",
+     -0.161
+    ],
+    [
+     "Li2CO3",
+     -1.911
+    ],
+    [
+     "LiPO3",
+     -8.661
+    ],
+    [
+     "LiH",
+     -10.079
+    ],
+    [
+     "P2O5",
+     -11.751
+    ]
+   ],
+   "slot_alternative": {
+    "atom": "Li3PO4",
+    "d1024_count": 519,
+    "logp_ii_sum": -0.16092993312031467,
+    "log_odds_ii_sum": -8.500014886150893
+   }
+  },
+  "Li3V2(PO4)3": {
+   "missing_atom": "LiPO3",
+   "others_written": [
+    "V2O3"
+   ],
+   "pool_size_i": 135,
+   "pool_size_ii": 134,
+   "flagged": {},
+   "pct_i_sum": 0.9701492537313433,
+   "pct_i_mean": 0.9626865671641791,
+   "logp_i_sum": -9.413494823662973,
+   "top5_i": [
+    [
+     "Li3PO4",
+     -0.043
+    ],
+    [
+     "Li2CO3",
+     -3.049
+    ],
+    [
+     "Li3VO4",
+     -5.543
+    ],
+    [
+     "LiH",
+     -8.799
+    ],
+    [
+     "LiPO3",
+     -9.413
+    ]
+   ],
+   "pct_ii_sum": 0.9774436090225563,
+   "pct_ii_mean": 0.9774436090225563,
+   "logp_ii_sum": -7.778904267551297,
+   "top5_ii": [
+    [
+     "Li3PO4",
+     -0.029
+    ],
+    [
+     "Li2CO3",
+     -4.029
+    ],
+    [
+     "LiH",
+     -7.539
+    ],
+    [
+     "LiPO3",
+     -7.779
+    ],
+    [
+     "P2O5",
+     -9.263
+    ]
+   ],
+   "slot_alternative": {
+    "atom": "Li3PO4",
+    "d1024_count": 647,
+    "logp_ii_sum": -0.028923359317559516,
+    "log_odds_ii_sum": -7.749980908233738
+   }
+  },
+  "Li2TiSiO5": {
+   "missing_atom": "Li2TiO3",
+   "others_written": [
+    "SiO2"
+   ],
+   "pool_size_i": 106,
+   "pool_size_ii": 105,
+   "flagged": {},
+   "pct_i_sum": 0.9619047619047619,
+   "pct_i_mean": 0.9714285714285714,
+   "logp_i_sum": -13.00719433852555,
+   "top5_i": [
+    [
+     "Li2CO3",
+     -0.006
+    ],
+    [
+     "Li2O",
+     -5.256
+    ],
+    [
+     "TiO2",
+     -7.502
+    ],
+    [
+     "LiCO3",
+     -11.5
+    ],
+    [
+     "Li2TiO3",
+     -13.007
+    ]
+   ],
+   "pct_ii_sum": 0.9615384615384616,
+   "pct_ii_mean": 0.9711538461538461,
+   "logp_ii_sum": -11.901996665167871,
+   "top5_ii": [
+    [
+     "TiO2",
+     -0.313
+    ],
+    [
+     "Li2CO3",
+     -1.325
+    ],
+    [
+     "Li2O",
+     -5.825
+    ],
+    [
+     "Ti",
+     -11.813
+    ],
+    [
+     "Li2TiO3",
+     -11.902
+    ]
+   ],
+   "slot_alternative": {
+    "atom": "TiO2",
+    "d1024_count": 1024,
+    "logp_ii_sum": -0.31349391429097295,
+    "log_odds_ii_sum": -11.588502750876899
+   }
+  },
+  "Li2TiGeO5": {
+   "missing_atom": "Li2TiO3",
+   "others_written": [
+    "GeO2"
+   ],
+   "pool_size_i": 85,
+   "pool_size_ii": 84,
+   "flagged": {},
+   "pct_i_sum": 0.9523809523809523,
+   "pct_i_mean": 0.9642857142857143,
+   "logp_i_sum": -12.014937743495892,
+   "top5_i": [
+    [
+     "Li2CO3",
+     -0.015
+    ],
+    [
+     "Li2O",
+     -4.265
+    ],
+    [
+     "TiO2",
+     -7.251
+    ],
+    [
+     "LiCO3",
+     -11.25
+    ],
+    [
+     "Li2TiO3",
+     -12.015
+    ]
+   ],
+   "pct_ii_sum": 0.9518072289156626,
+   "pct_ii_mean": 0.9518072289156626,
+   "logp_ii_sum": -11.958897791336767,
+   "top5_ii": [
+    [
+     "TiO2",
+     -0.252
+    ],
+    [
+     "Li2CO3",
+     -1.709
+    ],
+    [
+     "Li2O",
+     -6.709
+    ],
+    [
+     "Li2GeO3",
+     -10.459
+    ],
+    [
+     "Li2TiO3",
+     -11.959
+    ]
+   ],
+   "slot_alternative": {
+    "atom": "TiO2",
+    "d1024_count": 1024,
+    "logp_ii_sum": -0.2520002706441744,
+    "log_odds_ii_sum": -11.706897520692593
+   }
+  },
+  "Li3Fe2(PO4)3": {
+   "missing_atom": "LiPO3",
+   "others_written": [
+    "Fe2O3"
+   ],
+   "pool_size_i": 151,
+   "pool_size_ii": 150,
+   "flagged": {},
+   "pct_i_sum": 0.94,
+   "pct_i_mean": 0.9133333333333333,
+   "logp_i_sum": -10.140622619538135,
+   "top5_i": [
+    [
+     "Li2CO3",
+     -0.242
+    ],
+    [
+     "Li3PO4",
+     -1.742
+    ],
+    [
+     "FePO4",
+     -3.349
+    ],
+    [
+     "Fe2O3",
+     -6.127
+    ],
+    [
+     "LiH",
+     -6.766
+    ]
+   ],
+   "pct_ii_sum": 0.9798657718120806,
+   "pct_ii_mean": 0.9798657718120806,
+   "logp_ii_sum": -8.533378228299625,
+   "top5_ii": [
+    [
+     "Li3PO4",
+     -0.042
+    ],
+    [
+     "Li2CO3",
+     -3.292
+    ],
+    [
+     "LiH",
+     -6.11
+    ],
+    [
+     "LiPO3",
+     -8.533
+    ],
+    [
+     "P2O5",
+     -12.261
+    ]
+   ],
+   "slot_alternative": {
+    "atom": "Li3PO4",
+    "d1024_count": 724,
+    "logp_ii_sum": -0.04167494803550653,
+    "log_odds_ii_sum": -8.491703280264119
+   }
+  },
+  "KBaPO4": {
+   "missing_atom": "KPO3",
+   "others_written": [
+    "BaO"
+   ],
+   "pool_size_i": 119,
+   "pool_size_ii": 118,
+   "flagged": {},
+   "pct_i_sum": 0.9745762711864406,
+   "pct_i_mean": 0.9745762711864406,
+   "logp_i_sum": -6.298455129377544,
+   "top5_i": [
+    [
+     "K2CO3",
+     -0.406
+    ],
+    [
+     "K2O",
+     -0.994
+    ],
+    [
+     "BaCO3",
+     -4.595
+    ],
+    [
+     "KPO3",
+     -6.298
+    ],
+    [
+     "KNO3",
+     -6.52
+    ]
+   ],
+   "pct_ii_sum": 0.9829059829059829,
+   "pct_ii_mean": 0.9829059829059829,
+   "logp_ii_sum": -3.578622558081406,
+   "top5_ii": [
+    [
+     "K2O",
+     -0.317
+    ],
+    [
+     "K2CO3",
+     -2.205
+    ],
+    [
+     "KPO3",
+     -3.579
+    ],
+    [
+     "K3PO4",
+     -6.866
+    ],
+    [
+     "KNO3",
+     -9.366
+    ]
+   ],
+   "slot_alternative": {
+    "atom": "K2CO3",
+    "d1024_count": 837,
+    "logp_ii_sum": -2.2053482152550714,
+    "log_odds_ii_sum": -1.3732743428263348
+   }
+  },
+  "KMgPO4": {
+   "missing_atom": "KPO3",
+   "others_written": [
+    "MgO"
+   ],
+   "pool_size_i": 119,
+   "pool_size_ii": 118,
+   "flagged": {},
+   "pct_i_sum": 0.9661016949152542,
+   "pct_i_mean": 0.9576271186440678,
+   "logp_i_sum": -9.01411549479235,
+   "top5_i": [
+    [
+     "K2CO3",
+     -0.041
+    ],
+    [
+     "K2O",
+     -3.291
+    ],
+    [
+     "KNO3",
+     -8.753
+    ],
+    [
+     "K3PO4",
+     -9.003
+    ],
+    [
+     "KPO3",
+     -9.014
+    ]
+   ],
+   "pct_ii_sum": 0.9829059829059829,
+   "pct_ii_mean": 0.9829059829059829,
+   "logp_ii_sum": -4.004846902338606,
+   "top5_ii": [
+    [
+     "K3PO4",
+     -0.755
+    ],
+    [
+     "K2CO3",
+     -0.76
+    ],
+    [
+     "KPO3",
+     -4.005
+    ],
+    [
+     "K2O",
+     -6.01
+    ],
+    [
+     "KNO3",
+     -9.63
+    ]
+   ],
+   "slot_alternative": {
+    "atom": "K2CO3",
+    "d1024_count": 792,
+    "logp_ii_sum": -0.7600981157738715,
+    "log_odds_ii_sum": -3.2447487865647346
+   }
+  },
+  "K3Bi2(PO4)3": {
+   "missing_atom": "KPO3",
+   "others_written": [
+    "Bi2O3"
+   ],
+   "pool_size_i": 109,
+   "pool_size_ii": 108,
+   "flagged": {},
+   "pct_i_sum": 0.9629629629629629,
+   "pct_i_mean": 0.9629629629629629,
+   "logp_i_sum": -7.808974905899952,
+   "top5_i": [
+    [
+     "K2CO3",
+     -0.307
+    ],
+    [
+     "K3PO4",
+     -1.559
+    ],
+    [
+     "Bi2O3",
+     -3.067
+    ],
+    [
+     "Bi",
+     -6.822
+    ],
+    [
+     "KPO3",
+     -7.809
+    ]
+   ],
+   "pct_ii_sum": 0.9813084112149533,
+   "pct_ii_mean": 0.9813084112149533,
+   "logp_ii_sum": -6.0185675471980105,
+   "top5_ii": [
+    [
+     "K2CO3",
+     -0.769
+    ],
+    [
+     "K3PO4",
+     -1.269
+    ],
+    [
+     "KPO3",
+     -6.019
+    ],
+    [
+     "P2O5",
+     -9.413
+    ],
+    [
+     "KHCO3",
+     -10.45
+    ]
+   ],
+   "slot_alternative": {
+    "atom": "K2CO3",
+    "d1024_count": 728,
+    "logp_ii_sum": -0.7694475650705499,
+    "log_odds_ii_sum": -5.249119982127461
+   }
+  },
+  "K2Zr(PO4)2": {
+   "missing_atom": "KPO3",
+   "others_written": [
+    "ZrO2"
+   ],
+   "pool_size_i": 119,
+   "pool_size_ii": 118,
+   "flagged": {},
+   "pct_i_sum": 0.9745762711864406,
+   "pct_i_mean": 0.9576271186440678,
+   "logp_i_sum": -10.002202748592936,
+   "top5_i": [
+    [
+     "K2CO3",
+     -0.009
+    ],
+    [
+     "K2O",
+     -5.009
+    ],
+    [
+     "K3PO4",
+     -6.252
+    ],
+    [
+     "KPO3",
+     -10.002
+    ],
+    [
+     "ZrO2",
+     -11.751
+    ]
+   ],
+   "pct_ii_sum": 0.9829059829059829,
+   "pct_ii_mean": 0.9829059829059829,
+   "logp_ii_sum": -5.804197643881707,
+   "top5_ii": [
+    [
+     "K3PO4",
+     -0.674
+    ],
+    [
+     "K2CO3",
+     -0.804
+    ],
+    [
+     "KPO3",
+     -5.804
+    ],
+    [
+     "KNO3",
+     -11.429
+    ],
+    [
+     "K2O",
+     -11.804
+    ]
+   ],
+   "slot_alternative": {
+    "atom": "K2CO3",
+    "d1024_count": 900,
+    "logp_ii_sum": -0.8042204721514281,
+    "log_odds_ii_sum": -4.999977171730279
+   }
+  },
+  "K3Al2(PO4)3": {
+   "missing_atom": "KPO3",
+   "others_written": [
+    "Al2O3"
+   ],
+   "pool_size_i": 107,
+   "pool_size_ii": 106,
+   "flagged": {},
+   "pct_i_sum": 0.9245283018867925,
+   "pct_i_mean": 0.9150943396226415,
+   "logp_i_sum": -9.142386432271444,
+   "top5_i": [
+    [
+     "K2CO3",
+     -0.185
+    ],
+    [
+     "K3PO4",
+     -2.435
+    ],
+    [
+     "Al2O3",
+     -2.704
+    ],
+    [
+     "Al",
+     -5.204
+    ],
+    [
+     "AlPO4",
+     -5.455
+    ]
+   ],
+   "pct_ii_sum": 0.9809523809523809,
+   "pct_ii_mean": 0.9714285714285714,
+   "logp_ii_sum": -7.465251307848092,
+   "top5_ii": [
+    [
+     "K2CO3",
+     -0.59
+    ],
+    [
+     "K3PO4",
+     -1.104
+    ],
+    [
+     "KPO3",
+     -7.465
+    ],
+    [
+     "KNO3",
+     -9.215
+    ],
+    [
+     "KHCO3",
+     -10.316
+    ]
+   ],
+   "slot_alternative": {
+    "atom": "K2CO3",
+    "d1024_count": 704,
+    "logp_ii_sum": -0.5902419499966527,
+    "log_odds_ii_sum": -6.8750093578514395
+   }
+  },
+  "KNiPO4": {
+   "missing_atom": "KPO3",
+   "others_written": [
+    "NiO"
+   ],
+   "pool_size_i": 117,
+   "pool_size_ii": 116,
+   "flagged": {},
+   "pct_i_sum": 0.9741379310344828,
+   "pct_i_mean": 0.9655172413793104,
+   "logp_i_sum": -6.036522652622807,
+   "top5_i": [
+    [
+     "K2CO3",
+     -0.047
+    ],
+    [
+     "KNO3",
+     -3.536
+    ],
+    [
+     "K2O",
+     -3.566
+    ],
+    [
+     "KPO3",
+     -6.037
+    ],
+    [
+     "K3PO4",
+     -7.033
+    ]
+   ],
+   "pct_ii_sum": 0.9826086956521739,
+   "pct_ii_mean": 0.9826086956521739,
+   "logp_ii_sum": -3.7036727396371134,
+   "top5_ii": [
+    [
+     "K2CO3",
+     -0.206
+    ],
+    [
+     "K3PO4",
+     -2.161
+    ],
+    [
+     "KPO3",
+     -3.704
+    ],
+    [
+     "KNO3",
+     -6.329
+    ],
+    [
+     "K2O",
+     -6.456
+    ]
+   ],
+   "slot_alternative": {
+    "atom": "K2CO3",
+    "d1024_count": 694,
+    "logp_ii_sum": -0.2056447771465173,
+    "log_odds_ii_sum": -3.498027962490596
+   }
+  },
+  "K3Fe2(PO4)3": {
+   "missing_atom": "KPO3",
+   "others_written": [
+    "Fe2O3"
+   ],
+   "pool_size_i": 141,
+   "pool_size_ii": 140,
+   "flagged": {},
+   "pct_i_sum": 0.95,
+   "pct_i_mean": 0.9285714285714286,
+   "logp_i_sum": -8.818379457152332,
+   "top5_i": [
+    [
+     "K2CO3",
+     -0.443
+    ],
+    [
+     "Fe2O3",
+     -1.589
+    ],
+    [
+     "K3PO4",
+     -2.165
+    ],
+    [
+     "FePO4",
+     -2.84
+    ],
+    [
+     "FeO",
+     -5.589
+    ]
+   ],
+   "pct_ii_sum": 0.9856115107913669,
+   "pct_ii_mean": 0.9856115107913669,
+   "logp_ii_sum": -5.7943713894155735,
+   "top5_ii": [
+    [
+     "K3PO4",
+     -0.306
+    ],
+    [
+     "K2CO3",
+     -1.544
+    ],
+    [
+     "KPO3",
+     -5.794
+    ],
+    [
+     "KNO3",
+     -9.794
+    ],
+    [
+     "K4P2O7",
+     -11.303
+    ]
+   ],
+   "slot_alternative": {
+    "atom": "K3PO4",
+    "d1024_count": 577,
+    "logp_ii_sum": -0.3058102359646,
+    "log_odds_ii_sum": -5.4885611534509735
+   }
+  },
+  "KNbWO6": {
+   "missing_atom": "KNbO3",
+   "others_written": [
+    "WO3"
+   ],
+   "pool_size_i": 76,
+   "pool_size_ii": 75,
+   "flagged": {},
+   "pct_i_sum": 0.96,
+   "pct_i_mean": 0.96,
+   "logp_i_sum": -8.029882561415427,
+   "top5_i": [
+    [
+     "K2O",
+     -0.639
+    ],
+    [
+     "K2CO3",
+     -1.105
+    ],
+    [
+     "KNO3",
+     -7.251
+    ],
+    [
+     "KNbO3",
+     -8.03
+    ],
+    [
+     "K2W2O7",
+     -8.993
+    ]
+   ],
+   "pct_ii_sum": 0.9594594594594594,
+   "pct_ii_mean": 0.972972972972973,
+   "logp_ii_sum": -4.4573286573868245,
+   "top5_ii": [
+    [
+     "Nb2O5",
+     -0.708
+    ],
+    [
+     "K2CO3",
+     -0.776
+    ],
+    [
+     "K2O",
+     -3.776
+    ],
+    [
+     "KNbO3",
+     -4.457
+    ],
+    [
+     "K2WO4",
+     -5.265
+    ]
+   ],
+   "slot_alternative": {
+    "atom": "Nb2O5",
+    "d1024_count": 1022,
+    "logp_ii_sum": -0.7084139541257173,
+    "log_odds_ii_sum": -3.748914703261107
+   }
+  }
+ },
+ "controls": {
+  "BaLiBO3": {
+   "astral_set": [
+    "LiBO2",
+    "BaO"
+   ],
+   "per_precursor": {
+    "LiBO2": {
+     "pct_i_sum": 0.9519230769230769,
+     "pct_ii_sum": 0.9805825242718447,
+     "pct_i_mean": 0.9326923076923077,
+     "pct_ii_mean": 0.9805825242718447
+    },
+    "BaO": {
+     "pct_i_sum": 0.9903846153846154,
+     "pct_ii_sum": 0.9902912621359223,
+     "pct_i_mean": 0.9903846153846154,
+     "pct_ii_mean": 0.9902912621359223
+    }
+   },
+   "flagged": {},
+   "pct_i_sum": 0.9711538461538461,
+   "pct_ii_sum": 0.9854368932038835,
+   "pct_i_mean": 0.9615384615384616,
+   "pct_ii_mean": 0.9854368932038835
+  },
+  "SrLiBO3": {
+   "astral_set": [
+    "LiBO2",
+    "SrO"
+   ],
+   "per_precursor": {
+    "LiBO2": {
+     "pct_i_sum": 0.9714285714285714,
+     "pct_ii_sum": 0.9807692307692307,
+     "pct_i_mean": 0.9619047619047619,
+     "pct_ii_mean": 0.9807692307692307
+    },
+    "SrO": {
+     "pct_i_sum": 0.9904761904761905,
+     "pct_ii_sum": 0.9903846153846154,
+     "pct_i_mean": 0.9809523809523809,
+     "pct_ii_mean": 0.9903846153846154
+    }
+   },
+   "flagged": {},
+   "pct_i_sum": 0.980952380952381,
+   "pct_ii_sum": 0.9855769230769231,
+   "pct_i_mean": 0.9714285714285714,
+   "pct_ii_mean": 0.9855769230769231
+  },
+  "LiGeBO4": {
+   "astral_set": [
+    "LiBO2",
+    "GeO2"
+   ],
+   "per_precursor": {
+    "LiBO2": {
+     "pct_i_sum": 0.9857142857142858,
+     "pct_ii_sum": 1.0,
+     "pct_i_mean": 0.9857142857142858,
+     "pct_ii_mean": 1.0
+    },
+    "GeO2": {
+     "pct_i_sum": 0.9571428571428572,
+     "pct_ii_sum": 1.0,
+     "pct_i_mean": 0.9428571428571428,
+     "pct_ii_mean": 1.0
+    }
+   },
+   "flagged": {},
+   "pct_i_sum": 0.9714285714285715,
+   "pct_ii_sum": 1.0,
+   "pct_i_mean": 0.9642857142857143,
+   "pct_ii_mean": 1.0
+  },
+  "K3LiP2O7": {
+   "astral_set": [
+    "LiPO3",
+    "K3PO4"
+   ],
+   "per_precursor": {
+    "LiPO3": {
+     "pct_i_sum": 0.8907563025210085,
+     "pct_ii_sum": 0.9661016949152542,
+     "pct_i_mean": 0.8991596638655462,
+     "pct_ii_mean": 0.9576271186440678
+    },
+    "K3PO4": {
+     "pct_i_sum": 0.9747899159663865,
+     "pct_ii_sum": 0.9915254237288136,
+     "pct_i_mean": 0.9831932773109243,
+     "pct_ii_mean": 0.9915254237288136
+    }
+   },
+   "flagged": {},
+   "pct_i_sum": 0.9327731092436975,
+   "pct_ii_sum": 0.978813559322034,
+   "pct_i_mean": 0.9411764705882353,
+   "pct_ii_mean": 0.9745762711864407
+  },
+  "KLi(PO3)2": {
+   "astral_set": [
+    "KPO3",
+    "LiPO3"
+   ],
+   "per_precursor": {
+    "KPO3": {
+     "pct_i_sum": 0.9831932773109243,
+     "pct_ii_sum": 1.0,
+     "pct_i_mean": 0.9747899159663865,
+     "pct_ii_mean": 1.0
+    },
+    "LiPO3": {
+     "pct_i_sum": 0.907563025210084,
+     "pct_ii_sum": 1.0,
+     "pct_i_mean": 0.9159663865546218,
+     "pct_ii_mean": 1.0
+    }
+   },
+   "flagged": {},
+   "pct_i_sum": 0.9453781512605042,
+   "pct_ii_sum": 1.0,
+   "pct_i_mean": 0.9453781512605042,
+   "pct_ii_mean": 1.0
+  },
+  "LiNbGeO5": {
+   "astral_set": [
+    "GeO2",
+    "LiNbO3"
+   ],
+   "per_precursor": {
+    "GeO2": {
+     "pct_i_sum": 0.7164179104477612,
+     "pct_ii_sum": 1.0,
+     "pct_i_mean": 0.582089552238806,
+     "pct_ii_mean": 1.0
+    },
+    "LiNbO3": {
+     "pct_i_sum": 0.9402985074626866,
+     "pct_ii_sum": 0.9090909090909091,
+     "pct_i_mean": 0.9402985074626866,
+     "pct_ii_mean": 0.8939393939393939
+    }
+   },
+   "flagged": {},
+   "pct_i_sum": 0.8283582089552239,
+   "pct_ii_sum": 0.9545454545454546,
+   "pct_i_mean": 0.7611940298507462,
+   "pct_ii_mean": 0.946969696969697
+  },
+  "BaNaBO3": {
+   "astral_set": [
+    "BaO",
+    "NaBO2"
+   ],
+   "per_precursor": {
+    "BaO": {
+     "pct_i_sum": 0.9911504424778761,
+     "pct_ii_sum": 0.9910714285714286,
+     "pct_i_mean": 0.9911504424778761,
+     "pct_ii_mean": 0.9910714285714286
+    },
+    "NaBO2": {
+     "pct_i_sum": 0.9557522123893806,
+     "pct_ii_sum": 0.9821428571428571,
+     "pct_i_mean": 0.9203539823008849,
+     "pct_ii_mean": 0.9821428571428571
+    }
+   },
+   "flagged": {},
+   "pct_i_sum": 0.9734513274336283,
+   "pct_ii_sum": 0.9866071428571428,
+   "pct_i_mean": 0.9557522123893805,
+   "pct_ii_mean": 0.9866071428571428
+  },
+  "NaSrBO3": {
+   "astral_set": [
+    "NaBO2",
+    "SrO"
+   ],
+   "per_precursor": {
+    "NaBO2": {
+     "pct_i_sum": 0.9906542056074766,
+     "pct_ii_sum": 0.9811320754716981,
+     "pct_i_mean": 0.9813084112149533,
+     "pct_ii_mean": 0.9811320754716981
+    },
+    "SrO": {
+     "pct_i_sum": 0.9252336448598131,
+     "pct_ii_sum": 0.9905660377358491,
+     "pct_i_mean": 0.8504672897196262,
+     "pct_ii_mean": 0.9905660377358491
+    }
+   },
+   "flagged": {},
+   "pct_i_sum": 0.9579439252336448,
+   "pct_ii_sum": 0.9858490566037736,
+   "pct_i_mean": 0.9158878504672897,
+   "pct_ii_mean": 0.9858490566037736
+  },
+  "KTiPO5": {
+   "astral_set": [
+    "TiO2",
+    "KPO3"
+   ],
+   "per_precursor": {
+    "TiO2": {
+     "pct_i_sum": 0.9754098360655737,
+     "pct_ii_sum": 1.0,
+     "pct_i_mean": 0.9344262295081968,
+     "pct_ii_mean": 1.0
+    },
+    "KPO3": {
+     "pct_i_sum": 0.9836065573770492,
+     "pct_ii_sum": 0.9834710743801653,
+     "pct_i_mean": 0.9590163934426229,
+     "pct_ii_mean": 0.9834710743801653
+    }
+   },
+   "flagged": {},
+   "pct_i_sum": 0.9795081967213115,
+   "pct_ii_sum": 0.9917355371900827,
+   "pct_i_mean": 0.9467213114754098,
+   "pct_ii_mean": 0.9917355371900827
+  },
+  "KTa2PO8": {
+   "astral_set": [
+    "KPO3",
+    "Ta2O5"
+   ],
+   "per_precursor": {
+    "KPO3": {
+     "pct_i_sum": 0.9587628865979382,
+     "pct_ii_sum": 0.9791666666666666,
+     "pct_i_mean": 0.9381443298969072,
+     "pct_ii_mean": 0.9791666666666666
+    },
+    "Ta2O5": {
+     "pct_i_sum": 0.9484536082474226,
+     "pct_ii_sum": 1.0,
+     "pct_i_mean": 0.9484536082474226,
+     "pct_ii_mean": 1.0
+    }
+   },
+   "flagged": {},
+   "pct_i_sum": 0.9536082474226804,
+   "pct_ii_sum": 0.9895833333333333,
+   "pct_i_mean": 0.9432989690721649,
+   "pct_ii_mean": 0.9895833333333333
+  },
+  "Li3Y2(BO3)3": {
+   "astral_set": [
+    "LiBO2",
+    "Y2O3"
+   ],
+   "per_precursor": {
+    "LiBO2": {
+     "pct_i_sum": 0.9891304347826086,
+     "pct_ii_sum": 0.989010989010989,
+     "pct_i_mean": 0.9891304347826086,
+     "pct_ii_mean": 0.989010989010989
+    },
+    "Y2O3": {
+     "pct_i_sum": 0.9565217391304348,
+     "pct_ii_sum": 1.0,
+     "pct_i_mean": 0.967391304347826,
+     "pct_ii_mean": 1.0
+    }
+   },
+   "flagged": {},
+   "pct_i_sum": 0.9728260869565217,
+   "pct_ii_sum": 0.9945054945054945,
+   "pct_i_mean": 0.9782608695652173,
+   "pct_ii_mean": 0.9945054945054945
+  },
+  "Na2Al2B2O7": {
+   "astral_set": [
+    "Al2O3",
+    "NaBO2"
+   ],
+   "per_precursor": {
+    "Al2O3": {
+     "pct_i_sum": 0.98,
+     "pct_ii_sum": 1.0,
+     "pct_i_mean": 0.99,
+     "pct_ii_mean": 1.0
+    },
+    "NaBO2": {
+     "pct_i_sum": 0.97,
+     "pct_ii_sum": 0.98989898989899,
+     "pct_i_mean": 0.95,
+     "pct_ii_mean": 0.98989898989899
+    }
+   },
+   "flagged": {},
+   "pct_i_sum": 0.975,
+   "pct_ii_sum": 0.994949494949495,
+   "pct_i_mean": 0.97,
+   "pct_ii_mean": 0.994949494949495
+  },
+  "NaSiBO4": {
+   "astral_set": [
+    "NaBO2",
+    "SiO2"
+   ],
+   "per_precursor": {
+    "NaBO2": {
+     "pct_i_sum": 0.9523809523809523,
+     "pct_ii_sum": 0.9879518072289156,
+     "pct_i_mean": 0.9523809523809523,
+     "pct_ii_mean": 0.9879518072289156
+    },
+    "SiO2": {
+     "pct_i_sum": 0.8809523809523809,
+     "pct_ii_sum": 1.0,
+     "pct_i_mean": 0.8333333333333334,
+     "pct_ii_mean": 1.0
+    }
+   },
+   "flagged": {},
+   "pct_i_sum": 0.9166666666666666,
+   "pct_ii_sum": 0.9939759036144578,
+   "pct_i_mean": 0.8928571428571428,
+   "pct_ii_mean": 0.9939759036144578
+  },
+  "KTiNbO5": {
+   "astral_set": [
+    "TiO2",
+    "KNbO3"
+   ],
+   "per_precursor": {
+    "TiO2": {
+     "pct_i_sum": 0.9719626168224299,
+     "pct_ii_sum": 1.0,
+     "pct_i_mean": 0.9532710280373832,
+     "pct_ii_mean": 1.0
+    },
+    "KNbO3": {
+     "pct_i_sum": 0.9158878504672897,
+     "pct_ii_sum": 0.9433962264150944,
+     "pct_i_mean": 0.9065420560747663,
+     "pct_ii_mean": 0.9622641509433962
+    }
+   },
+   "flagged": {},
+   "pct_i_sum": 0.9439252336448598,
+   "pct_ii_sum": 0.9716981132075472,
+   "pct_i_mean": 0.9299065420560748,
+   "pct_ii_mean": 0.9811320754716981
+  },
+  "LiSi2BO6": {
+   "astral_set": [
+    "LiBO2",
+    "SiO2"
+   ],
+   "per_precursor": {
+    "LiBO2": {
+     "pct_i_sum": 0.978021978021978,
+     "pct_ii_sum": 1.0,
+     "pct_i_mean": 0.978021978021978,
+     "pct_ii_mean": 1.0
+    },
+    "SiO2": {
+     "pct_i_sum": 0.945054945054945,
+     "pct_ii_sum": 1.0,
+     "pct_i_mean": 0.9120879120879121,
+     "pct_ii_mean": 1.0
+    }
+   },
+   "flagged": {},
+   "pct_i_sum": 0.9615384615384615,
+   "pct_ii_sum": 1.0,
+   "pct_i_mean": 0.945054945054945,
+   "pct_ii_mean": 1.0
+  },
+  "LiNbWO6": {
+   "astral_set": [
+    "LiNbO3",
+    "WO3"
+   ],
+   "per_precursor": {
+    "LiNbO3": {
+     "pct_i_sum": 0.9552238805970149,
+     "pct_ii_sum": 0.8636363636363636,
+     "pct_i_mean": 0.9701492537313433,
+     "pct_ii_mean": 0.8939393939393939
+    },
+    "WO3": {
+     "pct_i_sum": 0.7164179104477612,
+     "pct_ii_sum": 1.0,
+     "pct_i_mean": 0.3283582089552239,
+     "pct_ii_mean": 1.0
+    }
+   },
+   "flagged": {},
+   "pct_i_sum": 0.835820895522388,
+   "pct_ii_sum": 0.9318181818181819,
+   "pct_i_mean": 0.6492537313432836,
+   "pct_ii_mean": 0.946969696969697
+  },
+  "LiZnBO3": {
+   "astral_set": [
+    "LiBO2",
+    "ZnO"
+   ],
+   "per_precursor": {
+    "LiBO2": {
+     "pct_i_sum": 0.9883720930232558,
+     "pct_ii_sum": 0.9882352941176471,
+     "pct_i_mean": 0.9883720930232558,
+     "pct_ii_mean": 0.9882352941176471
+    },
+    "ZnO": {
+     "pct_i_sum": 0.9651162790697675,
+     "pct_ii_sum": 1.0,
+     "pct_i_mean": 0.9302325581395349,
+     "pct_ii_mean": 1.0
+    }
+   },
+   "flagged": {},
+   "pct_i_sum": 0.9767441860465116,
+   "pct_ii_sum": 0.9941176470588236,
+   "pct_i_mean": 0.9593023255813953,
+   "pct_ii_mean": 0.9941176470588236
+  }
+ },
+ "boundary_assert_failures": 0,
+ "definitions": "prereg 25A; percentile = (#lower + 0.5 #ties)/(|P|-1), 1.0 = top"
+}
