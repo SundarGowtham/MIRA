@@ -1401,6 +1401,96 @@
    "q": "Q3",
    "date": "2026-12-07",
    "src": "docs/phases/PHASE24_RESULTS.md secondary arm [E]"
+  },
+  {
+   "id": "R_25reopen",
+   "type": "result",
+   "label": "Phase 25: analysis-only reopening of the frozen project (2026-12-13); no training",
+   "verdict": "finding",
+   "q": "Q8",
+   "date": "2026-12-13",
+   "src": "misc/PHASE25_INSTRUCTIONS.md; docs/phases/PHASE25_PREREG.md (Scope)",
+   "note": "User reopened MIRA after the 2026-12-07 freeze (finding 41) for analysis only: forward passes and sampling allowed, training of any kind not. Process record; carries no evidence edges."
+  },
+  {
+   "id": "C_assoc",
+   "type": "claim",
+   "label": "The missing atom is in the model but never joined to the target (association, not vocabulary)",
+   "role": "candidate",
+   "nov": 0.9,
+   "lab": -0.45,
+   "tag": "Known but unsaid",
+   "note": "Candidate claim added 2026-12-16 for Phase 25 (Q8). Finding 38 (23A) states it as 'association, not vocabulary' from sample counts; 25A/25B test it on log-probabilities."
+  },
+  {
+   "id": "M_tf",
+   "type": "method",
+   "label": "Teacher-forced log-probabilities (empty think, or the model's own trace)"
+  },
+  {
+   "id": "M_supply",
+   "type": "method",
+   "label": "Supply rules from the model's own vocabulary or periodic neighbors (25C)"
+  },
+  {
+   "id": "X_25A",
+   "type": "experiment",
+   "label": "25A hidden ranking of the missing atom (teacher-forced)",
+   "date": "2026-12-17",
+   "phase": "25",
+   "status": "planned",
+   "family": "analysis",
+   "hypothetical": {
+    "strength": 0.5,
+    "claims": {
+     "C_assoc": 1
+    }
+   },
+   "note": "Prereg docs/phases/PHASE25_PREREG.md. Forward passes only. Not run until the user has seen the prereg commit hash."
+  },
+  {
+   "id": "X_25B",
+   "type": "experiment",
+   "label": "25B said, not answered: KPO3 in KNiPO4 traces vs answer slot",
+   "date": "2026-12-17",
+   "phase": "25",
+   "status": "planned",
+   "family": "analysis",
+   "hypothetical": {
+    "strength": 0.4,
+    "claims": {
+     "C_assoc": 1
+    }
+   },
+   "note": "Prereg docs/phases/PHASE25_PREREG.md. Forward passes on Base's own d1024 traces (141 mention, 141 matched controls). Not run until the user has seen the prereg commit hash."
+  },
+  {
+   "id": "X_25C",
+   "type": "experiment",
+   "label": "25C supply rules: own vocabulary (e) and periodic neighbors (f)",
+   "date": "2026-12-18",
+   "phase": "25",
+   "status": "planned",
+   "family": "generate",
+   "hypothetical": {
+    "strength": 0.5,
+    "claims": {
+     "C_atoms": 1,
+     "C_assoc": 1,
+     "C_outside": -1
+    }
+   },
+   "note": "Not a rerun of 23B: adds two new supply pools, reuses 23B's stored generation 0 read-only, does not rerun arm (c) (compared to its stored 8/18, validity 0.331). Same data as X_ops (D_ASTRAL, D_MP); new method M_supply. C_outside -1: if the model's own vocabulary supplies the atom as well as the database, the supply need not come from outside the model, only the join does."
+  },
+  {
+   "id": "X_25reopen",
+   "type": "experiment",
+   "label": "Decision: reopen MIRA for analysis only (no training)",
+   "date": "2026-12-13",
+   "phase": "25",
+   "status": "done",
+   "family": "decision",
+   "note": "User decision relayed 2026-12-16, effective 2026-12-13. Not an experiment on data; it exists so the finding R_25reopen has a source node. Uses no data or method."
   }
  ],
  "edges": [
@@ -2992,6 +3082,86 @@
    "type": "supports",
    "w": 0.1,
    "note": "[E] judges' apparent wins over the rules come from preferring higher T (the temperature hack), not precursor chemistry"
+  },
+  {
+   "s": "X_25A",
+   "t": "Q8",
+   "type": "asks"
+  },
+  {
+   "s": "X_25B",
+   "t": "Q8",
+   "type": "asks"
+  },
+  {
+   "s": "X_25C",
+   "t": "Q8",
+   "type": "asks"
+  },
+  {
+   "s": "X_25A",
+   "t": "D_ASTRAL",
+   "type": "uses"
+  },
+  {
+   "s": "X_25A",
+   "t": "D_MP",
+   "type": "uses"
+  },
+  {
+   "s": "X_25A",
+   "t": "D_INT",
+   "type": "uses"
+  },
+  {
+   "s": "X_25A",
+   "t": "M_tf",
+   "type": "uses"
+  },
+  {
+   "s": "X_25B",
+   "t": "D_INT",
+   "type": "uses"
+  },
+  {
+   "s": "X_25B",
+   "t": "M_tf",
+   "type": "uses"
+  },
+  {
+   "s": "X_25C",
+   "t": "D_ASTRAL",
+   "type": "uses"
+  },
+  {
+   "s": "X_25C",
+   "t": "D_MP",
+   "type": "uses"
+  },
+  {
+   "s": "X_25C",
+   "t": "M_search",
+   "type": "uses"
+  },
+  {
+   "s": "X_25C",
+   "t": "M_dbatom",
+   "type": "uses"
+  },
+  {
+   "s": "X_25C",
+   "t": "M_supply",
+   "type": "uses"
+  },
+  {
+   "s": "X_25reopen",
+   "t": "Q8",
+   "type": "asks"
+  },
+  {
+   "s": "X_25reopen",
+   "t": "R_25reopen",
+   "type": "yields"
   }
  ]
 }

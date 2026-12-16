@@ -10,6 +10,7 @@
   "C_reweight": 0.664,
   "C_nojudge": 0.618,
   "C_data_limit": 0.571,
+  "C_assoc": 0.5,
   "C_new": 0.385,
   "C_better": 0.249,
   "C_bottleneck": 0.135,
@@ -701,6 +702,44 @@
     "scale": 2.37,
     "verdicts": [],
     "class": "circle (predicted)"
+   },
+   {
+    "x": "X_25reopen",
+    "label": "Decision: reopen MIRA for analysis only (no training)",
+    "date": "2026-12-13",
+    "status": "done",
+    "scale": 0.0,
+    "verdicts": [
+     "finding"
+    ],
+    "class": "tight"
+   },
+   {
+    "x": "X_25A",
+    "label": "25A hidden ranking of the missing atom (teacher-forced)",
+    "date": "2026-12-17",
+    "status": "planned",
+    "scale": 2.37,
+    "verdicts": [],
+    "class": "tight? (predicted)"
+   },
+   {
+    "x": "X_25B",
+    "label": "25B said, not answered: KPO3 in KNiPO4 traces vs answer slot",
+    "date": "2026-12-17",
+    "status": "planned",
+    "scale": 1.11,
+    "verdicts": [],
+    "class": "tight? (predicted)"
+   },
+   {
+    "x": "X_25C",
+    "label": "25C supply rules: own vocabulary (e) and periodic neighbors (f)",
+    "date": "2026-12-18",
+    "status": "planned",
+    "scale": 2.37,
+    "verdicts": [],
+    "class": "tight? (predicted)"
    }
   ]
  },
@@ -830,31 +869,31 @@
    ],
    "Q3": [
     [
-     "R_F34c",
-     "Q3",
-     "X_p17"
-    ],
-    [
-     "X_22B",
-     "R_22B",
-     "Q3"
-    ],
-    [
-     "R_F23",
-     "Q3",
-     "X_p13"
-    ],
-    [
-     "X_p15a",
      "R_F27",
+     "Q3",
+     "X_p15a"
+    ],
+    [
+     "X_p13",
+     "R_F23",
      "Q3"
+    ],
+    [
+     "Q3",
+     "X_p17",
+     "R_F34c"
+    ],
+    [
+     "Q3",
+     "X_22B",
+     "R_22B"
     ]
    ]
   },
-  "betti0": 1,
-  "betti1_cycle_rank": 143,
-  "n_nodes": 155,
-  "n_edges": 297
+  "betti0": 2,
+  "betti1_cycle_rank": 152,
+  "n_nodes": 163,
+  "n_edges": 313
  },
  "swings": [
   {
@@ -865,6 +904,33 @@
    "swing_headline": 0.189,
    "root_if_pass": 0.063,
    "root_if_fail": 0.098
+  },
+  {
+   "x": "X_25C",
+   "label": "25C supply rules: own vocabulary (e) and periodic neighbors (f)",
+   "effective_strength": 0.208,
+   "swing_all_claims": 0.311,
+   "swing_headline": 0.039,
+   "root_if_pass": 0.085,
+   "root_if_fail": 0.087
+  },
+  {
+   "x": "X_25B",
+   "label": "25B said, not answered: KPO3 in KNiPO4 traces vs answer slot",
+   "effective_strength": 0.26,
+   "swing_all_claims": 0.254,
+   "swing_headline": 0.0,
+   "root_if_pass": 0.086,
+   "root_if_fail": 0.086
+  },
+  {
+   "x": "X_25A",
+   "label": "25A hidden ranking of the missing atom (teacher-forced)",
+   "effective_strength": 0.247,
+   "swing_all_claims": 0.242,
+   "swing_headline": 0.0,
+   "root_if_pass": 0.086,
+   "root_if_fail": 0.086
   },
   {
    "x": "X_xfer",
@@ -1263,6 +1329,24 @@
     "C_data_limit": 0.571
    },
    "headline_movement": 0.139
+  },
+  {
+   "date": "2026-12-13",
+   "experiments": [
+    "X_25reopen"
+   ],
+   "credence": {
+    "C_root": 0.086,
+    "C_new": 0.385,
+    "C_reweight": 0.664,
+    "C_outside": 0.82,
+    "C_better": 0.249,
+    "C_bottleneck": 0.135,
+    "C_nojudge": 0.618,
+    "C_learned_vs_hand": 0.115,
+    "C_data_limit": 0.571
+   },
+   "headline_movement": 0.0
   }
  ],
  "tensions": {
