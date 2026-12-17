@@ -74,7 +74,9 @@ Evidence against: Phase 18: 18A-1, 18B-1, 18C-1 fail [PHASE18_RESULTS.md] (w=0.1
 Caveats (bugs touching this evidence): Every SFT before Phase 20 truncated (2026-11-16)
 
 ### - The missing atom is in the model but never joined to the target (association, not vocabulary)
-Credence 0.50 (contested).
+Credence 0.62 (contested).
+Evidence for: Missing atom ranks at median percentile 0.981 [0.972, 0.983] of its element-filtered pool, n=17 (P-25A-1 holds) [PHASE25_RESULTS.md P-25A-1; results/phase25/p25a.json] (w=0.25); Missing atom vs slot alternative: median log-odds -6.88 nats, negative for 17/17 [PHASE25_RESULTS.md 25A measurements; results/phase25/p25a.json] (w=0.10)
+Evidence against: Mentioning KPO3 in reasoning raises its answer-slot log-prob +0.66 nats [-1.00, +2.41] (bar 1); below written K source in 138/138 (P-25B-1 fails) [PHASE25_RESULTS.md P-25B-1; results/phase25/p25b.json] (w=0.10)
 
 ### - M1 (missing piece: absent, unjoined or unsaid; what supply closes it) is the paper's highest-priority central question
 Credence 0.50 (contested).

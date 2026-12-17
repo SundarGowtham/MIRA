@@ -1,5 +1,6 @@
 # Phase 25P candidates (spec table, verbatim). Not rater-facing: contains keys.
 # Neutral IDs from random.Random(2512).shuffle over table order; counts from results/priority/openalex_counts.json (fetched 2026-12-16T21:11:33.302808+00:00).
+# Crowding replaced by v2 (on-point-weighted), results/priority/onpoint_crowding.json (2026-12-16T23:55:54.906287+00:00).
 - key: M1
   id: X12
   question: When a trained scientific generator never writes a better recipe, is the missing piece absent
@@ -16,13 +17,19 @@
     n_2024_26: 253
     distinct_last_author_institutions_top50: 41
     rejected: false
+    on_point: 4/50
+    adjusted_2024_26: 20.240000000000002
   - query: '"hidden knowledge" "synthesis"'
     n_2021_23: 3
     n_2024_26: 8
     distinct_last_author_institutions_top50: 10
     rejected: false
-  crowding: 253
+    on_point: 1/11
+    adjusted_2024_26: 0.7272727272727273
+  crowding: 20.24
   growth: 18.071
+  crowding_v1_raw: 253
+  crowding_definition: 'v2: n_2024_26 x on-point share of top-50 hits (higher of two queries)'
 - key: Q0
   id: X10
   question: Can a model of synthesis innovate, writing recipes that are both new and better in the lab?
@@ -34,13 +41,19 @@
     n_2024_26: 6
     distinct_last_author_institutions_top50: 8
     rejected: false
+    on_point: 2/6
+    adjusted_2024_26: 2.0
   - query: '"synthesis recipes" "novel"'
     n_2021_23: 10
     n_2024_26: 10
     distinct_last_author_institutions_top50: 18
     rejected: false
-  crowding: 10
+    on_point: 6/20
+    adjusted_2024_26: 3.0
+  crowding: 3.0
   growth: 1.0
+  crowding_v1_raw: 10
+  crowding_definition: 'v2: n_2024_26 x on-point share of top-50 hits (higher of two queries)'
 - key: Q2
   id: X06
   question: 'Where can new recipes come from: training, search or outside data?'
@@ -52,13 +65,19 @@
     n_2024_26: 4
     distinct_last_author_institutions_top50: 3
     rejected: false
+    on_point: 0/4
+    adjusted_2024_26: 0.0
   - query: '"synthesis planning" "inorganic"'
     n_2021_23: 4
     n_2024_26: 12
     distinct_last_author_institutions_top50: 16
     rejected: false
-  crowding: 12
+    on_point: 4/16
+    adjusted_2024_26: 3.0
+  crowding: 3.0
   growth: 3.0
+  crowding_v1_raw: 12
+  crowding_definition: 'v2: n_2024_26 x on-point share of top-50 hits (higher of two queries)'
 - key: Q3
   id: X18
   question: Does any judge (model, rule, physics) agree with the lab on which recipe is better?
@@ -73,13 +92,19 @@
     n_2024_26: 2
     distinct_last_author_institutions_top50: 4
     rejected: false
+    on_point: 1/3
+    adjusted_2024_26: 0.6666666666666666
   - query: '"LLM-as-a-judge" "synthesis"'
     n_2021_23: 0
     n_2024_26: 106
     distinct_last_author_institutions_top50: 37
     rejected: false
-  crowding: 106
+    on_point: 1/50
+    adjusted_2024_26: 2.12
+  crowding: 2.12
   growth: 106.0
+  crowding_v1_raw: 106
+  crowding_definition: 'v2: n_2024_26 x on-point share of top-50 hits (higher of two queries)'
 - key: Q8
   id: X13
   question: Where do new precursors (atoms) come from?
@@ -92,13 +117,19 @@
     n_2024_26: 2
     distinct_last_author_institutions_top50: 2
     rejected: false
+    on_point: 0/2
+    adjusted_2024_26: 0.0
   - query: '"precursor recommendation" "solid-state"'
     n_2021_23: 1
     n_2024_26: 1
     distinct_last_author_institutions_top50: 3
     rejected: false
-  crowding: 2
+    on_point: 1/2
+    adjusted_2024_26: 0.5
+  crowding: 0.5
   growth: 2.0
+  crowding_v1_raw: 2
+  crowding_definition: 'v2: n_2024_26 x on-point share of top-50 hits (higher of two queries)'
 - key: C1
   id: X08
   question: Does RL expand a model's capability boundary or only sharpen it?
@@ -110,13 +141,19 @@
     n_2024_26: 87
     distinct_last_author_institutions_top50: 42
     rejected: false
+    on_point: 29/50
+    adjusted_2024_26: 50.459999999999994
   - query: '"reasoning boundary" "reinforcement learning"'
     n_2021_23: 0
     n_2024_26: 27
     distinct_last_author_institutions_top50: 17
     rejected: false
-  crowding: 87
+    on_point: 14/27
+    adjusted_2024_26: 14.0
+  crowding: 50.46
   growth: 87.0
+  crowding_v1_raw: 87
+  crowding_definition: 'v2: n_2024_26 x on-point share of top-50 hits (higher of two queries)'
 - key: C2
   id: X07
   question: 'Where does genuine novelty come from in scientific generators: selection or variation?'
@@ -129,13 +166,19 @@
     n_2024_26: 2
     distinct_last_author_institutions_top50: 0
     rejected: false
+    on_point: 0/2
+    adjusted_2024_26: 0.0
   - query: '"novelty" "reinforcement learning" "language models"'
     n_2021_23: 8
     n_2024_26: 94
     distinct_last_author_institutions_top50: 41
     rejected: false
-  crowding: 94
+    on_point: 3/50
+    adjusted_2024_26: 5.64
+  crowding: 5.64
   growth: 11.75
+  crowding_v1_raw: 94
+  crowding_definition: 'v2: n_2024_26 x on-point share of top-50 hits (higher of two queries)'
 - key: C3
   id: X09
   question: Do scientific generators hold knowledge they do not express?
@@ -148,13 +191,19 @@
     n_2024_26: 30
     distinct_last_author_institutions_top50: 30
     rejected: false
+    on_point: 11/34
+    adjusted_2024_26: 9.705882352941178
   - query: '"latent knowledge" "language models"'
     n_2021_23: 26
     n_2024_26: 149
     distinct_last_author_institutions_top50: 43
     rejected: false
-  crowding: 149
+    on_point: 25/50
+    adjusted_2024_26: 74.5
+  crowding: 74.5
   growth: 5.731
+  crowding_v1_raw: 149
+  crowding_definition: 'v2: n_2024_26 x on-point share of top-50 hits (higher of two queries)'
 - key: C4
   id: X05
   question: Can a generator write synthesis routes that a robot lab proved better than the textbook?
@@ -167,13 +216,19 @@
     n_2024_26: 14
     distinct_last_author_institutions_top50: 13
     rejected: false
+    on_point: 2/16
+    adjusted_2024_26: 1.75
   - query: '"precursor selection" "solid-state"'
     n_2021_23: 3
     n_2024_26: 24
     distinct_last_author_institutions_top50: 26
     rejected: false
-  crowding: 24
+    on_point: 2/27
+    adjusted_2024_26: 1.7777777777777777
+  crowding: 1.78
   growth: 8.0
+  crowding_v1_raw: 24
+  crowding_definition: 'v2: n_2024_26 x on-point share of top-50 hits (higher of two queries)'
 - key: C5
   id: X02
   question: Can any judge recognize a better experiment before it is run?
@@ -185,13 +240,19 @@
     n_2024_26: 3
     distinct_last_author_institutions_top50: 1
     rejected: false
+    on_point: 1/3
+    adjusted_2024_26: 1.0
   - query: '"LLM-as-a-judge" "materials"'
     n_2021_23: 0
     n_2024_26: 91
     distinct_last_author_institutions_top50: 37
     rejected: false
-  crowding: 91
+    on_point: 0/50
+    adjusted_2024_26: 0.0
+  crowding: 1.0
   growth: 91.0
+  crowding_v1_raw: 91
+  crowding_definition: 'v2: n_2024_26 x on-point share of top-50 hits (higher of two queries)'
 - key: C6
   id: X15
   question: Does training on the literature trap models in conventional practice, and how do they escape?
@@ -204,13 +265,19 @@
     n_2024_26: 13
     distinct_last_author_institutions_top50: 17
     rejected: false
+    on_point: 0/16
+    adjusted_2024_26: 0.0
   - query: '"literature bias" "materials"'
     n_2021_23: 1
     n_2024_26: 1
     distinct_last_author_institutions_top50: 1
     rejected: false
-  crowding: 13
+    on_point: 0/2
+    adjusted_2024_26: 0.0
+  crowding: 0.0
   growth: 4.333
+  crowding_v1_raw: 13
+  crowding_definition: 'v2: n_2024_26 x on-point share of top-50 hits (higher of two queries)'
 - key: C7
   id: X17
   question: How should innovation in a generative model be defined and measured (new × better)?
@@ -222,13 +289,19 @@
     n_2024_26: 12
     distinct_last_author_institutions_top50: 14
     rejected: false
+    on_point: 6/14
+    adjusted_2024_26: 5.142857142857142
   - query: '"measuring innovation" "generative"'
     n_2021_23: 0
     n_2024_26: 1
     distinct_last_author_institutions_top50: 0
     rejected: false
-  crowding: 12
+    on_point: 0/1
+    adjusted_2024_26: 0.0
+  crowding: 5.14
   growth: 6.0
+  crowding_v1_raw: 12
+  crowding_definition: 'v2: n_2024_26 x on-point share of top-50 hits (higher of two queries)'
 - key: C8
   id: X01
   question: Can a learned world model of solid-state reactions serve as the judge?
@@ -240,13 +313,19 @@
     n_2024_26: 25
     distinct_last_author_institutions_top50: 27
     rejected: false
+    on_point: 1/34
+    adjusted_2024_26: 0.7352941176470588
   - query: '"world model" "materials synthesis"'
     n_2021_23: 0
     n_2024_26: 0
     distinct_last_author_institutions_top50: 0
     rejected: false
-  crowding: 25
+    on_point: null
+    adjusted_2024_26: 0.0
+  crowding: 0.74
   growth: 2.778
+  crowding_v1_raw: 25
+  crowding_definition: 'v2: n_2024_26 x on-point share of top-50 hits (higher of two queries)'
 - key: C9
   id: X03
   question: Has science slowed, and can machines change how questions are asked?
@@ -258,13 +337,19 @@
     n_2024_26: 9
     distinct_last_author_institutions_top50: 16
     rejected: false
+    on_point: 9/18
+    adjusted_2024_26: 4.5
   - query: '"scientific progress" "slowing"'
     n_2021_23: 77
     n_2024_26: 133
     distinct_last_author_institutions_top50: 47
     rejected: false
-  crowding: 133
+    on_point: 6/50
+    adjusted_2024_26: 15.959999999999999
+  crowding: 15.96
   growth: 1.727
+  crowding_v1_raw: 133
+  crowding_definition: 'v2: n_2024_26 x on-point share of top-50 hits (higher of two queries)'
 - key: C10
   id: X14
   question: Can literature-based discovery find new materials or routes?
@@ -276,13 +361,19 @@
     n_2024_26: 21
     distinct_last_author_institutions_top50: 8
     rejected: false
+    on_point: 3/21
+    adjusted_2024_26: 3.0
   - query: '"word embeddings" "materials science"'
     n_2021_23: 10
     n_2024_26: 13
     distinct_last_author_institutions_top50: 22
     rejected: false
-  crowding: 21
+    on_point: 7/23
+    adjusted_2024_26: 3.956521739130435
+  crowding: 3.96
   growth: 21.0
+  crowding_v1_raw: 21
+  crowding_definition: 'v2: n_2024_26 x on-point share of top-50 hits (higher of two queries)'
 - key: C11
   id: X16
   question: Do models leave their own A–B–C links unjoined (Swanson inside the weights)?
@@ -294,13 +385,19 @@
     n_2024_26: 91
     distinct_last_author_institutions_top50: 26
     rejected: false
+    on_point: 12/50
+    adjusted_2024_26: 21.84
   - query: '"latent multi-hop reasoning"'
     n_2021_23: 0
     n_2024_26: 8
     distinct_last_author_institutions_top50: 11
     rejected: false
-  crowding: 91
+    on_point: 6/8
+    adjusted_2024_26: 6.0
+  crowding: 21.84
   growth: 45.5
+  crowding_v1_raw: 91
+  crowding_definition: 'v2: n_2024_26 x on-point share of top-50 hits (higher of two queries)'
 - key: C12
   id: X04
   question: What happens to items a model mentions in its reasoning but drops from its answer?
@@ -313,13 +410,19 @@
     n_2024_26: 451
     distinct_last_author_institutions_top50: 33
     rejected: false
+    on_point: 0/50
+    adjusted_2024_26: 0.0
   - query: '"unfaithful" "chain-of-thought"'
     n_2021_23: 3
     n_2024_26: 107
     distinct_last_author_institutions_top50: 30
     rejected: false
-  crowding: 451
+    on_point: 2/50
+    adjusted_2024_26: 4.28
+  crowding: 4.28
   growth: 28.188
+  crowding_v1_raw: 451
+  crowding_definition: 'v2: n_2024_26 x on-point share of top-50 hits (higher of two queries)'
 - key: C13
   id: X11
   question: Can a computable map of a project's argument steer research?
@@ -331,10 +434,16 @@
     n_2024_26: 47
     distinct_last_author_institutions_top50: 41
     rejected: false
+    on_point: 0/50
+    adjusted_2024_26: 0.0
   - query: '"hypothesis generation" "knowledge graph"'
     n_2021_23: 20
     n_2024_26: 195
     distinct_last_author_institutions_top50: 45
     rejected: false
-  crowding: 195
+    on_point: 0/50
+    adjusted_2024_26: 0.0
+  crowding: 0.0
   growth: 9.75
+  crowding_v1_raw: 195
+  crowding_definition: 'v2: n_2024_26 x on-point share of top-50 hits (higher of two queries)'

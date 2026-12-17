@@ -8,9 +8,9 @@
   "C_cap": 0.674,
   "C_sig": 0.668,
   "C_reweight": 0.664,
+  "C_assoc": 0.622,
   "C_nojudge": 0.618,
   "C_data_limit": 0.571,
-  "C_assoc": 0.5,
   "C_M1central": 0.5,
   "C_new": 0.385,
   "C_better": 0.249,
@@ -718,28 +718,36 @@
    {
     "x": "X_25A",
     "label": "25A hidden ranking of the missing atom (teacher-forced)",
-    "date": "2026-12-17",
-    "status": "planned",
+    "date": "2026-12-16",
+    "status": "done",
     "scale": 2.37,
-    "verdicts": [],
-    "class": "tight? (predicted)"
+    "verdicts": [
+     "pass",
+     "pass",
+     "finding"
+    ],
+    "class": "tight"
    },
    {
     "x": "X_25B",
     "label": "25B said, not answered: KPO3 in KNiPO4 traces vs answer slot",
-    "date": "2026-12-17",
-    "status": "planned",
+    "date": "2026-12-16",
+    "status": "done",
     "scale": 1.11,
-    "verdicts": [],
-    "class": "tight? (predicted)"
+    "verdicts": [
+     "fail"
+    ],
+    "class": "tight"
    },
    {
     "x": "X_25C",
     "label": "25C supply rules: own vocabulary (e) and periodic neighbors (f)",
     "date": "2026-12-18",
-    "status": "planned",
+    "status": "running",
     "scale": 2.37,
-    "verdicts": [],
+    "verdicts": [
+     "pass"
+    ],
     "class": "tight? (predicted)"
    }
   ],
@@ -881,31 +889,31 @@
    ],
    "Q3": [
     [
-     "X_p17",
-     "R_F34c",
-     "Q3"
-    ],
-    [
      "R_22B",
      "Q3",
      "X_22B"
     ],
     [
+     "R_F23",
      "Q3",
-     "X_p13",
-     "R_F23"
+     "X_p13"
     ],
     [
-     "Q3",
+     "X_p17",
+     "R_F34c",
+     "Q3"
+    ],
+    [
      "X_p15a",
-     "R_F27"
+     "R_F27",
+     "Q3"
     ]
    ]
   },
-  "betti0": 4,
-  "betti1_cycle_rank": 152,
-  "n_nodes": 168,
-  "n_edges": 316
+  "betti0": 3,
+  "betti1_cycle_rank": 154,
+  "n_nodes": 173,
+  "n_edges": 324
  },
  "swings": [
   {
@@ -921,28 +929,10 @@
    "x": "X_25C",
    "label": "25C supply rules: own vocabulary (e) and periodic neighbors (f)",
    "effective_strength": 0.208,
-   "swing_all_claims": 0.311,
+   "swing_all_claims": 0.3,
    "swing_headline": 0.039,
    "root_if_pass": 0.085,
    "root_if_fail": 0.087
-  },
-  {
-   "x": "X_25B",
-   "label": "25B said, not answered: KPO3 in KNiPO4 traces vs answer slot",
-   "effective_strength": 0.26,
-   "swing_all_claims": 0.254,
-   "swing_headline": 0.0,
-   "root_if_pass": 0.086,
-   "root_if_fail": 0.086
-  },
-  {
-   "x": "X_25A",
-   "label": "25A hidden ranking of the missing atom (teacher-forced)",
-   "effective_strength": 0.247,
-   "swing_all_claims": 0.242,
-   "swing_headline": 0.0,
-   "root_if_pass": 0.086,
-   "root_if_fail": 0.086
   },
   {
    "x": "X_xfer",
@@ -1355,6 +1345,25 @@
    "date": "2026-12-13",
    "experiments": [
     "X_25reopen"
+   ],
+   "credence": {
+    "C_root": 0.086,
+    "C_new": 0.385,
+    "C_reweight": 0.664,
+    "C_outside": 0.82,
+    "C_better": 0.249,
+    "C_bottleneck": 0.135,
+    "C_nojudge": 0.618,
+    "C_learned_vs_hand": 0.115,
+    "C_data_limit": 0.571
+   },
+   "headline_movement": 0.0
+  },
+  {
+   "date": "2026-12-16",
+   "experiments": [
+    "X_25A",
+    "X_25B"
    ],
    "credence": {
     "C_root": 0.086,

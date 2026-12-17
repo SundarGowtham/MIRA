@@ -1,0 +1,558 @@
+{
+ "made_utc": "2026-12-16T23:55:54.906287+00:00",
+ "labeler": "z-ai/glm-5.3:free",
+ "check_labeler": "gemini-3.8-flash",
+ "definition": "crowding_v2 = max over the candidate's two queries of n_2024_26 x on-point share (share over the labeled top-50 relevance hits, 2021-2026 filter as the counts)",
+ "per_candidate": {
+  "M1": {
+   "id": "X12",
+   "crowding_v2": 20.24,
+   "from_query": "\"precursor\" \"language model\"",
+   "crowding_v1_raw": 253
+  },
+  "Q0": {
+   "id": "X10",
+   "crowding_v2": 3.0,
+   "from_query": "\"synthesis recipes\" \"novel\"",
+   "crowding_v1_raw": 10
+  },
+  "Q2": {
+   "id": "X06",
+   "crowding_v2": 3.0,
+   "from_query": "\"synthesis planning\" \"inorganic\"",
+   "crowding_v1_raw": 12
+  },
+  "Q3": {
+   "id": "X18",
+   "crowding_v2": 2.12,
+   "from_query": "\"LLM-as-a-judge\" \"synthesis\"",
+   "crowding_v1_raw": 106
+  },
+  "Q8": {
+   "id": "X13",
+   "crowding_v2": 0.5,
+   "from_query": "\"precursor recommendation\" \"solid-state\"",
+   "crowding_v1_raw": 2
+  },
+  "C1": {
+   "id": "X08",
+   "crowding_v2": 50.46,
+   "from_query": "\"verifiable rewards\" \"pass@k\"",
+   "crowding_v1_raw": 87
+  },
+  "C2": {
+   "id": "X07",
+   "crowding_v2": 5.64,
+   "from_query": "\"novelty\" \"reinforcement learning\" \"language models\"",
+   "crowding_v1_raw": 94
+  },
+  "C3": {
+   "id": "X09",
+   "crowding_v2": 74.5,
+   "from_query": "\"latent knowledge\" \"language models\"",
+   "crowding_v1_raw": 149
+  },
+  "C4": {
+   "id": "X05",
+   "crowding_v2": 1.78,
+   "from_query": "\"precursor selection\" \"solid-state\"",
+   "crowding_v1_raw": 24
+  },
+  "C5": {
+   "id": "X02",
+   "crowding_v2": 1.0,
+   "from_query": "\"synthesis recipes\" \"phase purity\"",
+   "crowding_v1_raw": 91
+  },
+  "C6": {
+   "id": "X15",
+   "crowding_v2": 0.0,
+   "from_query": "\"anthropogenic biases\"",
+   "crowding_v1_raw": 13
+  },
+  "C7": {
+   "id": "X17",
+   "crowding_v2": 5.14,
+   "from_query": "\"novelty\" \"generative models\" \"materials discovery\"",
+   "crowding_v1_raw": 12
+  },
+  "C8": {
+   "id": "X01",
+   "crowding_v2": 0.74,
+   "from_query": "\"solid-state synthesis\" \"reaction pathway\"",
+   "crowding_v1_raw": 25
+  },
+  "C9": {
+   "id": "X03",
+   "crowding_v2": 15.96,
+   "from_query": "\"scientific progress\" \"slowing\"",
+   "crowding_v1_raw": 133
+  },
+  "C10": {
+   "id": "X14",
+   "crowding_v2": 3.96,
+   "from_query": "\"word embeddings\" \"materials science\"",
+   "crowding_v1_raw": 21
+  },
+  "C11": {
+   "id": "X16",
+   "crowding_v2": 21.84,
+   "from_query": "\"two-hop\" \"language models\"",
+   "crowding_v1_raw": 91
+  },
+  "C12": {
+   "id": "X04",
+   "crowding_v2": 4.28,
+   "from_query": "\"unfaithful\" \"chain-of-thought\"",
+   "crowding_v1_raw": 451
+  },
+  "C13": {
+   "id": "X11",
+   "crowding_v2": 0.0,
+   "from_query": "\"argument mapping\" \"research\"",
+   "crowding_v1_raw": 195
+  }
+ },
+ "per_query": {
+  "M1|\"precursor\" \"language model\"": {
+   "candidate": "M1",
+   "query": "\"precursor\" \"language model\"",
+   "n_2021_23": 14,
+   "n_2024_26": 253,
+   "n_hits": 50,
+   "n_labeled": 50,
+   "n_on_point": 4,
+   "on_point_share": 0.08,
+   "adjusted_2024_26": 20.240000000000002,
+   "n_without_abstract": 6
+  },
+  "M1|\"hidden knowledge\" \"synthesis\"": {
+   "candidate": "M1",
+   "query": "\"hidden knowledge\" \"synthesis\"",
+   "n_2021_23": 3,
+   "n_2024_26": 8,
+   "n_hits": 11,
+   "n_labeled": 11,
+   "n_on_point": 1,
+   "on_point_share": 0.09090909090909091,
+   "adjusted_2024_26": 0.7272727272727273,
+   "n_without_abstract": 1
+  },
+  "Q0|\"inorganic synthesis\" \"language model\"": {
+   "candidate": "Q0",
+   "query": "\"inorganic synthesis\" \"language model\"",
+   "n_2021_23": 0,
+   "n_2024_26": 6,
+   "n_hits": 6,
+   "n_labeled": 6,
+   "n_on_point": 2,
+   "on_point_share": 0.3333333333333333,
+   "adjusted_2024_26": 2.0,
+   "n_without_abstract": 2
+  },
+  "Q0|\"synthesis recipes\" \"novel\"": {
+   "candidate": "Q0",
+   "query": "\"synthesis recipes\" \"novel\"",
+   "n_2021_23": 10,
+   "n_2024_26": 10,
+   "n_hits": 20,
+   "n_labeled": 20,
+   "n_on_point": 6,
+   "on_point_share": 0.3,
+   "adjusted_2024_26": 3.0,
+   "n_without_abstract": 2
+  },
+  "Q2|\"novel synthesis routes\" \"machine learning\"": {
+   "candidate": "Q2",
+   "query": "\"novel synthesis routes\" \"machine learning\"",
+   "n_2021_23": 0,
+   "n_2024_26": 4,
+   "n_hits": 4,
+   "n_labeled": 4,
+   "n_on_point": 0,
+   "on_point_share": 0.0,
+   "adjusted_2024_26": 0.0,
+   "n_without_abstract": 0
+  },
+  "Q2|\"synthesis planning\" \"inorganic\"": {
+   "candidate": "Q2",
+   "query": "\"synthesis planning\" \"inorganic\"",
+   "n_2021_23": 4,
+   "n_2024_26": 12,
+   "n_hits": 16,
+   "n_labeled": 16,
+   "n_on_point": 4,
+   "on_point_share": 0.25,
+   "adjusted_2024_26": 3.0,
+   "n_without_abstract": 1
+  },
+  "Q3|\"synthesis\" \"phase purity\" \"pairwise\"": {
+   "candidate": "Q3",
+   "query": "\"synthesis\" \"phase purity\" \"pairwise\"",
+   "n_2021_23": 1,
+   "n_2024_26": 2,
+   "n_hits": 3,
+   "n_labeled": 3,
+   "n_on_point": 1,
+   "on_point_share": 0.3333333333333333,
+   "adjusted_2024_26": 0.6666666666666666,
+   "n_without_abstract": 0
+  },
+  "Q3|\"LLM-as-a-judge\" \"synthesis\"": {
+   "candidate": "Q3",
+   "query": "\"LLM-as-a-judge\" \"synthesis\"",
+   "n_2021_23": 0,
+   "n_2024_26": 106,
+   "n_hits": 50,
+   "n_labeled": 50,
+   "n_on_point": 1,
+   "on_point_share": 0.02,
+   "adjusted_2024_26": 2.12,
+   "n_without_abstract": 5
+  },
+  "Q8|\"precursor selection\" \"language model\"": {
+   "candidate": "Q8",
+   "query": "\"precursor selection\" \"language model\"",
+   "n_2021_23": 0,
+   "n_2024_26": 2,
+   "n_hits": 2,
+   "n_labeled": 2,
+   "n_on_point": 0,
+   "on_point_share": 0.0,
+   "adjusted_2024_26": 0.0,
+   "n_without_abstract": 2
+  },
+  "Q8|\"precursor recommendation\" \"solid-state\"": {
+   "candidate": "Q8",
+   "query": "\"precursor recommendation\" \"solid-state\"",
+   "n_2021_23": 1,
+   "n_2024_26": 1,
+   "n_hits": 2,
+   "n_labeled": 2,
+   "n_on_point": 1,
+   "on_point_share": 0.5,
+   "adjusted_2024_26": 0.5,
+   "n_without_abstract": 1
+  },
+  "C1|\"verifiable rewards\" \"pass@k\"": {
+   "candidate": "C1",
+   "query": "\"verifiable rewards\" \"pass@k\"",
+   "n_2021_23": 0,
+   "n_2024_26": 87,
+   "n_hits": 50,
+   "n_labeled": 50,
+   "n_on_point": 29,
+   "on_point_share": 0.58,
+   "adjusted_2024_26": 50.459999999999994,
+   "n_without_abstract": 0
+  },
+  "C1|\"reasoning boundary\" \"reinforcement learning\"": {
+   "candidate": "C1",
+   "query": "\"reasoning boundary\" \"reinforcement learning\"",
+   "n_2021_23": 0,
+   "n_2024_26": 27,
+   "n_hits": 27,
+   "n_labeled": 27,
+   "n_on_point": 14,
+   "on_point_share": 0.5185185185185185,
+   "adjusted_2024_26": 14.0,
+   "n_without_abstract": 0
+  },
+  "C2|\"open-endedness\" \"scientific discovery\"": {
+   "candidate": "C2",
+   "query": "\"open-endedness\" \"scientific discovery\"",
+   "n_2021_23": 0,
+   "n_2024_26": 2,
+   "n_hits": 2,
+   "n_labeled": 2,
+   "n_on_point": 0,
+   "on_point_share": 0.0,
+   "adjusted_2024_26": 0.0,
+   "n_without_abstract": 0
+  },
+  "C2|\"novelty\" \"reinforcement learning\" \"language models\"": {
+   "candidate": "C2",
+   "query": "\"novelty\" \"reinforcement learning\" \"language models\"",
+   "n_2021_23": 8,
+   "n_2024_26": 94,
+   "n_hits": 50,
+   "n_labeled": 50,
+   "n_on_point": 3,
+   "on_point_share": 0.06,
+   "adjusted_2024_26": 5.64,
+   "n_without_abstract": 5
+  },
+  "C3|\"hidden knowledge\" \"language models\"": {
+   "candidate": "C3",
+   "query": "\"hidden knowledge\" \"language models\"",
+   "n_2021_23": 4,
+   "n_2024_26": 30,
+   "n_hits": 34,
+   "n_labeled": 34,
+   "n_on_point": 11,
+   "on_point_share": 0.3235294117647059,
+   "adjusted_2024_26": 9.705882352941178,
+   "n_without_abstract": 7
+  },
+  "C3|\"latent knowledge\" \"language models\"": {
+   "candidate": "C3",
+   "query": "\"latent knowledge\" \"language models\"",
+   "n_2021_23": 26,
+   "n_2024_26": 149,
+   "n_hits": 50,
+   "n_labeled": 50,
+   "n_on_point": 25,
+   "on_point_share": 0.5,
+   "adjusted_2024_26": 74.5,
+   "n_without_abstract": 3
+  },
+  "C4|\"language model\" \"synthesis recipes\"": {
+   "candidate": "C4",
+   "query": "\"language model\" \"synthesis recipes\"",
+   "n_2021_23": 2,
+   "n_2024_26": 14,
+   "n_hits": 16,
+   "n_labeled": 16,
+   "n_on_point": 2,
+   "on_point_share": 0.125,
+   "adjusted_2024_26": 1.75,
+   "n_without_abstract": 5
+  },
+  "C4|\"precursor selection\" \"solid-state\"": {
+   "candidate": "C4",
+   "query": "\"precursor selection\" \"solid-state\"",
+   "n_2021_23": 3,
+   "n_2024_26": 24,
+   "n_hits": 27,
+   "n_labeled": 27,
+   "n_on_point": 2,
+   "on_point_share": 0.07407407407407407,
+   "adjusted_2024_26": 1.7777777777777777,
+   "n_without_abstract": 5
+  },
+  "C5|\"synthesis recipes\" \"phase purity\"": {
+   "candidate": "C5",
+   "query": "\"synthesis recipes\" \"phase purity\"",
+   "n_2021_23": 0,
+   "n_2024_26": 3,
+   "n_hits": 3,
+   "n_labeled": 3,
+   "n_on_point": 1,
+   "on_point_share": 0.3333333333333333,
+   "adjusted_2024_26": 1.0,
+   "n_without_abstract": 0
+  },
+  "C5|\"LLM-as-a-judge\" \"materials\"": {
+   "candidate": "C5",
+   "query": "\"LLM-as-a-judge\" \"materials\"",
+   "n_2021_23": 0,
+   "n_2024_26": 91,
+   "n_hits": 50,
+   "n_labeled": 50,
+   "n_on_point": 0,
+   "on_point_share": 0.0,
+   "adjusted_2024_26": 0.0,
+   "n_without_abstract": 1
+  },
+  "C6|\"anthropogenic biases\"": {
+   "candidate": "C6",
+   "query": "\"anthropogenic biases\"",
+   "n_2021_23": 3,
+   "n_2024_26": 13,
+   "n_hits": 16,
+   "n_labeled": 16,
+   "n_on_point": 0,
+   "on_point_share": 0.0,
+   "adjusted_2024_26": 0.0,
+   "n_without_abstract": 6
+  },
+  "C6|\"literature bias\" \"materials\"": {
+   "candidate": "C6",
+   "query": "\"literature bias\" \"materials\"",
+   "n_2021_23": 1,
+   "n_2024_26": 1,
+   "n_hits": 2,
+   "n_labeled": 2,
+   "n_on_point": 0,
+   "on_point_share": 0.0,
+   "adjusted_2024_26": 0.0,
+   "n_without_abstract": 1
+  },
+  "C7|\"novelty\" \"generative models\" \"materials discovery\"": {
+   "candidate": "C7",
+   "query": "\"novelty\" \"generative models\" \"materials discovery\"",
+   "n_2021_23": 2,
+   "n_2024_26": 12,
+   "n_hits": 14,
+   "n_labeled": 14,
+   "n_on_point": 6,
+   "on_point_share": 0.42857142857142855,
+   "adjusted_2024_26": 5.142857142857142,
+   "n_without_abstract": 0
+  },
+  "C7|\"measuring innovation\" \"generative\"": {
+   "candidate": "C7",
+   "query": "\"measuring innovation\" \"generative\"",
+   "n_2021_23": 0,
+   "n_2024_26": 1,
+   "n_hits": 1,
+   "n_labeled": 1,
+   "n_on_point": 0,
+   "on_point_share": 0.0,
+   "adjusted_2024_26": 0.0,
+   "n_without_abstract": 0
+  },
+  "C8|\"solid-state synthesis\" \"reaction pathway\"": {
+   "candidate": "C8",
+   "query": "\"solid-state synthesis\" \"reaction pathway\"",
+   "n_2021_23": 9,
+   "n_2024_26": 25,
+   "n_hits": 34,
+   "n_labeled": 34,
+   "n_on_point": 1,
+   "on_point_share": 0.029411764705882353,
+   "adjusted_2024_26": 0.7352941176470588,
+   "n_without_abstract": 6
+  },
+  "C8|\"world model\" \"materials synthesis\"": {
+   "candidate": "C8",
+   "query": "\"world model\" \"materials synthesis\"",
+   "n_2021_23": 0,
+   "n_2024_26": 0,
+   "n_hits": 0,
+   "n_labeled": 0,
+   "n_on_point": 0,
+   "on_point_share": null,
+   "adjusted_2024_26": 0.0,
+   "n_without_abstract": 0
+  },
+  "C9|\"disruptive\" \"papers and patents\"": {
+   "candidate": "C9",
+   "query": "\"disruptive\" \"papers and patents\"",
+   "n_2021_23": 9,
+   "n_2024_26": 9,
+   "n_hits": 18,
+   "n_labeled": 18,
+   "n_on_point": 9,
+   "on_point_share": 0.5,
+   "adjusted_2024_26": 4.5,
+   "n_without_abstract": 7
+  },
+  "C9|\"scientific progress\" \"slowing\"": {
+   "candidate": "C9",
+   "query": "\"scientific progress\" \"slowing\"",
+   "n_2021_23": 77,
+   "n_2024_26": 133,
+   "n_hits": 50,
+   "n_labeled": 50,
+   "n_on_point": 6,
+   "on_point_share": 0.12,
+   "adjusted_2024_26": 15.959999999999999,
+   "n_without_abstract": 11
+  },
+  "C10|\"literature-based discovery\" \"materials\"": {
+   "candidate": "C10",
+   "query": "\"literature-based discovery\" \"materials\"",
+   "n_2021_23": 0,
+   "n_2024_26": 21,
+   "n_hits": 21,
+   "n_labeled": 21,
+   "n_on_point": 3,
+   "on_point_share": 0.14285714285714285,
+   "adjusted_2024_26": 3.0,
+   "n_without_abstract": 1
+  },
+  "C10|\"word embeddings\" \"materials science\"": {
+   "candidate": "C10",
+   "query": "\"word embeddings\" \"materials science\"",
+   "n_2021_23": 10,
+   "n_2024_26": 13,
+   "n_hits": 23,
+   "n_labeled": 23,
+   "n_on_point": 7,
+   "on_point_share": 0.30434782608695654,
+   "adjusted_2024_26": 3.956521739130435,
+   "n_without_abstract": 3
+  },
+  "C11|\"two-hop\" \"language models\"": {
+   "candidate": "C11",
+   "query": "\"two-hop\" \"language models\"",
+   "n_2021_23": 2,
+   "n_2024_26": 91,
+   "n_hits": 50,
+   "n_labeled": 50,
+   "n_on_point": 12,
+   "on_point_share": 0.24,
+   "adjusted_2024_26": 21.84,
+   "n_without_abstract": 5
+  },
+  "C11|\"latent multi-hop reasoning\"": {
+   "candidate": "C11",
+   "query": "\"latent multi-hop reasoning\"",
+   "n_2021_23": 0,
+   "n_2024_26": 8,
+   "n_hits": 8,
+   "n_labeled": 8,
+   "n_on_point": 6,
+   "on_point_share": 0.75,
+   "adjusted_2024_26": 6.0,
+   "n_without_abstract": 0
+  },
+  "C12|\"chain-of-thought\" \"faithfulness\"": {
+   "candidate": "C12",
+   "query": "\"chain-of-thought\" \"faithfulness\"",
+   "n_2021_23": 16,
+   "n_2024_26": 451,
+   "n_hits": 50,
+   "n_labeled": 50,
+   "n_on_point": 0,
+   "on_point_share": 0.0,
+   "adjusted_2024_26": 0.0,
+   "n_without_abstract": 2
+  },
+  "C12|\"unfaithful\" \"chain-of-thought\"": {
+   "candidate": "C12",
+   "query": "\"unfaithful\" \"chain-of-thought\"",
+   "n_2021_23": 3,
+   "n_2024_26": 107,
+   "n_hits": 50,
+   "n_labeled": 50,
+   "n_on_point": 2,
+   "on_point_share": 0.04,
+   "adjusted_2024_26": 4.28,
+   "n_without_abstract": 4
+  },
+  "C13|\"argument mapping\" \"research\"": {
+   "candidate": "C13",
+   "query": "\"argument mapping\" \"research\"",
+   "n_2021_23": 29,
+   "n_2024_26": 47,
+   "n_hits": 50,
+   "n_labeled": 50,
+   "n_on_point": 0,
+   "on_point_share": 0.0,
+   "adjusted_2024_26": 0.0,
+   "n_without_abstract": 4
+  },
+  "C13|\"hypothesis generation\" \"knowledge graph\"": {
+   "candidate": "C13",
+   "query": "\"hypothesis generation\" \"knowledge graph\"",
+   "n_2021_23": 20,
+   "n_2024_26": 195,
+   "n_hits": 50,
+   "n_labeled": 50,
+   "n_on_point": 0,
+   "on_point_share": 0.0,
+   "adjusted_2024_26": 0.0,
+   "n_without_abstract": 6
+  }
+ },
+ "labeler_agreement": {
+  "n_pairs": 130,
+  "raw_agreement": 0.9153846153846154,
+  "cohens_kappa": 0.443579766536965,
+  "yes_rate_primary": 0.12307692307692308,
+  "yes_rate_check": 0.038461538461538464
+ },
+ "n_unlabeled_primary": 0
+}

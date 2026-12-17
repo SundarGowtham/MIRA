@@ -105,3 +105,26 @@ Prereg commit `1fd47fc`. Source: `results/phase25/p25a.json`. Base Qwen3-8B, bf1
 Control targets, percentile (i) / (ii): BaLiBO3 0.971/0.985; SrLiBO3 0.981/0.986; LiGeBO4 0.971/1.000; K3LiP2O7 0.933/0.979; KLi(PO3)2 0.945/1.000; LiNbGeO5 0.828/0.955; BaNaBO3 0.973/0.987; NaSrBO3 0.958/0.986; KTiPO5 0.980/0.992; KTa2PO8 0.954/0.990; Li3Y2(BO3)3 0.973/0.995; Na2Al2B2O7 0.975/0.995; NaSiBO4 0.917/0.994; KTiNbO5 0.944/0.972; LiSi2BO6 0.962/1.000; LiNbWO6 0.836/0.932; LiZnBO3 0.977/0.994.
 
 **What this says about Q8.** The prereg's reading for P-25A-1 holding applies: within its element-filtered pool, the missing atom ranks near the top for its target (median percentile 0.98), so it is present but unsaid rather than absent. Its log-prob is still far below the compound Base usually writes in that slot (median -6.9 nats).
+
+---
+
+## 2026-12-16: 25B (said, not answered: KNiPO4 / KPO3)
+
+Prereg commit `1fd47fc`. Source: `results/phase25/p25b.json`. Each trace is scored with the model's own trace and its own answer text up to the opening quote of the K-slot formula (the first precursor containing K). The scored spans are `KPO3",` and the written formula + `",`. Token-boundary assertion failures: 0.
+
+**Recount.**
+- Mention traces: **141** of 1,024 KNiPO4 d1024 rows contain `KPO3` before `</think>`.
+- Usable mention traces: 138. Exclusions: 2 have an unparsable answer JSON or precursor list; 1 has no `</think>`.
+- Matched no-mention controls, in seed order: 138. Among all no-mention rows, 7 have no `</think>` and 4 have unparsable JSON.
+- No usable trace, in either group, wrote KPO3 in the K slot.
+- Written K-slot formula, mention traces: K2CO3 100, K3PO4 37, KOH 1. Controls: K2CO3 95, K3PO4 36, KNO3 7.
+
+**P-25B-1: FAILS** (n = 138 mention, 138 controls). The first half fails and the second holds.
+- **Half 1 FAILS.** Median log p(KPO3 at the K slot): mention -25.04 nats, no mention -25.69 nats. The difference is **+0.66 nats**, 95% CI [-1.00, +2.41] (bar ≥ 1 nat).
+- **Half 2 HOLDS.** KPO3 scores below the written K-slot formula in **138/138 = 100%** of mention traces, CI [1.00, 1.00] (bar ≥ 80%).
+
+**Measurements.**
+- Per-token-mean score, median: mention -6.26, no mention -6.42 (difference +0.16).
+- KPO3's summed log-prob across mention traces ranges from -35.15 to -11.55 nats.
+
+**What this says about Q8.** In KNiPO4, writing KPO3 in the reasoning does not raise its answer-slot log-prob by the registered 1 nat (+0.66, CI includes 0). In every one of the 138 mention traces, KPO3 sits far below the potassium source the model actually writes in that slot.

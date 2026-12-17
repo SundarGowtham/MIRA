@@ -1436,9 +1436,9 @@
    "id": "X_25A",
    "type": "experiment",
    "label": "25A hidden ranking of the missing atom (teacher-forced)",
-   "date": "2026-12-17",
+   "date": "2026-12-16",
    "phase": "25",
-   "status": "planned",
+   "status": "done",
    "family": "analysis",
    "hypothetical": {
     "strength": 0.5,
@@ -1446,15 +1446,16 @@
      "C_assoc": 1
     }
    },
-   "note": "Prereg docs/phases/PHASE25_PREREG.md. Forward passes only. Not run until the user has seen the prereg commit hash."
+   "note": "Prereg docs/phases/PHASE25_PREREG.md. Forward passes only. Not run until the user has seen the prereg commit hash.",
+   "src": "docs/phases/PHASE25_RESULTS.md; results/phase25/p25a.json"
   },
   {
    "id": "X_25B",
    "type": "experiment",
    "label": "25B said, not answered: KPO3 in KNiPO4 traces vs answer slot",
-   "date": "2026-12-17",
+   "date": "2026-12-16",
    "phase": "25",
-   "status": "planned",
+   "status": "done",
    "family": "analysis",
    "hypothetical": {
     "strength": 0.4,
@@ -1462,7 +1463,8 @@
      "C_assoc": 1
     }
    },
-   "note": "Prereg docs/phases/PHASE25_PREREG.md. Forward passes on Base's own d1024 traces (141 mention, 141 matched controls). Not run until the user has seen the prereg commit hash."
+   "note": "Prereg docs/phases/PHASE25_PREREG.md. Forward passes on Base's own d1024 traces (141 mention, 141 matched controls). Not run until the user has seen the prereg commit hash.",
+   "src": "docs/phases/PHASE25_RESULTS.md; results/phase25/p25b.json"
   },
   {
    "id": "X_25C",
@@ -1470,7 +1472,7 @@
    "label": "25C supply rules: own vocabulary (e) and periodic neighbors (f)",
    "date": "2026-12-18",
    "phase": "25",
-   "status": "planned",
+   "status": "running",
    "family": "generate",
    "hypothetical": {
     "strength": 0.5,
@@ -1480,7 +1482,7 @@
      "C_outside": -1
     }
    },
-   "note": "Not a rerun of 23B: adds two new supply pools, reuses 23B's stored generation 0 read-only, does not rerun arm (c) (compared to its stored 8/18, validity 0.331). Same data as X_ops (D_ASTRAL, D_MP); new method M_supply. C_outside -1: if the model's own vocabulary supplies the atom as well as the database, the supply need not come from outside the model, only the join does."
+   "note": "Not a rerun of 23B: adds two new supply pools, reuses 23B's stored generation 0 read-only, does not rerun arm (c) (compared to its stored 8/18, validity 0.331). Same data as X_ops (D_ASTRAL, D_MP); new method M_supply. C_outside -1: if the model's own vocabulary supplies the atom as well as the database, the supply need not come from outside the model, only the join does. 25C-0 (P-25C-1 holds; Gate C0 pass, results/phase25/p25c0.json) and Gate S25 (pass, runs/phase25/gate_s25.json) done 2026-12-16; user cleared S25; full run launched 2026-12-16 21:48 UTC after 25A/25B, not concurrently."
   },
   {
    "id": "X_25reopen",
@@ -1544,6 +1546,51 @@
    },
    "note": "Stage 1 (candidates, sheets, OpenAlex counts, rate form, prereg) built 2026-12-16; no rater called. Gate G-A2: Stage 2 only after research/priority/ratings/gowtham.csv is committed. Prereg docs/phases/PHASE25P_PREREG.md.",
    "src": "docs/phases/PHASE25P_PREREG.md; results/priority/openalex_counts.json; results/priority/openalex_counts.md; results/priority/openalex_adherence.json"
+  },
+  {
+   "id": "R_25C1",
+   "type": "result",
+   "label": "Own-vocabulary and periodic-neighbor pools cover the missing atom for 15/17 targets, medians 15 and 13 (P-25C-1 holds)",
+   "verdict": "pass",
+   "q": "Q8",
+   "date": "2026-12-16",
+   "src": "PHASE25_RESULTS.md P-25C-1; results/phase25/p25c0.json"
+  },
+  {
+   "id": "R_25A1",
+   "type": "result",
+   "label": "Missing atom ranks at median percentile 0.981 [0.972, 0.983] of its element-filtered pool, n=17 (P-25A-1 holds)",
+   "verdict": "pass",
+   "q": "Q8",
+   "date": "2026-12-16",
+   "src": "PHASE25_RESULTS.md P-25A-1; results/phase25/p25a.json"
+  },
+  {
+   "id": "R_25A2",
+   "type": "result",
+   "label": "Control precursors rank at median percentile 0.990, n=17 (P-25A-2 sanity holds)",
+   "verdict": "pass",
+   "q": "Q8",
+   "date": "2026-12-16",
+   "src": "PHASE25_RESULTS.md P-25A-2; results/phase25/p25a.json"
+  },
+  {
+   "id": "R_25Alo",
+   "type": "result",
+   "label": "Missing atom vs slot alternative: median log-odds -6.88 nats, negative for 17/17",
+   "verdict": "finding",
+   "q": "Q8",
+   "date": "2026-12-16",
+   "src": "PHASE25_RESULTS.md 25A measurements; results/phase25/p25a.json"
+  },
+  {
+   "id": "R_25B1",
+   "type": "result",
+   "label": "Mentioning KPO3 in reasoning raises its answer-slot log-prob +0.66 nats [-1.00, +2.41] (bar 1); below written K source in 138/138 (P-25B-1 fails)",
+   "verdict": "fail",
+   "q": "Q8",
+   "date": "2026-12-16",
+   "src": "PHASE25_RESULTS.md P-25B-1; results/phase25/p25b.json"
   }
  ],
  "edges": [
@@ -3230,6 +3277,52 @@
    "s": "X_25P",
    "t": "M_smaa",
    "type": "uses"
+  },
+  {
+   "s": "X_25C",
+   "t": "R_25C1",
+   "type": "yields"
+  },
+  {
+   "s": "X_25A",
+   "t": "R_25A1",
+   "type": "yields"
+  },
+  {
+   "s": "X_25A",
+   "t": "R_25A2",
+   "type": "yields"
+  },
+  {
+   "s": "X_25A",
+   "t": "R_25Alo",
+   "type": "yields"
+  },
+  {
+   "s": "X_25B",
+   "t": "R_25B1",
+   "type": "yields"
+  },
+  {
+   "s": "R_25A1",
+   "t": "C_assoc",
+   "type": "supports",
+   "w": 0.5,
+   "note": "pre-registered reading: the atom is present for the target (near top of its pool), not absent; empty-think teacher forcing (answer distribution with reasoning skipped)"
+  },
+  {
+   "s": "R_25Alo",
+   "t": "C_assoc",
+   "type": "supports",
+   "w": 0.2,
+   "note": "present but far below the compound Base writes in that slot: consistent with known-but-not-said"
+  },
+  {
+   "s": "R_25B1",
+   "t": "C_assoc",
+   "type": "attacks",
+   "w": 0.15,
+   "note": "failed half: mentioning KPO3 in the reasoning does not detectably raise it in the answer slot (one target, KNiPO4); the held half (below the written source 138/138) is consistent with the claim, so weight is low"
   }
  ]
 }
