@@ -696,15 +696,6 @@
     "class": "spiral"
    },
    {
-    "x": "X_xfer",
-    "label": "23C transfer (held until 23B reports)",
-    "date": "2026-12-10",
-    "status": "planned",
-    "scale": 2.37,
-    "verdicts": [],
-    "class": "circle (predicted)"
-   },
-   {
     "x": "X_25reopen",
     "label": "Decision: reopen MIRA for analysis only (no training)",
     "date": "2026-12-13",
@@ -764,7 +755,14 @@
   ]
  },
  "flags": {
-  "reproposed_after_cancel": [],
+  "reproposed_after_cancel": [
+   {
+    "planned": "X_25C",
+    "cancelled": "X_xfer",
+    "cancelled_on": "2026-12-10",
+    "note": "cancelled 2026-12-17: required training; Phase 25 is analysis-only (user decision relayed from chat)"
+   }
+  ],
   "known_confound_reuse": [
    {
     "experiment": "X_22B",
@@ -882,31 +880,31 @@
    ],
    "Q8": [
     [
-     "Q8",
      "X_atoms",
-     "R_23Au"
+     "R_23Au",
+     "Q8"
     ]
    ],
    "Q3": [
     [
-     "R_22B",
      "Q3",
-     "X_22B"
+     "X_p13",
+     "R_F23"
     ],
     [
-     "R_F23",
      "Q3",
-     "X_p13"
-    ],
-    [
-     "X_p17",
-     "R_F34c",
-     "Q3"
-    ],
-    [
      "X_p15a",
-     "R_F27",
-     "Q3"
+     "R_F27"
+    ],
+    [
+     "Q3",
+     "X_p17",
+     "R_F34c"
+    ],
+    [
+     "Q3",
+     "X_22B",
+     "R_22B"
     ]
    ]
   },
@@ -933,15 +931,6 @@
    "swing_headline": 0.039,
    "root_if_pass": 0.085,
    "root_if_fail": 0.087
-  },
-  {
-   "x": "X_xfer",
-   "label": "23C transfer (held until 23B reports)",
-   "effective_strength": 0.177,
-   "swing_all_claims": 0.057,
-   "swing_headline": 0.0,
-   "root_if_pass": 0.086,
-   "root_if_fail": 0.086
   },
   {
    "x": "X_25P",

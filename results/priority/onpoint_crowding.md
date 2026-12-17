@@ -1,6 +1,6 @@
 # Crowding v2: on-point-weighted OpenAlex counts
 
-Labeler `z-ai/glm-5.3:free` (temperature 0); check labeler `gemini-3.8-flash` (partial: free-tier quota). Made 2026-12-16T23:55:54.906287+00:00.
+Labeler `z-ai/glm-5.3:free` (temperature 0); check labeler `gemini-3.8-flash` (partial: free-tier quota). Made 2026-12-17T14:55:05.518001+00:00.
 
 | cand | id | crowding v1 (raw) | crowding v2 | from query |
 |---|---|---|---|---|
@@ -20,8 +20,11 @@ Labeler `z-ai/glm-5.3:free` (temperature 0); check labeler `gemini-3.8-flash` (p
 | C9 | X03 | 133 | 15.96 | `"scientific progress" "slowing"` |
 | C10 | X14 | 21 | 3.96 | `"word embeddings" "materials science"` |
 | C11 | X16 | 91 | 21.84 | `"two-hop" "language models"` |
-| C12 | X04 | 451 | 4.28 | `"unfaithful" "chain-of-thought"` |
-| C13 | X11 | 195 | 0.0 | `"argument mapping" "research"` |
+| C12 | X04 | 451 | missing (computed 4.28) | `"unfaithful" "chain-of-thought"` |
+| C13 | X11 | 195 | missing (computed 0.0) | `"argument mapping" "research"` |
+
+- **C12 crowding is missing.** Set to missing (user decision 2026-12-17): the queries are off-target; the nearest literature, CoT faithfulness, studies the reverse case (an answer not caused by the stated reasoning), not items the reasoning mentions and the answer drops. Blue ocean for this candidate comes from rater scores only.
+- **C13 crowding is missing.** Set to missing (user decision 2026-12-17): both queries are off-target (one returns teaching papers, the other knowledge-graph hypothesis generation, not argument maps). Blue ocean for this candidate comes from rater scores only.
 
 | cand | query | 2024–26 | on-point / labeled | adjusted |
 |---|---|---|---|---|

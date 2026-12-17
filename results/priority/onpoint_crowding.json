@@ -1,5 +1,5 @@
 {
- "made_utc": "2026-12-16T23:55:54.906287+00:00",
+ "made_utc": "2026-12-17T14:55:05.518001+00:00",
  "labeler": "z-ai/glm-5.3:free",
  "check_labeler": "gemini-3.8-flash",
  "definition": "crowding_v2 = max over the candidate's two queries of n_2024_26 x on-point share (share over the labeled top-50 relevance hits, 2021-2026 filter as the counts)",
@@ -102,15 +102,19 @@
   },
   "C12": {
    "id": "X04",
-   "crowding_v2": 4.28,
+   "crowding_v2": null,
    "from_query": "\"unfaithful\" \"chain-of-thought\"",
-   "crowding_v1_raw": 451
+   "crowding_v1_raw": 451,
+   "crowding_v2_computed": 4.28,
+   "missing_reason": "set to missing (user decision 2026-12-17): the queries are off-target; the nearest literature, CoT faithfulness, studies the reverse case (an answer not caused by the stated reasoning), not items the reasoning mentions and the answer drops"
   },
   "C13": {
    "id": "X11",
-   "crowding_v2": 0.0,
+   "crowding_v2": null,
    "from_query": "\"argument mapping\" \"research\"",
-   "crowding_v1_raw": 195
+   "crowding_v1_raw": 195,
+   "crowding_v2_computed": 0.0,
+   "missing_reason": "set to missing (user decision 2026-12-17): both queries are off-target (one returns teaching papers, the other knowledge-graph hypothesis generation, not argument maps)"
   }
  },
  "per_query": {

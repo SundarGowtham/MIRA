@@ -48,6 +48,15 @@ HITS = RES / "onpoint_hits.json"
 LAB = {"gemini": RES / "onpoint_labels_gemini.jsonl", "glm": RES / "onpoint_labels_glm.jsonl"}
 MODELS = {"gemini": "gemini-3.8-flash", "glm": "z-ai/glm-5.3:free"}
 BATCH = 10
+# User decision 2026-12-17: crowding set to missing where the queries are off-target.
+# For these, Blue ocean comes from rater scores only (no crowding blend).
+MISSING = {
+    "C12": "set to missing (user decision 2026-12-17): the queries are off-target; the nearest literature, "
+           "CoT faithfulness, studies the reverse case (an answer not caused by the stated reasoning), "
+           "not items the reasoning mentions and the answer drops",
+    "C13": "set to missing (user decision 2026-12-17): both queries are off-target (one returns teaching "
+           "papers, the other knowledge-graph hypothesis generation, not argument maps)",
+}
 ABSTRACT_CHARS = 1500
 
 PROMPT = """You are labeling search results for a literature-crowding count.
@@ -223,7 +232,11 @@ def job_summarize():
             if adj is not None and (best is None or adj > best[0]):
                 best = (adj, q["query"])
         per_c[c["key"]] = {"id": c["id"], "crowding_v2": round(best[0], 2) if best else None,
-                           "from_query": best[1] if best else None, "crowding_v1_raw": c["crowding"]}
+                           "from_query": best[1] if best else None, "crowding_v1_raw": c["crowding_v1_raw"]
+                           if "crowding_v1_raw" in c else c["crowding"]}
+        if c["key"] in MISSING:
+            per_c[c["key"]].update({"crowding_v2_computed": per_c[c["key"]]["crowding_v2"], "crowding_v2": None,
+                                    "missing_reason": MISSING[c["key"]]})
     both = [(G[k], Z[k]) for k in G if k in Z]
     agree = None
     if both:
@@ -242,7 +255,10 @@ def job_summarize():
          f"Labeler `{MODELS[PRIMARY]}` (temperature 0); check labeler `{MODELS[CHECK]}` (partial: free-tier quota). Made {out['made_utc']}.", "",
          "| cand | id | crowding v1 (raw) | crowding v2 | from query |", "|---|---|---|---|---|"]
     for k, v in per_c.items():
-        L.append(f"| {k} | {v['id']} | {v['crowding_v1_raw']} | {v['crowding_v2']} | `{v['from_query']}` |")
+        v2 = f"missing (computed {v['crowding_v2_computed']})" if k in MISSING else v["crowding_v2"]
+        L.append(f"| {k} | {v['id']} | {v['crowding_v1_raw']} | {v2} | `{v['from_query']}` |")
+    L += [""] + [f"- **{k} crowding is missing.** {MISSING[k][0].upper() + MISSING[k][1:]}. "
+                 "Blue ocean for this candidate comes from rater scores only." for k in MISSING]
     L += ["", "| cand | query | 2024–26 | on-point / labeled | adjusted |", "|---|---|---|---|---|"]
     for v in per_q.values():
         s = "—" if v["on_point_share"] is None else f"{v['n_on_point']}/{v['n_labeled']}"
@@ -264,12 +280,15 @@ def job_sheets():
         pc = cr["per_candidate"][c["key"]]
         c["crowding_v1_raw"] = pc["crowding_v1_raw"]
         c["crowding"] = pc["crowding_v2"]
+        if c["key"] in MISSING:
+            c["crowding_missing"] = pc["missing_reason"]
         c["crowding_definition"] = "v2: n_2024_26 x on-point share of top-50 hits (higher of two queries)"
         for q in c["queries"]:
             pq = cr["per_query"][f"{c['key']}|{q['query']}"]
             q["on_point"] = f"{pq['n_on_point']}/{pq['n_labeled']}" if pq["n_labeled"] else None
             q["adjusted_2024_26"] = pq["adjusted_2024_26"]
-    head = [l for l in (HERE / "candidates.yaml").read_text().splitlines() if l.startswith("#")]
+    head = [l for l in (HERE / "candidates.yaml").read_text().splitlines()
+            if l.startswith("#") and not l.startswith("# Crowding replaced")]
     head.append(f"# Crowding replaced by v2 (on-point-weighted), results/priority/onpoint_crowding.json ({cr['made_utc']}).")
     (HERE / "candidates.yaml").write_text("\n".join(head) + "\n" +
                                           yaml.safe_dump(cands, sort_keys=False, allow_unicode=True, width=100))
@@ -283,7 +302,12 @@ def job_sheets():
         for q in c["queries"]:
             adj = "—" if q["adjusted_2024_26"] is None else f"{q['adjusted_2024_26']:.0f}"
             lines.append(f"| `{q['query']}` | {q['n_2021_23']} | {q['n_2024_26']} | {q['on_point'] or '—'} | {adj} |")
-        lines += ["", f"Crowding (higher on-point-weighted 2024–26 count): **{c['crowding']:.0f}**.", "",
+        if c["key"] in MISSING:
+            lines += ["", "Crowding: **missing**. The queries above are off-target for this question, so their "
+                      "counts are not used; Blue ocean for this candidate comes from rater scores only.", "",]
+        else:
+            lines += ["", f"Crowding (higher on-point-weighted 2024–26 count): **{c['crowding']:.0f}**.", ""]
+        lines += [
                   "Top 3 on-point titles per query:", ""]
         for q in c["queries"]:
             qkey = f"{c['key']}|{q['query']}"

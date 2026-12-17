@@ -1260,14 +1260,15 @@
    "label": "23C transfer (held until 23B reports)",
    "date": "2026-12-10",
    "phase": "23",
-   "status": "planned",
+   "status": "cancelled",
    "family": "generate",
    "hypothetical": {
     "strength": 0.4,
     "claims": {
      "C_atoms": 1
     }
-   }
+   },
+   "note": "cancelled 2026-12-17: required training; Phase 25 is analysis-only (user decision relayed from chat)"
   },
   {
    "id": "R_23A1",

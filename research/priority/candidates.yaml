@@ -1,6 +1,6 @@
 # Phase 25P candidates (spec table, verbatim). Not rater-facing: contains keys.
 # Neutral IDs from random.Random(2512).shuffle over table order; counts from results/priority/openalex_counts.json (fetched 2026-12-16T21:11:33.302808+00:00).
-# Crowding replaced by v2 (on-point-weighted), results/priority/onpoint_crowding.json (2026-12-16T23:55:54.906287+00:00).
+# Crowding replaced by v2 (on-point-weighted), results/priority/onpoint_crowding.json (2026-12-17T14:55:05.518001+00:00).
 - key: M1
   id: X12
   question: When a trained scientific generator never writes a better recipe, is the missing piece absent
@@ -419,10 +419,13 @@
     rejected: false
     on_point: 2/50
     adjusted_2024_26: 4.28
-  crowding: 4.28
+  crowding: null
   growth: 28.188
   crowding_v1_raw: 451
   crowding_definition: 'v2: n_2024_26 x on-point share of top-50 hits (higher of two queries)'
+  crowding_missing: 'set to missing (user decision 2026-12-17): the queries are off-target; the nearest
+    literature, CoT faithfulness, studies the reverse case (an answer not caused by the stated reasoning),
+    not items the reasoning mentions and the answer drops'
 - key: C13
   id: X11
   question: Can a computable map of a project's argument steer research?
@@ -443,7 +446,9 @@
     rejected: false
     on_point: 0/50
     adjusted_2024_26: 0.0
-  crowding: 0.0
+  crowding: null
   growth: 9.75
   crowding_v1_raw: 195
   crowding_definition: 'v2: n_2024_26 x on-point share of top-50 hits (higher of two queries)'
+  crowding_missing: 'set to missing (user decision 2026-12-17): both queries are off-target (one returns
+    teaching papers, the other knowledge-graph hypothesis generation, not argument maps)'
