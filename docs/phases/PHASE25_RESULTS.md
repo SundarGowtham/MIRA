@@ -189,3 +189,61 @@ Recovered per seed: (e) 10, 10, 10; (f) 10, 7, 8. Neither (e) nor (f) recovers t
 | stored (c) | 0.906 [0.895, 0.916] | 0.824 [0.807, 0.841] | 0.082 [0.067, 0.097] | 0.769 [0.750, 0.789] | 0.072 [0.064, 0.081] |
 
 **What this says about Q8.** Both registered predictions hold: drawing the swapped-in atom from the model's own vocabulary (e) or from one-step periodic neighbors (f) recovers 15 of the 18 Base-unseen sets, against 8 for 23B's element-filtered pool. Both arms are more often valid than (c) (0.58 and 0.52 vs 0.33). Both miss the two Li2TiO3 sets, whose missing atom is in neither pool. Each also misses one set whose atom was supplied: K2Zr(PO4)2 for (e) (7 supplies) and Li3V2(PO4)3 for (f) (12 supplies).
+
+## 2026-12-22: 25C follow-ups [E]
+
+All exploratory, requested after the 25C verdicts; nothing here was preregistered. CPU only, no new generation. Script `research/phase25_followups.py`, output `results/phase25/p25c_followups.json`. Stored (c) is 23B's arm (c), read from its parse cache. Supply means a swap whose Y is the target's missing atom (same definition as 23B and 25C), over the 17 blocked targets. Unlock value (item 5) was skipped by the user.
+
+**F1. Supply-matched comparison [E].** The advantage of (e) and (f) over (c) is explained by supply rate. Once supplied, (e) and (f) complete the set no more often than (c) does.
+
+| | (c) | (e) | (f) |
+|---|---|---|---|
+| supplies (17 targets) | 30 | 239 | 241 |
+| median supplies per target | 2 | 15 | 14 |
+| targets with 0 supplies | 4 | 2 | 2 |
+| exact set completed from a supply | 12 | 66 | 45 |
+| completion per supply [95% CI, cluster bootstrap over 17 targets] | 0.400 [0.206, 0.600] | 0.276 [0.137, 0.443] | 0.187 [0.097, 0.301] |
+| difference vs (c) | | −0.124 [−0.382, +0.120] | −0.213 [−0.453, +0.010] |
+| recovered (of 17) | 8 | 14 | 14 |
+
+- Without KNbWO6, the per-target table gives completion per supply of 11/27 = 0.41 (c), 37/203 = 0.18 (e) and 29/216 = 0.13 (f). KNbWO6 is the one target where (e) and (f) complete often: 29/36 and 16/25.
+- **Counterfactual.** Assume each supply completes independently at (c)'s rate of 0.400. (e)'s supply counts then predict 14.96 of 17 targets recovered (CI over the rate [14.34, 15.00]); 14 are observed. (f)'s predict 14.97 [14.36, 15.00], with 14 observed. In the other direction, (c)'s supply counts at (e)'s rate predict 6.40 [3.61, 8.86]; 8 are observed. At (f)'s rate they predict 4.69 [2.65, 6.82]; 8 are observed.
+- Recovery by supply bin:
+  - (c): 0 of the 4 zero-supply targets recovered, and 8 of the 13 with 1–5 supplies.
+  - (e): 0 of 2 with zero supply, 6 of 7 with 6–15, and 8 of 8 with 16 or more.
+  - (f): 0 of 2 with zero supply, 8 of 9 with 6–15, and 6 of 6 with 16 or more.
+  - No arm recovers a target it never supplied.
+- Reading: the higher recovery count is fully accounted for by roughly 8 times as many supplies per target. That comes from the much smaller pools (median 15 and 13 atoms, against 113). The point estimates for completion given supply are lower for (e) and (f) than for (c), but every CI includes 0.
+
+**F2. Leave-one-target-out [E].** Each of the 18 Base-unseen targets is dropped in turn.
+
+- **(e) vs (c).** The full McNemar is 8 vs 1, p = 0.039. Dropping any of the 8 targets only (e) recovers gives 7 vs 1, p = 0.070. Dropping Li2TiGeO5, the one target only (c) recovers, gives 8 vs 0, p = 0.0078. Dropping any of the other 9 targets leaves p = 0.039. So 10 of 18 drops keep p < 0.05, and the result does not survive losing any single (e)-only target.
+- **KNbWO6.** (e), (f) and (c) all recover it, so dropping it leaves the McNemar unchanged: (e) 14/17 vs (c) 7/17, p = 0.039.
+- **(f) vs (c).** The full McNemar is 9 vs 2, p = 0.065. Across the drops p ranges from 0.021 to 0.109, and only 2 of 18 drops (the two targets only (c) recovers) fall below 0.05.
+
+**F3. Size-matched random control (analytic) [E].** For one atom that is in (c)'s pool, a random subset of size |e| drawn from (c)'s pool contains it with probability |e|/|c|. The atom is in (c)'s pool for all 17 targets.
+
+| | expected coverage of 17 | observed | P(≥ observed) |
+|---|---|---|---|
+| (e) | 2.22 | 15 | 3.7e-12 |
+| (f) | 1.95 | 15 | 6.3e-13 |
+
+The probability column is a Poisson-binomial tail over the 17 targets. Both pools miss only the two Li2TiO3 targets. The small pools are far from random subsets of (c)'s pool: the model's own vocabulary and its periodic neighbors pick out the missing atom.
+
+**F4. Where (e)'s missing atoms come from [E].** For the 15 targets whose (e) pool contains the missing atom, the table lists the other ASTRAL targets Base writes that atom for. Counts are parsed samples out of about 1,000 per target (d1024). Base writes the atom 0 times for each blocked target itself, as 23A found.
+
+| missing atom | blocked targets covered | Base writes it for (count of samples) |
+|---|---|---|
+| LiPO3 | LiZnPO4, LiMnPO4, Li2CuP2O7, LiMgPO4, Li3Sc2(PO4)3, Li3V2(PO4)3, Li3Fe2(PO4)3 (7) | K3LiP2O7 56/1017, KLi(PO3)2 13/1004 |
+| KPO3 | KBaPO4, KMgPO4, K3Bi2(PO4)3, K2Zr(PO4)2, K3Al2(PO4)3, KNiPO4, K3Fe2(PO4)3 (7) | KLi(PO3)2 13/1004, KTiPO5 1, KTa2PO8 1 |
+| KNbO3 | KNbWO6 (1) | KTiNbO5 1/1019 |
+
+- KPO3 is written for KLi(PO3)2 13 times out of 1,004 samples.
+- LiPO3 comes only from the two mixed K–Li phosphates.
+- KNbO3 rests on a single sample for KTiNbO5. Yet it is supplied to KNbWO6 36 times in (e), because the pool admits an atom written once just as it admits one written 56 times. That target accounts for 29 of (e)'s 66 completions.
+
+**What the follow-ups say.**
+- (e) and (f) recover more sets because they supply the missing atom about 8 times as often, not because a supplied atom completes more often.
+- Supply is concentrated because the pools are small and still contain the atom for 15 of 17 targets. A size-matched random subset of (c)'s pool would contain it for about 2.
+- The (e) vs (c) McNemar p = 0.039 does not survive dropping any one of the 8 targets only (e) recovers. Dropping KNbWO6 does not change it.
+- The atoms Base already writes come from a handful of related targets, sometimes a single sample.

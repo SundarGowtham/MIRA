@@ -1483,8 +1483,8 @@
      "C_outside": -1
     }
    },
-   "note": "Not a rerun of 23B: adds two new supply pools, reuses 23B's stored generation 0 read-only, does not rerun arm (c) (compared to its stored 8/18, validity 0.331). Same data as X_ops (D_ASTRAL, D_MP); new method M_supply. C_outside -1: if the model's own vocabulary supplies the atom as well as the database, the supply need not come from outside the model, only the join does. 25C-0 (P-25C-1 holds; Gate C0 pass, results/phase25/p25c0.json) and Gate S25 (pass, runs/phase25/gate_s25.json) done 2026-12-16; user cleared S25; full run launched 2026-12-16 21:48 UTC after 25A/25B, not concurrently. Done 2026-12-21: generation 2026-12-16 21:48 to 2026-12-17 19:54 UTC; analysis research/phase25_analysis.py -> results/phase25/p25c.json. P-25C-2 holds (15/18 each), P-25C-3 holds (validity 0.579, 0.521).",
-   "src": "docs/phases/PHASE25_RESULTS.md 25C; results/phase25/p25c.json"
+   "note": "Not a rerun of 23B: adds two new supply pools, reuses 23B's stored generation 0 read-only, does not rerun arm (c) (compared to its stored 8/18, validity 0.331). Same data as X_ops (D_ASTRAL, D_MP); new method M_supply. C_outside -1: if the model's own vocabulary supplies the atom as well as the database, the supply need not come from outside the model, only the join does. 25C-0 (P-25C-1 holds; Gate C0 pass, results/phase25/p25c0.json) and Gate S25 (pass, runs/phase25/gate_s25.json) done 2026-12-16; user cleared S25; full run launched 2026-12-16 21:48 UTC after 25A/25B, not concurrently. Done 2026-12-21: generation 2026-12-16 21:48 to 2026-12-17 19:54 UTC; analysis research/phase25_analysis.py -> results/phase25/p25c.json. P-25C-2 holds (15/18 each), P-25C-3 holds (validity 0.579, 0.521). Follow-ups [E] 2026-12-22 (requested by the user after the verdicts, CPU only, not preregistered): research/phase25_followups.py -> results/phase25/p25c_followups.json; F1-F4 -> R_25Cf1-4; F5 unlock value skipped by the user.",
+   "src": "docs/phases/PHASE25_RESULTS.md 25C; results/phase25/p25c.json; results/phase25/p25c_followups.json"
   },
   {
    "id": "X_25reopen",
@@ -1620,6 +1620,42 @@
    "q": "Q8",
    "date": "2026-12-21",
    "src": "PHASE25_RESULTS.md 25C measurements; results/phase25/p25c.json"
+  },
+  {
+   "id": "R_25Cf1",
+   "type": "result",
+   "label": "[E] 25C supply-matched: (e)/(f) supply the missing atom ~8x as often as (c) (239/241 vs 30); completion per supply is not higher (0.28, 0.19 vs 0.40, CIs of the difference include 0); at (c)'s rate, (e)'s supply predicts 15.0 of 17 recovered, 14 observed: the gain is fully explained by supply",
+   "verdict": "finding",
+   "q": "Q8",
+   "date": "2026-12-22",
+   "src": "PHASE25_RESULTS.md 25C follow-ups [E]; results/phase25/p25c_followups.json F1"
+  },
+  {
+   "id": "R_25Cf2",
+   "type": "result",
+   "label": "[E] 25C leave-one-target-out: (e) vs (c) McNemar p=0.039 becomes 0.070 when any one of the 8 (e)-only targets is dropped (10/18 drops keep p<0.05); dropping KNbWO6 (recovered by all arms) leaves p=0.039; (f) vs (c) below 0.05 in 2/18 drops",
+   "verdict": "finding",
+   "q": "Q8",
+   "date": "2026-12-22",
+   "src": "PHASE25_RESULTS.md 25C follow-ups [E]; results/phase25/p25c_followups.json F2"
+  },
+  {
+   "id": "R_25Cf3",
+   "type": "result",
+   "label": "[E] 25C size-matched random control: a random size-|e| subset of (c)'s pool would contain the missing atom for 2.22 of 17 targets (f: 1.95); observed 15 for both, P=3.7e-12 / 6.3e-13",
+   "verdict": "finding",
+   "q": "Q8",
+   "date": "2026-12-22",
+   "src": "PHASE25_RESULTS.md 25C follow-ups [E]; results/phase25/p25c_followups.json F3"
+  },
+  {
+   "id": "R_25Cf4",
+   "type": "result",
+   "label": "[E] 25C provenance: (e)'s missing atoms are written by Base only for a few related targets: LiPO3 for K3LiP2O7 (56) and KLi(PO3)2 (13); KPO3 for KLi(PO3)2 (13), KTiPO5 (1), KTa2PO8 (1); KNbO3 for KTiNbO5 (1); 0 times for each blocked target",
+   "verdict": "finding",
+   "q": "Q8",
+   "date": "2026-12-22",
+   "src": "PHASE25_RESULTS.md 25C follow-ups [E]; results/phase25/p25c_followups.json F4"
   },
   {
    "id": "R_25P1",
@@ -3444,6 +3480,47 @@
    "type": "attacks",
    "w": 0.4,
    "note": "five raters (one human, four non-Claude models) put M1 9th by b1 (0.007); agreement is low (alpha 0.22-0.70), so the ranking itself is weakly determined"
+  },
+  {
+   "s": "X_25C",
+   "t": "R_25Cf1",
+   "type": "yields"
+  },
+  {
+   "s": "X_25C",
+   "t": "R_25Cf2",
+   "type": "yields"
+  },
+  {
+   "s": "X_25C",
+   "t": "R_25Cf3",
+   "type": "yields"
+  },
+  {
+   "s": "X_25C",
+   "t": "R_25Cf4",
+   "type": "yields"
+  },
+  {
+   "s": "R_25Cf1",
+   "t": "C_assoc",
+   "type": "supports",
+   "w": 0.2,
+   "note": "[E] once the atom is put in front of the model, it completes the lab set at a rate no different from (c); what limits recovery is how often the atom is brought, i.e. the join, not the model's ability to use the atom"
+  },
+  {
+   "s": "R_25Cf3",
+   "t": "C_assoc",
+   "type": "supports",
+   "w": 0.2,
+   "note": "[E] the model's own vocabulary picks out the missing atom for 15/17 targets where a size-matched random subset of the database pool would for about 2: the atom is in the model"
+  },
+  {
+   "s": "R_25Cf4",
+   "t": "C_assoc",
+   "type": "supports",
+   "w": 0.1,
+   "note": "[E] Base writes each missing atom for related targets (mixed K-Li phosphates, KTiNbO5) and never for the blocked target; the KNbO3 source is a single sample, hence the low weight"
   }
  ]
 }

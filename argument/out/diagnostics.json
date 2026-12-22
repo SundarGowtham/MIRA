@@ -2,7 +2,7 @@
  "credence": {
   "C_atoms": 0.898,
   "C_outside": 0.812,
-  "C_assoc": 0.738,
+  "C_assoc": 0.811,
   "C_sft_noadd": 0.708,
   "C_wrong": 0.706,
   "C_sft_trade": 0.683,
@@ -740,6 +740,10 @@
      "pass",
      "pass",
      "pass",
+     "finding",
+     "finding",
+     "finding",
+     "finding",
      "finding"
     ],
     "class": "tight"
@@ -887,8 +891,8 @@
    ],
    "Q3": [
     [
-     "X_p13",
-     "R_F23",
+     "X_22B",
+     "R_22B",
      "Q3"
     ],
     [
@@ -897,21 +901,21 @@
      "X_p15a"
     ],
     [
-     "Q3",
      "X_p17",
-     "R_F34c"
+     "R_F34c",
+     "Q3"
     ],
     [
-     "Q3",
-     "X_22B",
-     "R_22B"
+     "X_p13",
+     "R_F23",
+     "Q3"
     ]
    ]
   },
   "betti0": 2,
-  "betti1_cycle_rank": 158,
-  "n_nodes": 179,
-  "n_edges": 335
+  "betti1_cycle_rank": 161,
+  "n_nodes": 183,
+  "n_edges": 342
  },
  "swings": [
   {
