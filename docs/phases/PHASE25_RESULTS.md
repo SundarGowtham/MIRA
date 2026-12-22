@@ -128,3 +128,64 @@ Prereg commit `1fd47fc`. Source: `results/phase25/p25b.json`. Each trace is scor
 - KPO3's summed log-prob across mention traces ranges from -35.15 to -11.55 nats.
 
 **What this says about Q8.** In KNiPO4, writing KPO3 in the reasoning does not raise its answer-slot log-prob by the registered 1 nat (+0.66, CI includes 0). In every one of the 138 mention traces, KPO3 sits far below the potassium source the model actually writes in that slot.
+
+---
+
+## 2026-12-21: 25C (supply rules: own vocabulary (e), periodic neighbors (f))
+
+Prereg commit `1fd47fc`. Source: `results/phase25/p25c.json` (`research/phase25_analysis.py`). Sampling only: Base Qwen3-8B, 23B's harness unchanged, 35 ASTRAL targets × seeds 2311–2313 × 8 generations × 8 children per arm = 6,720 children per arm. Run 2026-12-16 21:48 to 2026-12-17 19:54 UTC in tmux, after 25A and 25B, with nothing else on the GPU. Generation 0 is 23B's stored generation 0, read only. Arm (c) is 23B's stored run (its parse cache, read only), not rerun. Recovery = a child's recipe equals ASTRAL's picked set exactly; validity is not required.
+
+**P-25C-2: HOLDS** (n = 18 Base-unseen sets). Arm (e) recovers **15/18**, arm (f) **15/18** (bar ≥ 8 each). Stored arm (c): 8/18.
+
+**P-25C-3: HOLDS** (n = 6,720 children per arm, 35 targets × 3 seeds). Pooled validity, with the cluster-bootstrap CI over targets and the paired difference against stored (c) on the same 35 targets:
+
+| arm | pooled validity | 95% CI | minus stored (c) (0.331) | 95% CI |
+|---|---|---|---|---|
+| (e) own vocabulary | **0.579** | [0.553, 0.603] | +0.247 | [+0.223, +0.274] |
+| (f) periodic neighbors | **0.521** | [0.496, 0.545] | +0.189 | [+0.157, +0.221] |
+
+Bar: > 0.331 for each arm, as a point estimate. Parse rate: (e) 0.958, (f) 0.950, (c) 0.949.
+
+**Per-target recovery** (number of children writing the exact set; 3 seeds pooled):
+
+| target | missing atom | (e) | (f) | stored (c) |
+|---|---|---|---|---|
+| LiZnPO4 | LiPO3 | 2 | 2 | 0 |
+| LiMnPO4 | LiPO3 | 3 | 2 | 0 |
+| Li2CuP2O7 | LiPO3 | 6 | 7 | 1 |
+| LiMgPO4 | LiPO3 | 2 | 3 | 0 |
+| Li3Pr2(BO3)3 | (none; 18th set) | 3 | 3 | 0 |
+| Li3Sc2(PO4)3 | LiPO3 | 6 | 4 | 0 |
+| Li3V2(PO4)3 | LiPO3 | 4 | 0 | 2 |
+| Li2TiSiO5 | Li2TiO3 | 0 | 0 | 0 |
+| Li2TiGeO5 | Li2TiO3 | 0 | 0 | 6 |
+| Li3Fe2(PO4)3 | LiPO3 | 3 | 2 | 1 |
+| KBaPO4 | KPO3 | 1 | 2 | 0 |
+| KMgPO4 | KPO3 | 1 | 1 | 1 |
+| K3Bi2(PO4)3 | KPO3 | 3 | 1 | 1 |
+| K2Zr(PO4)2 | KPO3 | 0 | 1 | 0 |
+| K3Al2(PO4)3 | KPO3 | 2 | 3 | 0 |
+| KNiPO4 | KPO3 | 4 | 1 | 0 |
+| K3Fe2(PO4)3 | KPO3 | 2 | 1 | 1 |
+| KNbWO6 | KNbO3 | 31 | 20 | 3 |
+| **recovered** | | **15/18** | **15/18** | **8/18** |
+
+Recovered per seed: (e) 10, 10, 10; (f) 10, 7, 8. Neither (e) nor (f) recovers the two Li2TiO3 targets, whose missing atom is in neither pool (25C-0). Stored (c) recovers Li2TiGeO5.
+
+**Li3Pr2(BO3)3 (the 18th set; LiBO2 + Pr6O11).** Recovered by (e) and by (f), 3 children each; not by stored (c). LiBO2 is in both pools and Pr6O11 is in neither, so the model writes Pr6O11 itself.
+
+**Chance rates** (as P-23B-2: per child 1/C(N, k) if every atom of the set is in the pool, else 0). Expected recoveries under chance: (e) 5.74, (f) 3.15. Only 8 (e) and 4 (f) of the 18 targets have a non-zero chance rate, because for the rest an atom of the set is not in the pool. Observed 15 exceeds that ceiling in both arms, so the one-sided Poisson-binomial tail is exactly **0**: the chance model cannot produce the observed count.
+
+**Measurements.**
+- **McNemar on the 18 targets** (exact). (e) vs stored (c): 8 recovered only by (e), 1 only by (c), p = 0.039. (f) vs stored (c): 9 vs 2, p = 0.065. (e) vs (f): 1 vs 1, p = 1.0.
+- **Supply of the missing atom** (swaps whose Y is the target's missing atom, 17 blocked targets): (e) 239, (f) 241; stored (c) 30. Of those swaps, the exact set was completed in (e) 66/239 = 0.28 and (f) 45/241 = 0.19; stored (c) 12/30 = 0.40 (23B). KNbWO6 accounts for 29 of (e)'s 66 completions and 16 of (f)'s 45.
+- **Y kept** (the swapped-in atom appears in the child's recipe): (e) 0.836, (f) 0.809; stored (c) 0.763. Fallback without a swap: 0 in both arms.
+- **Novelty of children vs Base's 1,024 samples** (share of parsed children, cluster-bootstrap CI over the 35 targets):
+
+| arm | new recipe | new atom for the target | new combination | atom new to every ASTRAL target | seen |
+|---|---|---|---|---|---|
+| (e) | 0.661 [0.620, 0.698] | 0.328 [0.269, 0.391] | 0.333 [0.272, 0.392] | 0.042 [0.031, 0.057] | 0.256 [0.221, 0.296] |
+| (f) | 0.711 [0.669, 0.750] | 0.446 [0.391, 0.502] | 0.265 [0.218, 0.312] | 0.196 [0.162, 0.233] | 0.222 [0.181, 0.266] |
+| stored (c) | 0.906 [0.895, 0.916] | 0.824 [0.807, 0.841] | 0.082 [0.067, 0.097] | 0.769 [0.750, 0.789] | 0.072 [0.064, 0.081] |
+
+**What this says about Q8.** Both registered predictions hold: drawing the swapped-in atom from the model's own vocabulary (e) or from one-step periodic neighbors (f) recovers 15 of the 18 Base-unseen sets, against 8 for 23B's element-filtered pool. Both arms are more often valid than (c) (0.58 and 0.52 vs 0.33). Both miss the two Li2TiO3 sets, whose missing atom is in neither pool. Each also misses one set whose atom was supplied: K2Zr(PO4)2 for (e) (7 supplies) and Li3V2(PO4)3 for (f) (12 supplies).

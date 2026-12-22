@@ -1471,9 +1471,9 @@
    "id": "X_25C",
    "type": "experiment",
    "label": "25C supply rules: own vocabulary (e) and periodic neighbors (f)",
-   "date": "2026-12-18",
+   "date": "2026-12-21",
    "phase": "25",
-   "status": "running",
+   "status": "done",
    "family": "generate",
    "hypothetical": {
     "strength": 0.5,
@@ -1483,7 +1483,8 @@
      "C_outside": -1
     }
    },
-   "note": "Not a rerun of 23B: adds two new supply pools, reuses 23B's stored generation 0 read-only, does not rerun arm (c) (compared to its stored 8/18, validity 0.331). Same data as X_ops (D_ASTRAL, D_MP); new method M_supply. C_outside -1: if the model's own vocabulary supplies the atom as well as the database, the supply need not come from outside the model, only the join does. 25C-0 (P-25C-1 holds; Gate C0 pass, results/phase25/p25c0.json) and Gate S25 (pass, runs/phase25/gate_s25.json) done 2026-12-16; user cleared S25; full run launched 2026-12-16 21:48 UTC after 25A/25B, not concurrently."
+   "note": "Not a rerun of 23B: adds two new supply pools, reuses 23B's stored generation 0 read-only, does not rerun arm (c) (compared to its stored 8/18, validity 0.331). Same data as X_ops (D_ASTRAL, D_MP); new method M_supply. C_outside -1: if the model's own vocabulary supplies the atom as well as the database, the supply need not come from outside the model, only the join does. 25C-0 (P-25C-1 holds; Gate C0 pass, results/phase25/p25c0.json) and Gate S25 (pass, runs/phase25/gate_s25.json) done 2026-12-16; user cleared S25; full run launched 2026-12-16 21:48 UTC after 25A/25B, not concurrently. Done 2026-12-21: generation 2026-12-16 21:48 to 2026-12-17 19:54 UTC; analysis research/phase25_analysis.py -> results/phase25/p25c.json. P-25C-2 holds (15/18 each), P-25C-3 holds (validity 0.579, 0.521).",
+   "src": "docs/phases/PHASE25_RESULTS.md 25C; results/phase25/p25c.json"
   },
   {
    "id": "X_25reopen",
@@ -1534,10 +1535,10 @@
   {
    "id": "X_25P",
    "type": "experiment",
-   "label": "25P scoring the question map (Stage 1 built; Stage 2 waits on Gate G-A2)",
-   "date": "2026-12-20",
+   "label": "25P scoring the question map (internal decision support)",
+   "date": "2026-12-21",
    "phase": "25P",
-   "status": "planned",
+   "status": "done",
    "family": "analysis",
    "hypothetical": {
     "strength": 0.3,
@@ -1545,8 +1546,8 @@
      "C_M1central": 1
     }
    },
-   "note": "Stage 1 (candidates, sheets, OpenAlex counts, rate form, prereg) built 2026-12-16; no rater called. Gate G-A2: Stage 2 only after research/priority/ratings/gowtham.csv is committed. Prereg docs/phases/PHASE25P_PREREG.md.",
-   "src": "docs/phases/PHASE25P_PREREG.md; results/priority/openalex_counts.json; results/priority/openalex_counts.md; results/priority/openalex_adherence.json"
+   "note": "Stage 1 (candidates, sheets, OpenAlex counts, rate form, prereg) built 2026-12-16; no rater called. Gate G-A2: Stage 2 only after research/priority/ratings/gowtham.csv is committed. Prereg docs/phases/PHASE25P_PREREG.md. User changes in chat: 2026-12-16 internal decision support, prereg/gate ceremony dropped, crowding replaced by on-point-weighted v2 (GLM-5.3 labels); 2026-12-17 C12 and C13 crowding set to missing; 2026-12-21 raters = Gowtham + gemini-4-carbon, z-ai/glm-5.3, nvidia/nemotron-3-ultra-550b-a55b (paid endpoints after the free ones failed), Qwen3-32B-AWQ local; also report the ranking without Gowtham. Inputs frozen 2026-12-21T21:53:11Z before the ranking was viewed. Unlock value not computed (mira_question_map.html not supplied).",
+   "src": "results/priority/REPORT.md; results/priority/stage2.json; results/priority/inputs_frozen.json; results/priority/gowtham_ratings_hash.json; results/priority/b1.png; results/priority/rater_calls_gemini.jsonl; results/priority/rater_calls_glm.jsonl; results/priority/rater_calls_nemotron.jsonl; results/priority/rater_calls_qwen32b.jsonl; results/priority/onpoint_crowding.json; results/priority/onpoint_crowding.md; results/priority/onpoint_hits.json; results/priority/onpoint_labels_glm.jsonl; results/priority/onpoint_labels_gemini.jsonl; docs/phases/PHASE25P_PREREG.md; results/priority/openalex_counts.json; results/priority/openalex_counts.md; results/priority/openalex_adherence.json; aborted, not used: results/priority/rater_calls_gemini_aborted_seedbug_20261221.jsonl; results/priority/rater_calls_nemotron_aborted_seedbug_20261221.jsonl; results/priority/rater_calls_glm_aborted_free429_20261221.jsonl"
   },
   {
    "id": "R_25C1",
@@ -1592,6 +1593,60 @@
    "q": "Q8",
    "date": "2026-12-16",
    "src": "PHASE25_RESULTS.md P-25B-1; results/phase25/p25b.json"
+  },
+  {
+   "id": "R_25C2",
+   "type": "result",
+   "label": "Own-vocabulary (e) and periodic-neighbor (f) supply each recover 15/18 Base-unseen ASTRAL sets vs stored (c) 8/18 (P-25C-2 holds)",
+   "verdict": "pass",
+   "q": "Q8",
+   "date": "2026-12-21",
+   "src": "PHASE25_RESULTS.md P-25C-2; results/phase25/p25c.json"
+  },
+  {
+   "id": "R_25C3",
+   "type": "result",
+   "label": "Pooled validity (e) 0.579 [0.553, 0.603], (f) 0.521 [0.496, 0.545] vs stored (c) 0.331 (P-25C-3 holds)",
+   "verdict": "pass",
+   "q": "Q8",
+   "date": "2026-12-21",
+   "src": "PHASE25_RESULTS.md P-25C-3; results/phase25/p25c.json"
+  },
+  {
+   "id": "R_25Cmc",
+   "type": "result",
+   "label": "[E] 25C McNemar vs stored (c) on 18 targets: (e) 8 vs 1, p=0.039; (f) 9 vs 2, p=0.065; chance ceiling 8 (e) / 4 (f) targets, observed 15",
+   "verdict": "finding",
+   "q": "Q8",
+   "date": "2026-12-21",
+   "src": "PHASE25_RESULTS.md 25C measurements; results/phase25/p25c.json"
+  },
+  {
+   "id": "R_25P1",
+   "type": "result",
+   "label": "M1 first-rank acceptability b1 0.007; highest Q3 0.262 (P-25P-1 fails; internal decision support)",
+   "verdict": "fail",
+   "q": "Q_frame",
+   "date": "2026-12-21",
+   "src": "results/priority/REPORT.md P-25P-1; results/priority/stage2.json"
+  },
+  {
+   "id": "R_25P2",
+   "type": "result",
+   "label": "C1 ranks 16th of 18 by holistic acceptability (P-25P-2 holds; internal decision support)",
+   "verdict": "pass",
+   "q": "Q_frame",
+   "date": "2026-12-21",
+   "src": "results/priority/REPORT.md P-25P-2; results/priority/stage2.json"
+  },
+  {
+   "id": "R_25P3",
+   "type": "result",
+   "label": "Rater agreement alpha: I 0.432, B 0.698, N 0.223, A 0.320; Innovation lowest, Attack and Importance below 0.667 (P-25P-3 fails)",
+   "verdict": "fail",
+   "q": "Q_frame",
+   "date": "2026-12-21",
+   "src": "results/priority/REPORT.md Agreement; results/priority/stage2.json"
   }
  ],
  "edges": [
@@ -3324,6 +3379,71 @@
    "type": "attacks",
    "w": 0.15,
    "note": "failed half: mentioning KPO3 in the reasoning does not detectably raise it in the answer slot (one target, KNiPO4); the held half (below the written source 138/138) is consistent with the claim, so weight is low"
+  },
+  {
+   "s": "X_25C",
+   "t": "R_25C2",
+   "type": "yields"
+  },
+  {
+   "s": "X_25C",
+   "t": "R_25C3",
+   "type": "yields"
+  },
+  {
+   "s": "X_25C",
+   "t": "R_25Cmc",
+   "type": "yields"
+  },
+  {
+   "s": "R_25C2",
+   "t": "C_assoc",
+   "type": "supports",
+   "w": 0.5,
+   "note": "the atom drawn from the model's own vocabulary (atoms it writes for other ASTRAL targets) recovers 15/18, so the missing piece is the join to the target, not the atom; exact-set recovery, validity not required"
+  },
+  {
+   "s": "R_25C2",
+   "t": "C_outside",
+   "type": "attacks",
+   "w": 0.3,
+   "note": "supply from the model's own vocabulary works as well as or better than an outside database pool (15 vs 8 of 18); the pool is still chosen by an outside rule (element filter + vocabulary), so only the join, not the atom, needs outside help"
+  },
+  {
+   "s": "R_25C2",
+   "t": "C_atoms",
+   "type": "attacks",
+   "w": 0.2,
+   "note": "the atoms that recover the sets come from the model's own vocabulary, not from outside; the second half of C_atoms ('new atoms need outside supply') does not hold for these 15 sets"
+  },
+  {
+   "s": "R_25C3",
+   "t": "C_assoc",
+   "type": "supports",
+   "w": 0.15,
+   "note": "vocabulary-restricted pools cost less validity than the element-filtered database pool (0.58/0.52 vs 0.33)"
+  },
+  {
+   "s": "X_25P",
+   "t": "R_25P1",
+   "type": "yields"
+  },
+  {
+   "s": "X_25P",
+   "t": "R_25P2",
+   "type": "yields"
+  },
+  {
+   "s": "X_25P",
+   "t": "R_25P3",
+   "type": "yields"
+  },
+  {
+   "s": "R_25P1",
+   "t": "C_M1central",
+   "type": "attacks",
+   "w": 0.4,
+   "note": "five raters (one human, four non-Claude models) put M1 9th by b1 (0.007); agreement is low (alpha 0.22-0.70), so the ranking itself is weakly determined"
   }
  ]
 }

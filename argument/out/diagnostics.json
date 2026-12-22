@@ -1,22 +1,22 @@
 {
  "credence": {
-  "C_atoms": 0.913,
-  "C_outside": 0.82,
+  "C_atoms": 0.898,
+  "C_outside": 0.812,
+  "C_assoc": 0.738,
   "C_sft_noadd": 0.708,
   "C_wrong": 0.706,
   "C_sft_trade": 0.683,
   "C_cap": 0.674,
   "C_sig": 0.668,
   "C_reweight": 0.664,
-  "C_assoc": 0.622,
   "C_nojudge": 0.618,
   "C_data_limit": 0.571,
-  "C_M1central": 0.5,
-  "C_new": 0.385,
+  "C_M1central": 0.473,
+  "C_new": 0.381,
   "C_better": 0.249,
   "C_bottleneck": 0.135,
   "C_learned_vs_hand": 0.115,
-  "C_root": 0.086
+  "C_root": 0.085
  },
  "headline": [
   "C_root",
@@ -34,8 +34,8 @@
     "A_ref"
    ],
    "value": 0.15,
-   "d_headline": -2.8546370901409333,
-   "d_root": -0.20317025344758616
+   "d_headline": -2.834073071957861,
+   "d_root": -0.20115569590435017
   },
   {
    "param": "risk",
@@ -44,8 +44,8 @@
     "A_scale"
    ],
    "value": 0.2,
-   "d_headline": -1.4188051338545111,
-   "d_root": -0.10793419714403013
+   "d_headline": -1.412962110335598,
+   "d_root": -0.10686396344918601
   },
   {
    "param": "risk",
@@ -54,8 +54,8 @@
     "A_whole"
    ],
    "value": 0.25,
-   "d_headline": -1.2558443892402156,
-   "d_root": -0.23025962057393096
+   "d_headline": -1.2535612240245482,
+   "d_root": -0.22797645535826352
   },
   {
    "param": "q",
@@ -64,8 +64,8 @@
     "D_INT"
    ],
    "value": 0.5,
-   "d_headline": 0.6468200674910038,
-   "d_root": 0.06502150580290765
+   "d_headline": 0.7005545026524566,
+   "d_root": 0.06831018419242484
   },
   {
    "param": "risk",
@@ -74,8 +74,8 @@
     "A_public"
    ],
    "value": 0.2,
-   "d_headline": -0.5886770574563511,
-   "d_root": -0.10793419714403014
+   "d_headline": -0.587606823761507,
+   "d_root": -0.10686396344918601
   },
   {
    "param": "risk",
@@ -84,8 +84,8 @@
     "A_sameT"
    ],
    "value": 0.05,
-   "d_headline": -0.4957280483842956,
-   "d_root": -0.0908919554897096
+   "d_headline": -0.49482679895705856,
+   "d_root": -0.08999070606247246
   },
   {
    "param": "q",
@@ -94,8 +94,8 @@
     "D_ASTRAL"
    ],
    "value": 0.55,
-   "d_headline": 0.22094338096659094,
-   "d_root": 0.026974310241553622
+   "d_headline": 0.22192678342116248,
+   "d_root": 0.026833196362935845
   },
   {
    "param": "w",
@@ -105,8 +105,8 @@
     "C_sft_noadd"
    ],
    "value": 0.8,
-   "d_headline": 0.17916528878175506,
-   "d_root": 0.03281669642096325
+   "d_headline": 0.17738875517077318,
+   "d_root": 0.0324912987695005
   },
   {
    "param": "q",
@@ -115,8 +115,8 @@
     "D_LEE"
    ],
    "value": 0.2,
-   "d_headline": 0.15166976103403218,
-   "d_root": 0.02620765740739068
+   "d_headline": 0.15135969037546368,
+   "d_root": 0.025947792427037025
   },
   {
    "param": "q",
@@ -125,8 +125,8 @@
     "D_ARROWS3"
    ],
    "value": 0.7,
-   "d_headline": 0.14601836415959785,
-   "d_root": 0.026772531227819106
+   "d_headline": 0.14575289810922237,
+   "d_root": 0.02650706517744359
   },
   {
    "param": "q",
@@ -135,8 +135,8 @@
     "D_PG"
    ],
    "value": 0.7,
-   "d_headline": 0.14111939897176073,
-   "d_root": 0.0258743038080679
+   "d_headline": 0.14086283939658667,
+   "d_root": 0.02561774423289382
   },
   {
    "param": "w",
@@ -146,8 +146,8 @@
     "C_nojudge"
    ],
    "value": 0.15,
-   "d_headline": 0.11378450168536475,
-   "d_root": 0.020862438379899
+   "d_headline": 0.11357763782662886,
+   "d_root": 0.02065557452116309
   },
   {
    "param": "w",
@@ -157,8 +157,8 @@
     "C_nojudge"
    ],
    "value": 0.4,
-   "d_headline": 0.11378450168536475,
-   "d_root": 0.020862438379899
+   "d_headline": 0.11357763782662886,
+   "d_root": 0.02065557452116309
   },
   {
    "param": "w",
@@ -168,8 +168,8 @@
     "C_nojudge"
    ],
    "value": 0.1,
-   "d_headline": 0.11378450168536475,
-   "d_root": 0.020862438379899
+   "d_headline": 0.11357763782662886,
+   "d_root": 0.02065557452116309
   },
   {
    "param": "w",
@@ -179,8 +179,8 @@
     "C_wrong"
    ],
    "value": 0.2,
-   "d_headline": 0.09717180408656044,
-   "d_root": 0.017816492975688217
+   "d_headline": 0.09699514264272639,
+   "d_root": 0.017639831531854153
   },
   {
    "param": "risk",
@@ -189,8 +189,8 @@
     "A_scalar"
    ],
    "value": 0.1,
-   "d_headline": -0.09594150857247123,
-   "d_root": -0.09594150857247123
+   "d_headline": -0.0949901897326098,
+   "d_root": -0.0949901897326098
   },
   {
    "param": "w",
@@ -200,8 +200,8 @@
     "C_wrong"
    ],
    "value": 0.5,
-   "d_headline": 0.09493997029826097,
-   "d_root": 0.017407285269955806
+   "d_headline": 0.09476736639954658,
+   "d_root": 0.017234681371241387
   },
   {
    "param": "sev",
@@ -211,8 +211,8 @@
     "R_F28"
    ],
    "value": 0.4,
-   "d_headline": -0.07911664191521749,
-   "d_root": -0.014506071058296505
+   "d_headline": -0.07897280533295549,
+   "d_root": -0.01436223447603449
   },
   {
    "param": "sev",
@@ -222,8 +222,8 @@
     "R_F24"
    ],
    "value": 0.3,
-   "d_headline": -0.07773744326924836,
-   "d_root": -0.014253194380550577
+   "d_headline": -0.07759611411418113,
+   "d_root": -0.014111865225483324
   },
   {
    "param": "w",
@@ -233,30 +233,8 @@
     "C_nojudge"
    ],
    "value": 0.4,
-   "d_headline": -0.07637485838387785,
-   "d_root": -0.014003363843110342
-  },
-  {
-   "param": "w",
-   "name": "R_F27 -sup-> C_nojudge",
-   "ref": [
-    "R_F27",
-    "C_nojudge"
-   ],
-   "value": 0.8,
-   "d_headline": 0.07147507270678087,
-   "d_root": 0.013104985986292821
-  },
-  {
-   "param": "w",
-   "name": "R_F24 -sup-> C_wrong",
-   "ref": [
-    "R_F24",
-    "C_wrong"
-   ],
-   "value": 0.8,
-   "d_headline": 0.0680202628605923,
-   "d_root": 0.012471545082981752
+   "d_headline": -0.0762360064516579,
+   "d_root": -0.013864511910890385
   },
   {
    "param": "w",
@@ -266,8 +244,8 @@
     "C_outside"
    ],
    "value": 0.5,
-   "d_headline": 0.05929708602345586,
-   "d_root": 0.0039648110030889635
+   "d_headline": 0.07460841762792511,
+   "d_root": 0.004988580299160782
   },
   {
    "param": "w",
@@ -277,8 +255,8 @@
     "C_outside"
    ],
    "value": 0.7,
-   "d_headline": 0.05929708602345586,
-   "d_root": 0.0039648110030889635
+   "d_headline": 0.07460841762792511,
+   "d_root": 0.004988580299160782
   },
   {
    "param": "w",
@@ -288,8 +266,30 @@
     "C_outside"
    ],
    "value": 0.5,
-   "d_headline": 0.05929708602345586,
-   "d_root": 0.0039648110030889635
+   "d_headline": 0.07460841762792511,
+   "d_root": 0.004988580299160782
+  },
+  {
+   "param": "w",
+   "name": "R_F27 -sup-> C_nojudge",
+   "ref": [
+    "R_F27",
+    "C_nojudge"
+   ],
+   "value": 0.8,
+   "d_headline": 0.07134512874143804,
+   "d_root": 0.01297504202094999
+  },
+  {
+   "param": "w",
+   "name": "R_F24 -sup-> C_wrong",
+   "ref": [
+    "R_F24",
+    "C_wrong"
+   ],
+   "value": 0.8,
+   "d_headline": 0.06789659984990846,
+   "d_root": 0.012347882072297907
   }
  ],
  "revisits": {
@@ -733,36 +733,36 @@
    {
     "x": "X_25C",
     "label": "25C supply rules: own vocabulary (e) and periodic neighbors (f)",
-    "date": "2026-12-18",
-    "status": "running",
+    "date": "2026-12-21",
+    "status": "done",
     "scale": 2.37,
     "verdicts": [
-     "pass"
+     "pass",
+     "pass",
+     "pass",
+     "finding"
     ],
-    "class": "tight? (predicted)"
+    "class": "tight"
    }
   ],
   "Q_frame": [
    {
     "x": "X_25P",
-    "label": "25P scoring the question map (Stage 1 built; Stage 2 waits on Gate G-A2)",
-    "date": "2026-12-20",
-    "status": "planned",
+    "label": "25P scoring the question map (internal decision support)",
+    "date": "2026-12-21",
+    "status": "done",
     "scale": 0.27,
-    "verdicts": [],
+    "verdicts": [
+     "fail",
+     "pass",
+     "fail"
+    ],
     "class": "first"
    }
   ]
  },
  "flags": {
-  "reproposed_after_cancel": [
-   {
-    "planned": "X_25C",
-    "cancelled": "X_xfer",
-    "cancelled_on": "2026-12-10",
-    "note": "cancelled 2026-12-17: required training; Phase 25 is analysis-only (user decision relayed from chat)"
-   }
-  ],
+  "reproposed_after_cancel": [],
   "known_confound_reuse": [
    {
     "experiment": "X_22B",
@@ -873,28 +873,28 @@
   "loop_examples": {
    "Q2": [
     [
+     "R_22D",
      "Q2",
-     "X_22D",
-     "R_22D"
+     "X_22D"
     ]
    ],
    "Q8": [
     [
+     "Q8",
      "X_atoms",
-     "R_23Au",
-     "Q8"
+     "R_23Au"
     ]
    ],
    "Q3": [
     [
-     "Q3",
      "X_p13",
-     "R_F23"
+     "R_F23",
+     "Q3"
     ],
     [
+     "R_F27",
      "Q3",
-     "X_p15a",
-     "R_F27"
+     "X_p15a"
     ],
     [
      "Q3",
@@ -908,10 +908,10 @@
     ]
    ]
   },
-  "betti0": 3,
-  "betti1_cycle_rank": 154,
-  "n_nodes": 173,
-  "n_edges": 324
+  "betti0": 2,
+  "betti1_cycle_rank": 158,
+  "n_nodes": 179,
+  "n_edges": 335
  },
  "swings": [
   {
@@ -920,26 +920,8 @@
    "effective_strength": 0.536,
    "swing_all_claims": 0.657,
    "swing_headline": 0.189,
-   "root_if_pass": 0.063,
-   "root_if_fail": 0.098
-  },
-  {
-   "x": "X_25C",
-   "label": "25C supply rules: own vocabulary (e) and periodic neighbors (f)",
-   "effective_strength": 0.208,
-   "swing_all_claims": 0.3,
-   "swing_headline": 0.039,
-   "root_if_pass": 0.085,
-   "root_if_fail": 0.087
-  },
-  {
-   "x": "X_25P",
-   "label": "25P scoring the question map (Stage 1 built; Stage 2 waits on Gate G-A2)",
-   "effective_strength": 0.041,
-   "swing_all_claims": 0.041,
-   "swing_headline": 0.0,
-   "root_if_pass": 0.086,
-   "root_if_fail": 0.086
+   "root_if_pass": 0.062,
+   "root_if_fail": 0.097
   }
  ],
  "trajectory": [
@@ -1366,6 +1348,25 @@
     "C_data_limit": 0.571
    },
    "headline_movement": 0.0
+  },
+  {
+   "date": "2026-12-21",
+   "experiments": [
+    "X_25C",
+    "X_25P"
+   ],
+   "credence": {
+    "C_root": 0.085,
+    "C_new": 0.381,
+    "C_reweight": 0.664,
+    "C_outside": 0.812,
+    "C_better": 0.249,
+    "C_bottleneck": 0.135,
+    "C_nojudge": 0.618,
+    "C_learned_vs_hand": 0.115,
+    "C_data_limit": 0.571
+   },
+   "headline_movement": 0.013
   }
  ],
  "tensions": {
@@ -1392,11 +1393,25 @@
     "p": 0.664
    },
    {
+    "claim": "C_atoms",
+    "for": 1.282,
+    "against": 0.192,
+    "balance": 0.15,
+    "p": 0.898
+   },
+   {
     "claim": "C_learned_vs_hand",
     "for": 0.147,
     "against": 1.0,
     "balance": 0.147,
     "p": 0.115
+   },
+   {
+    "claim": "C_outside",
+    "for": 1.654,
+    "against": 0.125,
+    "balance": 0.075,
+    "p": 0.812
    }
   ],
   "reversals": [
@@ -1421,6 +1436,17 @@
     "later_sign": -1,
     "status": "standing",
     "weight": 0.13
+   },
+   {
+    "claim": "C_outside",
+    "earlier": "R_20h",
+    "earlier_date": "2026-11-24",
+    "earlier_sign": 1,
+    "later": "R_25C2",
+    "later_date": "2026-12-21",
+    "later_sign": -1,
+    "status": "standing",
+    "weight": 0.125
    },
    {
     "claim": "C_sft_noadd",

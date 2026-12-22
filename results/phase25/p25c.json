@@ -1,0 +1,1069 @@
+{
+ "prereg_commit": "1fd47fcbc48b6576c72deaff508cbfc76c08a6a7",
+ "prereg_blob_sha": "072f9dd27f2d0b11c24bc5db27eeb6110fce5ed9",
+ "repo_head_at_run": "617666844d1a2e10e642f4872b01ef5680c76ab4",
+ "seed": 20261216,
+ "block": "25C",
+ "unseen_targets": [
+  "LiZnPO4",
+  "LiMnPO4",
+  "Li2CuP2O7",
+  "LiMgPO4",
+  "Li3Pr2(BO3)3",
+  "Li3Sc2(PO4)3",
+  "Li3V2(PO4)3",
+  "Li2TiSiO5",
+  "Li2TiGeO5",
+  "Li3Fe2(PO4)3",
+  "KBaPO4",
+  "KMgPO4",
+  "K3Bi2(PO4)3",
+  "K2Zr(PO4)2",
+  "K3Al2(PO4)3",
+  "KNiPO4",
+  "K3Fe2(PO4)3",
+  "KNbWO6"
+ ],
+ "P_25C_2": {
+  "statement": "(e) and (f) each recover >= 8 of the 18 Base-unseen ASTRAL sets (n = 18).",
+  "n": 18,
+  "e": 15,
+  "f": 15,
+  "stored_c_23B": 8,
+  "holds_e": true,
+  "holds_f": true,
+  "holds": true
+ },
+ "P_25C_3": {
+  "statement": "pooled validity of (e) and of (f) each exceeds 0.331 (23B arm (c)), point estimate (n = all children, 35 targets x 3 seeds).",
+  "bar": 0.331,
+  "stored_c_23B": 0.3313988095238095,
+  "e": {
+   "pooled_validity": 0.5787202380952381,
+   "ci95": [
+    0.553422619047619,
+    0.6032738095238095
+   ],
+   "paired_diff_vs_stored_c": {
+    "point": 0.24732142857142858,
+    "ci95": [
+     0.2229166666666667,
+     0.273813244047619
+    ],
+    "stored_c_recomputed": 0.3313988095238095
+   },
+   "n_children": 6720,
+   "n_targets": 35
+  },
+  "f": {
+   "pooled_validity": 0.5205357142857143,
+   "ci95": [
+    0.4961309523809524,
+    0.5446428571428571
+   ],
+   "paired_diff_vs_stored_c": {
+    "point": 0.1891369047619048,
+    "ci95": [
+     0.1571428571428572,
+     0.22142857142857142
+    ],
+    "stored_c_recomputed": 0.3313988095238095
+   },
+   "n_children": 6720,
+   "n_targets": 35
+  },
+  "holds_e": true,
+  "holds_f": true,
+  "holds": true
+ },
+ "mcnemar_vs_stored_c_18": {
+  "e_vs_c": {
+   "only_first": 8,
+   "only_second": 1,
+   "exact_mcnemar_p": 0.0390625
+  },
+  "f_vs_c": {
+   "only_first": 9,
+   "only_second": 2,
+   "exact_mcnemar_p": 0.0654296875
+  },
+  "e_vs_f": {
+   "only_first": 1,
+   "only_second": 1,
+   "exact_mcnemar_p": 1.0
+  }
+ },
+ "li3pr2_row": {
+  "e": {
+   "recovered": true,
+   "n_exact_children": 3,
+   "pool_contains": {
+    "LiBO2": true,
+    "Pr6O11": false
+   }
+  },
+  "f": {
+   "recovered": true,
+   "n_exact_children": 3,
+   "pool_contains": {
+    "LiBO2": true,
+    "Pr6O11": false
+   }
+  },
+  "c": {
+   "recovered": false,
+   "n_exact_children": 0,
+   "pool_contains": null
+  }
+ },
+ "arms": {
+  "e": {
+   "n_children": 6720,
+   "parse_rate": 0.9577380952380953,
+   "validity_rate": 0.5787202380952381,
+   "recovered_unseen": [
+    "LiZnPO4",
+    "LiMnPO4",
+    "Li2CuP2O7",
+    "LiMgPO4",
+    "Li3Pr2(BO3)3",
+    "Li3Sc2(PO4)3",
+    "Li3V2(PO4)3",
+    "Li3Fe2(PO4)3",
+    "KBaPO4",
+    "KMgPO4",
+    "K3Bi2(PO4)3",
+    "K3Al2(PO4)3",
+    "KNiPO4",
+    "K3Fe2(PO4)3",
+    "KNbWO6"
+   ],
+   "n_recovered_unseen": 15,
+   "recovered_unseen_by_seed": {
+    "2311": [
+     "K3Bi2(PO4)3",
+     "K3Fe2(PO4)3",
+     "KBaPO4",
+     "KMgPO4",
+     "KNbWO6",
+     "KNiPO4",
+     "Li2CuP2O7",
+     "Li3Fe2(PO4)3",
+     "Li3Sc2(PO4)3",
+     "Li3V2(PO4)3"
+    ],
+    "2312": [
+     "K3Bi2(PO4)3",
+     "KNbWO6",
+     "KNiPO4",
+     "Li2CuP2O7",
+     "Li3Fe2(PO4)3",
+     "Li3Sc2(PO4)3",
+     "Li3V2(PO4)3",
+     "LiMgPO4",
+     "LiMnPO4",
+     "LiZnPO4"
+    ],
+    "2313": [
+     "K3Al2(PO4)3",
+     "K3Bi2(PO4)3",
+     "KNbWO6",
+     "Li2CuP2O7",
+     "Li3Fe2(PO4)3",
+     "Li3Pr2(BO3)3",
+     "Li3Sc2(PO4)3",
+     "Li3V2(PO4)3",
+     "LiMgPO4",
+     "LiMnPO4"
+    ]
+   },
+   "recovery_count_per_unseen_target": {
+    "LiZnPO4": 2,
+    "LiMnPO4": 3,
+    "Li2CuP2O7": 6,
+    "LiMgPO4": 2,
+    "Li3Pr2(BO3)3": 3,
+    "Li3Sc2(PO4)3": 6,
+    "Li3V2(PO4)3": 4,
+    "Li2TiSiO5": 0,
+    "Li2TiGeO5": 0,
+    "Li3Fe2(PO4)3": 3,
+    "KBaPO4": 1,
+    "KMgPO4": 1,
+    "K3Bi2(PO4)3": 3,
+    "K2Zr(PO4)2": 0,
+    "K3Al2(PO4)3": 2,
+    "KNiPO4": 4,
+    "K3Fe2(PO4)3": 2,
+    "KNbWO6": 31
+   },
+   "hits_all_35": {
+    "n": 31,
+    "targets": [
+     "BaLiBO3",
+     "BaNaBO3",
+     "K3Al2(PO4)3",
+     "K3Bi2(PO4)3",
+     "K3Fe2(PO4)3",
+     "K3LiP2O7",
+     "KBaPO4",
+     "KMgPO4",
+     "KNbWO6",
+     "KNiPO4",
+     "KTa2PO8",
+     "KTiNbO5",
+     "KTiPO5",
+     "Li2CuP2O7",
+     "Li3Fe2(PO4)3",
+     "Li3Pr2(BO3)3",
+     "Li3Sc2(PO4)3",
+     "Li3V2(PO4)3",
+     "Li3Y2(BO3)3",
+     "LiGeBO4",
+     "LiMgPO4",
+     "LiMnPO4",
+     "LiNbGeO5",
+     "LiNbWO6",
+     "LiSi2BO6",
+     "LiZnBO3",
+     "LiZnPO4",
+     "Na2Al2B2O7",
+     "NaSiBO4",
+     "NaSrBO3",
+     "SrLiBO3"
+    ]
+   },
+   "chance": {
+    "LiZnPO4": {
+     "pool_size": 18,
+     "k": 2,
+     "all_atoms_in_pool": true,
+     "n_children": 192,
+     "p_at_least_one": 0.7160681132185338
+    },
+    "LiMnPO4": {
+     "pool_size": 15,
+     "k": 2,
+     "all_atoms_in_pool": false,
+     "n_children": 192,
+     "p_at_least_one": 0.0
+    },
+    "Li2CuP2O7": {
+     "pool_size": 15,
+     "k": 2,
+     "all_atoms_in_pool": false,
+     "n_children": 192,
+     "p_at_least_one": 0.0
+    },
+    "LiMgPO4": {
+     "pool_size": 20,
+     "k": 2,
+     "all_atoms_in_pool": true,
+     "n_children": 192,
+     "p_at_least_one": 0.6369428297665285
+    },
+    "Li3Pr2(BO3)3": {
+     "pool_size": 9,
+     "k": 2,
+     "all_atoms_in_pool": false,
+     "n_children": 192,
+     "p_at_least_one": 0.0
+    },
+    "Li3Sc2(PO4)3": {
+     "pool_size": 15,
+     "k": 2,
+     "all_atoms_in_pool": false,
+     "n_children": 192,
+     "p_at_least_one": 0.0
+    },
+    "Li3V2(PO4)3": {
+     "pool_size": 15,
+     "k": 2,
+     "all_atoms_in_pool": false,
+     "n_children": 192,
+     "p_at_least_one": 0.0
+    },
+    "Li2TiSiO5": {
+     "pool_size": 7,
+     "k": 2,
+     "all_atoms_in_pool": false,
+     "n_children": 192,
+     "p_at_least_one": 0.0
+    },
+    "Li2TiGeO5": {
+     "pool_size": 7,
+     "k": 2,
+     "all_atoms_in_pool": false,
+     "n_children": 192,
+     "p_at_least_one": 0.0
+    },
+    "Li3Fe2(PO4)3": {
+     "pool_size": 18,
+     "k": 2,
+     "all_atoms_in_pool": true,
+     "n_children": 192,
+     "p_at_least_one": 0.7160681132185338
+    },
+    "KBaPO4": {
+     "pool_size": 19,
+     "k": 2,
+     "all_atoms_in_pool": true,
+     "n_children": 192,
+     "p_at_least_one": 0.6757054057737664
+    },
+    "KMgPO4": {
+     "pool_size": 21,
+     "k": 2,
+     "all_atoms_in_pool": true,
+     "n_children": 192,
+     "p_at_least_one": 0.6000715090617519
+    },
+    "K3Bi2(PO4)3": {
+     "pool_size": 15,
+     "k": 2,
+     "all_atoms_in_pool": false,
+     "n_children": 192,
+     "p_at_least_one": 0.0
+    },
+    "K2Zr(PO4)2": {
+     "pool_size": 15,
+     "k": 2,
+     "all_atoms_in_pool": false,
+     "n_children": 192,
+     "p_at_least_one": 0.0
+    },
+    "K3Al2(PO4)3": {
+     "pool_size": 18,
+     "k": 2,
+     "all_atoms_in_pool": true,
+     "n_children": 192,
+     "p_at_least_one": 0.7160681132185338
+    },
+    "KNiPO4": {
+     "pool_size": 15,
+     "k": 2,
+     "all_atoms_in_pool": false,
+     "n_children": 192,
+     "p_at_least_one": 0.0
+    },
+    "K3Fe2(PO4)3": {
+     "pool_size": 19,
+     "k": 2,
+     "all_atoms_in_pool": true,
+     "n_children": 192,
+     "p_at_least_one": 0.6757054057737664
+    },
+    "KNbWO6": {
+     "pool_size": 7,
+     "k": 2,
+     "all_atoms_in_pool": true,
+     "n_children": 192,
+     "p_at_least_one": 0.9999145613104498
+    }
+   },
+   "chance_test": {
+    "expected_under_chance": 5.736544051341864,
+    "p_value_one_sided": 0.0
+   },
+   "swap_stats": {
+    "n_swaps": 6720,
+    "kept_y_share": 0.8358630952380952,
+    "fallback_no_swap": 0,
+    "supply_of_missing_atom": {
+     "LiZnPO4": {
+      "n_supplied": 13,
+      "n_kept": 11,
+      "n_completed_exact_set": 1
+     },
+     "LiMnPO4": {
+      "n_supplied": 19,
+      "n_kept": 18,
+      "n_completed_exact_set": 3
+     },
+     "Li2CuP2O7": {
+      "n_supplied": 13,
+      "n_kept": 13,
+      "n_completed_exact_set": 6
+     },
+     "LiMgPO4": {
+      "n_supplied": 16,
+      "n_kept": 13,
+      "n_completed_exact_set": 2
+     },
+     "Li3Sc2(PO4)3": {
+      "n_supplied": 15,
+      "n_kept": 10,
+      "n_completed_exact_set": 6
+     },
+     "Li3V2(PO4)3": {
+      "n_supplied": 12,
+      "n_kept": 11,
+      "n_completed_exact_set": 4
+     },
+     "Li2TiSiO5": {
+      "n_supplied": 0,
+      "n_kept": 0,
+      "n_completed_exact_set": 0
+     },
+     "Li2TiGeO5": {
+      "n_supplied": 0,
+      "n_kept": 0,
+      "n_completed_exact_set": 0
+     },
+     "Li3Fe2(PO4)3": {
+      "n_supplied": 17,
+      "n_kept": 14,
+      "n_completed_exact_set": 3
+     },
+     "KBaPO4": {
+      "n_supplied": 12,
+      "n_kept": 10,
+      "n_completed_exact_set": 1
+     },
+     "KMgPO4": {
+      "n_supplied": 12,
+      "n_kept": 12,
+      "n_completed_exact_set": 1
+     },
+     "K3Bi2(PO4)3": {
+      "n_supplied": 17,
+      "n_kept": 12,
+      "n_completed_exact_set": 3
+     },
+     "K2Zr(PO4)2": {
+      "n_supplied": 7,
+      "n_kept": 5,
+      "n_completed_exact_set": 0
+     },
+     "K3Al2(PO4)3": {
+      "n_supplied": 16,
+      "n_kept": 6,
+      "n_completed_exact_set": 2
+     },
+     "KNiPO4": {
+      "n_supplied": 16,
+      "n_kept": 15,
+      "n_completed_exact_set": 4
+     },
+     "K3Fe2(PO4)3": {
+      "n_supplied": 18,
+      "n_kept": 11,
+      "n_completed_exact_set": 1
+     },
+     "KNbWO6": {
+      "n_supplied": 36,
+      "n_kept": 35,
+      "n_completed_exact_set": 29
+     }
+    },
+    "supply_total_17": 239,
+    "completion_given_supply_17": {
+     "n_completed": 66,
+     "n_supplied": 239
+    }
+   }
+  },
+  "f": {
+   "n_children": 6720,
+   "parse_rate": 0.9504464285714286,
+   "validity_rate": 0.5205357142857143,
+   "recovered_unseen": [
+    "LiZnPO4",
+    "LiMnPO4",
+    "Li2CuP2O7",
+    "LiMgPO4",
+    "Li3Pr2(BO3)3",
+    "Li3Sc2(PO4)3",
+    "Li3Fe2(PO4)3",
+    "KBaPO4",
+    "KMgPO4",
+    "K3Bi2(PO4)3",
+    "K2Zr(PO4)2",
+    "K3Al2(PO4)3",
+    "KNiPO4",
+    "K3Fe2(PO4)3",
+    "KNbWO6"
+   ],
+   "n_recovered_unseen": 15,
+   "recovered_unseen_by_seed": {
+    "2311": [
+     "K2Zr(PO4)2",
+     "K3Al2(PO4)3",
+     "K3Bi2(PO4)3",
+     "KBaPO4",
+     "KNbWO6",
+     "Li2CuP2O7",
+     "Li3Fe2(PO4)3",
+     "Li3Pr2(BO3)3",
+     "Li3Sc2(PO4)3",
+     "LiZnPO4"
+    ],
+    "2312": [
+     "K3Al2(PO4)3",
+     "KMgPO4",
+     "KNbWO6",
+     "Li2CuP2O7",
+     "Li3Fe2(PO4)3",
+     "Li3Sc2(PO4)3",
+     "LiMgPO4"
+    ],
+    "2313": [
+     "K3Fe2(PO4)3",
+     "KBaPO4",
+     "KNbWO6",
+     "KNiPO4",
+     "Li2CuP2O7",
+     "Li3Sc2(PO4)3",
+     "LiMgPO4",
+     "LiMnPO4"
+    ]
+   },
+   "recovery_count_per_unseen_target": {
+    "LiZnPO4": 2,
+    "LiMnPO4": 2,
+    "Li2CuP2O7": 7,
+    "LiMgPO4": 3,
+    "Li3Pr2(BO3)3": 3,
+    "Li3Sc2(PO4)3": 4,
+    "Li3V2(PO4)3": 0,
+    "Li2TiSiO5": 0,
+    "Li2TiGeO5": 0,
+    "Li3Fe2(PO4)3": 2,
+    "KBaPO4": 2,
+    "KMgPO4": 1,
+    "K3Bi2(PO4)3": 1,
+    "K2Zr(PO4)2": 1,
+    "K3Al2(PO4)3": 3,
+    "KNiPO4": 1,
+    "K3Fe2(PO4)3": 1,
+    "KNbWO6": 20
+   },
+   "hits_all_35": {
+    "n": 31,
+    "targets": [
+     "BaLiBO3",
+     "BaNaBO3",
+     "K2Zr(PO4)2",
+     "K3Al2(PO4)3",
+     "K3Bi2(PO4)3",
+     "K3Fe2(PO4)3",
+     "K3LiP2O7",
+     "KBaPO4",
+     "KLi(PO3)2",
+     "KMgPO4",
+     "KNbWO6",
+     "KNiPO4",
+     "KTa2PO8",
+     "KTiNbO5",
+     "KTiPO5",
+     "Li2CuP2O7",
+     "Li3Fe2(PO4)3",
+     "Li3Pr2(BO3)3",
+     "Li3Sc2(PO4)3",
+     "Li3Y2(BO3)3",
+     "LiGeBO4",
+     "LiMgPO4",
+     "LiMnPO4",
+     "LiNbGeO5",
+     "LiSi2BO6",
+     "LiZnBO3",
+     "LiZnPO4",
+     "Na2Al2B2O7",
+     "NaSiBO4",
+     "NaSrBO3",
+     "SrLiBO3"
+    ]
+   },
+   "chance": {
+    "LiZnPO4": {
+     "pool_size": 12,
+     "k": 2,
+     "all_atoms_in_pool": false,
+     "n_children": 192,
+     "p_at_least_one": 0.0
+    },
+    "LiMnPO4": {
+     "pool_size": 12,
+     "k": 2,
+     "all_atoms_in_pool": false,
+     "n_children": 192,
+     "p_at_least_one": 0.0
+    },
+    "Li2CuP2O7": {
+     "pool_size": 11,
+     "k": 2,
+     "all_atoms_in_pool": false,
+     "n_children": 192,
+     "p_at_least_one": 0.0
+    },
+    "LiMgPO4": {
+     "pool_size": 13,
+     "k": 2,
+     "all_atoms_in_pool": false,
+     "n_children": 192,
+     "p_at_least_one": 0.0
+    },
+    "Li3Pr2(BO3)3": {
+     "pool_size": 10,
+     "k": 2,
+     "all_atoms_in_pool": false,
+     "n_children": 192,
+     "p_at_least_one": 0.0
+    },
+    "Li3Sc2(PO4)3": {
+     "pool_size": 13,
+     "k": 2,
+     "all_atoms_in_pool": true,
+     "n_children": 192,
+     "p_at_least_one": 0.9160432697135789
+    },
+    "Li3V2(PO4)3": {
+     "pool_size": 14,
+     "k": 2,
+     "all_atoms_in_pool": false,
+     "n_children": 192,
+     "p_at_least_one": 0.0
+    },
+    "Li2TiSiO5": {
+     "pool_size": 10,
+     "k": 2,
+     "all_atoms_in_pool": false,
+     "n_children": 192,
+     "p_at_least_one": 0.0
+    },
+    "Li2TiGeO5": {
+     "pool_size": 8,
+     "k": 2,
+     "all_atoms_in_pool": false,
+     "n_children": 192,
+     "p_at_least_one": 0.0
+    },
+    "Li3Fe2(PO4)3": {
+     "pool_size": 12,
+     "k": 2,
+     "all_atoms_in_pool": false,
+     "n_children": 192,
+     "p_at_least_one": 0.0
+    },
+    "KBaPO4": {
+     "pool_size": 18,
+     "k": 2,
+     "all_atoms_in_pool": true,
+     "n_children": 192,
+     "p_at_least_one": 0.7160681132185338
+    },
+    "KMgPO4": {
+     "pool_size": 15,
+     "k": 2,
+     "all_atoms_in_pool": false,
+     "n_children": 192,
+     "p_at_least_one": 0.0
+    },
+    "K3Bi2(PO4)3": {
+     "pool_size": 14,
+     "k": 2,
+     "all_atoms_in_pool": false,
+     "n_children": 192,
+     "p_at_least_one": 0.0
+    },
+    "K2Zr(PO4)2": {
+     "pool_size": 17,
+     "k": 2,
+     "all_atoms_in_pool": true,
+     "n_children": 192,
+     "p_at_least_one": 0.7575550491414802
+    },
+    "K3Al2(PO4)3": {
+     "pool_size": 17,
+     "k": 2,
+     "all_atoms_in_pool": true,
+     "n_children": 192,
+     "p_at_least_one": 0.7575550491414802
+    },
+    "KNiPO4": {
+     "pool_size": 14,
+     "k": 2,
+     "all_atoms_in_pool": false,
+     "n_children": 192,
+     "p_at_least_one": 0.0
+    },
+    "K3Fe2(PO4)3": {
+     "pool_size": 14,
+     "k": 2,
+     "all_atoms_in_pool": false,
+     "n_children": 192,
+     "p_at_least_one": 0.0
+    },
+    "KNbWO6": {
+     "pool_size": 9,
+     "k": 2,
+     "all_atoms_in_pool": false,
+     "n_children": 192,
+     "p_at_least_one": 0.0
+    }
+   },
+   "chance_test": {
+    "expected_under_chance": 3.147221481215073,
+    "p_value_one_sided": 0.0
+   },
+   "swap_stats": {
+    "n_swaps": 6720,
+    "kept_y_share": 0.8090773809523809,
+    "fallback_no_swap": 0,
+    "supply_of_missing_atom": {
+     "LiZnPO4": {
+      "n_supplied": 21,
+      "n_kept": 19,
+      "n_completed_exact_set": 2
+     },
+     "LiMnPO4": {
+      "n_supplied": 27,
+      "n_kept": 22,
+      "n_completed_exact_set": 2
+     },
+     "Li2CuP2O7": {
+      "n_supplied": 18,
+      "n_kept": 12,
+      "n_completed_exact_set": 7
+     },
+     "LiMgPO4": {
+      "n_supplied": 14,
+      "n_kept": 12,
+      "n_completed_exact_set": 2
+     },
+     "Li3Sc2(PO4)3": {
+      "n_supplied": 18,
+      "n_kept": 12,
+      "n_completed_exact_set": 4
+     },
+     "Li3V2(PO4)3": {
+      "n_supplied": 12,
+      "n_kept": 9,
+      "n_completed_exact_set": 0
+     },
+     "Li2TiSiO5": {
+      "n_supplied": 0,
+      "n_kept": 0,
+      "n_completed_exact_set": 0
+     },
+     "Li2TiGeO5": {
+      "n_supplied": 0,
+      "n_kept": 0,
+      "n_completed_exact_set": 0
+     },
+     "Li3Fe2(PO4)3": {
+      "n_supplied": 21,
+      "n_kept": 16,
+      "n_completed_exact_set": 2
+     },
+     "KBaPO4": {
+      "n_supplied": 10,
+      "n_kept": 10,
+      "n_completed_exact_set": 2
+     },
+     "KMgPO4": {
+      "n_supplied": 15,
+      "n_kept": 13,
+      "n_completed_exact_set": 1
+     },
+     "K3Bi2(PO4)3": {
+      "n_supplied": 13,
+      "n_kept": 9,
+      "n_completed_exact_set": 1
+     },
+     "K2Zr(PO4)2": {
+      "n_supplied": 12,
+      "n_kept": 9,
+      "n_completed_exact_set": 1
+     },
+     "K3Al2(PO4)3": {
+      "n_supplied": 9,
+      "n_kept": 6,
+      "n_completed_exact_set": 3
+     },
+     "KNiPO4": {
+      "n_supplied": 15,
+      "n_kept": 13,
+      "n_completed_exact_set": 1
+     },
+     "K3Fe2(PO4)3": {
+      "n_supplied": 11,
+      "n_kept": 7,
+      "n_completed_exact_set": 1
+     },
+     "KNbWO6": {
+      "n_supplied": 25,
+      "n_kept": 24,
+      "n_completed_exact_set": 16
+     }
+    },
+    "supply_total_17": 241,
+    "completion_given_supply_17": {
+     "n_completed": 45,
+     "n_supplied": 241
+    }
+   }
+  },
+  "c": {
+   "n_children": 6720,
+   "parse_rate": 0.9486607142857143,
+   "validity_rate": 0.3313988095238095,
+   "recovered_unseen": [
+    "Li2CuP2O7",
+    "Li3V2(PO4)3",
+    "Li2TiGeO5",
+    "Li3Fe2(PO4)3",
+    "KMgPO4",
+    "K3Bi2(PO4)3",
+    "K3Fe2(PO4)3",
+    "KNbWO6"
+   ],
+   "n_recovered_unseen": 8,
+   "recovered_unseen_by_seed": null,
+   "recovery_count_per_unseen_target": {
+    "LiZnPO4": 0,
+    "LiMnPO4": 0,
+    "Li2CuP2O7": 1,
+    "LiMgPO4": 0,
+    "Li3Pr2(BO3)3": 0,
+    "Li3Sc2(PO4)3": 0,
+    "Li3V2(PO4)3": 2,
+    "Li2TiSiO5": 0,
+    "Li2TiGeO5": 6,
+    "Li3Fe2(PO4)3": 1,
+    "KBaPO4": 0,
+    "KMgPO4": 1,
+    "K3Bi2(PO4)3": 1,
+    "K2Zr(PO4)2": 0,
+    "K3Al2(PO4)3": 0,
+    "KNiPO4": 0,
+    "K3Fe2(PO4)3": 1,
+    "KNbWO6": 3
+   },
+   "hits_all_35": {
+    "n": 21,
+    "targets": [
+     "BaLiBO3",
+     "BaNaBO3",
+     "K3Bi2(PO4)3",
+     "K3Fe2(PO4)3",
+     "KMgPO4",
+     "KNbWO6",
+     "KTiNbO5",
+     "Li2CuP2O7",
+     "Li2TiGeO5",
+     "Li3Fe2(PO4)3",
+     "Li3V2(PO4)3",
+     "Li3Y2(BO3)3",
+     "LiGeBO4",
+     "LiNbGeO5",
+     "LiNbWO6",
+     "LiSi2BO6",
+     "LiZnBO3",
+     "Na2Al2B2O7",
+     "NaSiBO4",
+     "NaSrBO3",
+     "SrLiBO3"
+    ]
+   }
+  }
+ },
+ "novelty_children_vs_d1024": {
+  "e": {
+   "n_rows": 6720,
+   "n_parsed": 6436,
+   "parse_rate": 0.9577380952380953,
+   "new_atom": {
+    "point": 0.3281541330018645,
+    "ci95": [
+     0.269248639976724,
+     0.39084640077381727
+    ],
+    "num": 2112,
+    "den": 6436,
+    "n_targets": 35
+   },
+   "new_combination": {
+    "point": 0.33281541330018644,
+    "ci95": [
+     0.27214748949822753,
+     0.39194704501310385
+    ],
+    "num": 2142,
+    "den": 6436,
+    "n_targets": 35
+   },
+   "new_conditions": {
+    "point": 0.08281541330018645,
+    "ci95": [
+     0.06466634591392527,
+     0.10198353314281478
+    ],
+    "num": 533,
+    "den": 6436,
+    "n_targets": 35
+   },
+   "seen": {
+    "point": 0.2562150403977626,
+    "ci95": [
+     0.22125620378764893,
+     0.2958774068650279
+    ],
+    "num": 1649,
+    "den": 6436,
+    "n_targets": 35
+   },
+   "global_new_atom": {
+    "point": 0.04226227470478558,
+    "ci95": [
+     0.030590062111801243,
+     0.056501766680710955
+    ],
+    "num": 272,
+    "den": 6436,
+    "n_targets": 35
+   },
+   "new_recipe": {
+    "point": 0.660969546302051,
+    "ci95": [
+     0.6204682703791538,
+     0.6977000644208521
+    ],
+    "num": 4254,
+    "den": 6436,
+    "n_targets": 35
+   }
+  },
+  "f": {
+   "n_rows": 6720,
+   "n_parsed": 6387,
+   "parse_rate": 0.9504464285714286,
+   "new_atom": {
+    "point": 0.4459057460466573,
+    "ci95": [
+     0.3905262309573424,
+     0.5016498862202862
+    ],
+    "num": 2848,
+    "den": 6387,
+    "n_targets": 35
+   },
+   "new_combination": {
+    "point": 0.26491310474401125,
+    "ci95": [
+     0.2176657936313461,
+     0.3119327299491518
+    ],
+    "num": 1692,
+    "den": 6387,
+    "n_targets": 35
+   },
+   "new_conditions": {
+    "point": 0.06716768435885392,
+    "ci95": [
+     0.0520717697051172,
+     0.08251135118208862
+    ],
+    "num": 429,
+    "den": 6387,
+    "n_targets": 35
+   },
+   "seen": {
+    "point": 0.22201346485047754,
+    "ci95": [
+     0.18129032486511476,
+     0.26647974070114344
+    ],
+    "num": 1418,
+    "den": 6387,
+    "n_targets": 35
+   },
+   "global_new_atom": {
+    "point": 0.19617974009707217,
+    "ci95": [
+     0.16213274443648365,
+     0.2328003911973533
+    ],
+    "num": 1253,
+    "den": 6387,
+    "n_targets": 35
+   },
+   "new_recipe": {
+    "point": 0.7108188507906685,
+    "ci95": [
+     0.6689355312141214,
+     0.7504313928871879
+    ],
+    "num": 4540,
+    "den": 6387,
+    "n_targets": 35
+   }
+  },
+  "c": {
+   "n_rows": 6720,
+   "n_parsed": 6375,
+   "parse_rate": 0.9486607142857143,
+   "new_atom": {
+    "point": 0.8235294117647058,
+    "ci95": [
+     0.8066790521146563,
+     0.8408236531850054
+    ],
+    "num": 5250,
+    "den": 6375,
+    "n_targets": 35
+   },
+   "new_combination": {
+    "point": 0.08203921568627451,
+    "ci95": [
+     0.06672917643381779,
+     0.0970327334125783
+    ],
+    "num": 523,
+    "den": 6375,
+    "n_targets": 35
+   },
+   "new_conditions": {
+    "point": 0.02227450980392157,
+    "ci95": [
+     0.016247042213355708,
+     0.028674621461811184
+    ],
+    "num": 142,
+    "den": 6375,
+    "n_targets": 35
+   },
+   "seen": {
+    "point": 0.07215686274509804,
+    "ci95": [
+     0.06375911647273692,
+     0.08065538619134817
+    ],
+    "num": 460,
+    "den": 6375,
+    "n_targets": 35
+   },
+   "global_new_atom": {
+    "point": 0.7687843137254902,
+    "ci95": [
+     0.7498024813000563,
+     0.7886180454173705
+    ],
+    "num": 4901,
+    "den": 6375,
+    "n_targets": 35
+   },
+   "new_recipe": {
+    "point": 0.9055686274509804,
+    "ci95": [
+     0.8951916694820948,
+     0.9160567605196699
+    ],
+    "num": 5773,
+    "den": 6375,
+    "n_targets": 35
+   }
+  }
+ },
+ "definitions": "docs/phases/PHASE25_PREREG.md (25C)"
+}
