@@ -1683,6 +1683,52 @@
    "q": "Q_frame",
    "date": "2026-12-21",
    "src": "results/priority/REPORT.md Agreement; results/priority/stage2.json"
+  },
+  {
+   "id": "C_tilt",
+   "type": "claim",
+   "label": "On the compounds RL trained on, it moves weight toward recipes in proportion to their advantage (the paper's equation describes our RL runs)",
+   "role": "candidate",
+   "nov": 0.4,
+   "lab": 0.0,
+   "tag": "Equation holds where trained",
+   "note": "Candidate claim added 2026-12-23 for Phase 26 (misc/ROLLOUT.md): tested by P-26-2 on saved training rollouts."
+  },
+  {
+   "id": "D_rollouts",
+   "type": "dataset",
+   "label": "Saved RL training rollouts on the 114 rl3_train compounds (Phase 12 beta0, E1, E1-full, 22C-1)",
+   "note": "runs/<run>/generations.jsonl; probe-evaluation rows excluded (their targets are not training compounds). quality 0.5 as D_INT (internal model samples graded by our own reward); n_units = 4 runs x 4,800 expected rollouts, to be corrected by Stage 0.",
+   "lab_truth": false,
+   "unit": "recipe",
+   "n_units": 19200,
+   "n_chem": 114,
+   "quality": 0.5,
+   "src": "runs/gdpo-qlora-gdpo-{phase12-rssft-beta0,e1-ranker-rssft,e1-ranker-rssft-full,e1-novelty-rssft-full}/generations.jsonl"
+  },
+  {
+   "id": "M_vshuffle",
+   "type": "method",
+   "label": "Visit-order shuffle null and within-compound advantage-vs-log-share slope (26)",
+   "note": "Phase 26 prereg: first vs second half of each compound's visits; 10,000 shuffles; compound fixed effects; cluster bootstrap over compounds."
+  },
+  {
+   "id": "X_26",
+   "type": "experiment",
+   "label": "Phase 26: what RL did on the compounds it trained on (saved rollouts)",
+   "date": "2026-12-23",
+   "phase": "26",
+   "status": "planned",
+   "family": "analyze",
+   "hypothetical": {
+    "strength": 0.5,
+    "claims": {
+     "C_reweight": 1,
+     "C_tilt": 1
+    }
+   },
+   "note": "Registered 2026-12-23 from misc/ROLLOUT.md. CPU only, no training, no sampling; MIRA reopened for analysis only. Not a circle: every earlier RL-adds-nothing result used compounds RL never trained on (0/35 ASTRAL, 3/40 held out); this uses the training compounds' own rollouts, a dataset not used for Q1a before. Stage 0 (counts, gate) runs before the prereg commit; predictions only after the user commits the prereg and says go. Stage 0 done 2026-12-23 (before the prereg commit; prereg_commit null in the JSON): research/phase26_rollouts.py stage0 -> results/phase26/stage0.json. All 4 runs pass the gate: 4,800 training rollouts each (steps 0-299), 113 of 114 compounds (Li0.5Ca0.5(Fe1.5Sn0.5)O4 never visited), 5.31 visits per compound, 72 compounds with >= 4 visits, identical visit schedule in all 4 runs; parse 0.900 / 0.914 / 0.958 / 0.967 (Phase 12, E1, E1-full, 22C-1). Phase 12 also has 544 rollouts at steps 300-333, not counted. 360 probe rows per run excluded. Predictions wait for the user's prereg commit and go.",
+   "src": "docs/phases/PHASE26_PREREG.md; results/phase26/stage0.json"
   }
  ],
  "edges": [
@@ -3521,6 +3567,26 @@
    "type": "supports",
    "w": 0.1,
    "note": "[E] Base writes each missing atom for related targets (mixed K-Li phosphates, KTiNbO5) and never for the blocked target; the KNbO3 source is a single sample, hence the low weight"
+  },
+  {
+   "s": "X_26",
+   "t": "Q1a",
+   "type": "asks"
+  },
+  {
+   "s": "X_26",
+   "t": "D_rollouts",
+   "type": "uses"
+  },
+  {
+   "s": "X_26",
+   "t": "M_GDPO",
+   "type": "uses"
+  },
+  {
+   "s": "X_26",
+   "t": "M_vshuffle",
+   "type": "uses"
   }
  ]
 }

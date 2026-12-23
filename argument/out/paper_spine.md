@@ -79,6 +79,9 @@ Evidence for: Phase 19: RL written later (19E-1 holds) [PHASE19_RESULTS.md] (w=0
 Evidence against: Phase 18: 18A-1, 18B-1, 18C-1 fail [PHASE18_RESULTS.md] (w=0.13)
 Caveats (bugs touching this evidence): Every SFT before Phase 20 truncated (2026-11-16)
 
+### - On the compounds RL trained on, it moves weight toward recipes in proportion to their advantage (the paper's equation describes our RL runs)
+Credence 0.50 (contested).
+
 ### - M1 (missing piece: absent, unjoined or unsaid; what supply closes it) is the paper's highest-priority central question
 Credence 0.47 (contested).
 Evidence against: M1 first-rank acceptability b1 0.007; highest Q3 0.262 (P-25P-1 fails; internal decision support) [results/priority/REPORT.md P-25P-1; results/priority/stage2.json] (w=0.05)

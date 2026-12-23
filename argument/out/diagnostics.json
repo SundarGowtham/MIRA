@@ -11,6 +11,7 @@
   "C_reweight": 0.664,
   "C_nojudge": 0.618,
   "C_data_limit": 0.571,
+  "C_tilt": 0.5,
   "C_M1central": 0.473,
   "C_new": 0.381,
   "C_better": 0.249,
@@ -370,6 +371,15 @@
      "finding"
     ],
     "class": "circle"
+   },
+   {
+    "x": "X_26",
+    "label": "Phase 26: what RL did on the compounds it trained on (saved rollouts)",
+    "date": "2026-12-23",
+    "status": "planned",
+    "scale": 1.19,
+    "verdicts": [],
+    "class": "shift (predicted)"
    }
   ],
   "Q1b": [
@@ -877,16 +887,16 @@
   "loop_examples": {
    "Q2": [
     [
+     "X_22D",
      "R_22D",
-     "Q2",
-     "X_22D"
+     "Q2"
     ]
    ],
    "Q8": [
     [
+     "R_23Au",
      "Q8",
-     "X_atoms",
-     "R_23Au"
+     "X_atoms"
     ]
    ],
    "Q3": [
@@ -896,9 +906,9 @@
      "Q3"
     ],
     [
-     "R_F27",
-     "Q3",
-     "X_p15a"
+     "X_p13",
+     "R_F23",
+     "Q3"
     ],
     [
      "X_p17",
@@ -906,16 +916,16 @@
      "Q3"
     ],
     [
-     "X_p13",
-     "R_F23",
-     "Q3"
+     "Q3",
+     "X_p15a",
+     "R_F27"
     ]
    ]
   },
-  "betti0": 2,
-  "betti1_cycle_rank": 161,
-  "n_nodes": 183,
-  "n_edges": 342
+  "betti0": 3,
+  "betti1_cycle_rank": 162,
+  "n_nodes": 187,
+  "n_edges": 346
  },
  "swings": [
   {
@@ -926,6 +936,15 @@
    "swing_headline": 0.189,
    "root_if_pass": 0.062,
    "root_if_fail": 0.097
+  },
+  {
+   "x": "X_26",
+   "label": "Phase 26: what RL did on the compounds it trained on (saved rollouts)",
+   "effective_strength": 0.325,
+   "swing_all_claims": 0.352,
+   "swing_headline": 0.038,
+   "root_if_pass": 0.086,
+   "root_if_fail": 0.084
   }
  ],
  "trajectory": [

@@ -1,0 +1,169 @@
+{
+ "prereg_commit": null,
+ "prereg_committed": false,
+ "prereg_blob_sha_worktree": "10ef7ecfa18415cc882909d44dd142535171bae3",
+ "repo_head_at_run": "00ab9fc7b9e6eb2e7887edee9b4bc7c38653856b",
+ "worktree_dirty": true,
+ "block": "26 Stage 0",
+ "n_train_compounds_in_file": 114,
+ "runs": {
+  "phase12_beta0": {
+   "run_dir": "runs/gdpo-qlora-gdpo-phase12-rssft-beta0",
+   "reward": "checker",
+   "init": "old RS-SFT",
+   "primary": false,
+   "rows_in_file": 5704,
+   "probe_rows_excluded": 360,
+   "training_steps_found": [
+    0,
+    333
+   ],
+   "steps_without_16_training_rows": {},
+   "rollouts_steps_0_299": 4800,
+   "visits_steps_0_299": 600,
+   "rollouts_after_step_300": 544,
+   "steps_after_300": [
+    300,
+    333
+   ],
+   "compounds": 113,
+   "visits_per_compound_mean": 5.3097345132743365,
+   "visits_per_compound_hist": {
+    "1": 11,
+    "2": 12,
+    "3": 18,
+    "4": 7,
+    "5": 12,
+    "6": 17,
+    "7": 10,
+    "8": 6,
+    "9": 11,
+    "10": 4,
+    "12": 1,
+    "13": 4
+   },
+   "compounds_ge4_visits": 72,
+   "parse_rate": 0.8997916666666667,
+   "distinct_recipes": 450,
+   "gate_pass": true
+  },
+  "E1": {
+   "run_dir": "runs/gdpo-qlora-gdpo-e1-ranker-rssft",
+   "reward": "ranker",
+   "init": "old RS-SFT",
+   "primary": false,
+   "rows_in_file": 5160,
+   "probe_rows_excluded": 360,
+   "training_steps_found": [
+    0,
+    299
+   ],
+   "steps_without_16_training_rows": {},
+   "rollouts_steps_0_299": 4800,
+   "visits_steps_0_299": 600,
+   "rollouts_after_step_300": 0,
+   "steps_after_300": null,
+   "compounds": 113,
+   "visits_per_compound_mean": 5.3097345132743365,
+   "visits_per_compound_hist": {
+    "1": 11,
+    "2": 12,
+    "3": 18,
+    "4": 7,
+    "5": 12,
+    "6": 17,
+    "7": 10,
+    "8": 6,
+    "9": 11,
+    "10": 4,
+    "12": 1,
+    "13": 4
+   },
+   "compounds_ge4_visits": 72,
+   "parse_rate": 0.914375,
+   "distinct_recipes": 459,
+   "gate_pass": true
+  },
+  "E1_full": {
+   "run_dir": "runs/gdpo-qlora-gdpo-e1-ranker-rssft-full",
+   "reward": "ranker",
+   "init": "clean RS-SFT",
+   "primary": true,
+   "rows_in_file": 5160,
+   "probe_rows_excluded": 360,
+   "training_steps_found": [
+    0,
+    299
+   ],
+   "steps_without_16_training_rows": {},
+   "rollouts_steps_0_299": 4800,
+   "visits_steps_0_299": 600,
+   "rollouts_after_step_300": 0,
+   "steps_after_300": null,
+   "compounds": 113,
+   "visits_per_compound_mean": 5.3097345132743365,
+   "visits_per_compound_hist": {
+    "1": 11,
+    "2": 12,
+    "3": 18,
+    "4": 7,
+    "5": 12,
+    "6": 17,
+    "7": 10,
+    "8": 6,
+    "9": 11,
+    "10": 4,
+    "12": 1,
+    "13": 4
+   },
+   "compounds_ge4_visits": 72,
+   "parse_rate": 0.9583333333333334,
+   "distinct_recipes": 483,
+   "gate_pass": true
+  },
+  "22C1": {
+   "run_dir": "runs/gdpo-qlora-gdpo-e1-novelty-rssft-full",
+   "reward": "ranker + novelty bonus",
+   "init": "clean RS-SFT",
+   "primary": true,
+   "rows_in_file": 5160,
+   "probe_rows_excluded": 360,
+   "training_steps_found": [
+    0,
+    299
+   ],
+   "steps_without_16_training_rows": {},
+   "rollouts_steps_0_299": 4800,
+   "visits_steps_0_299": 600,
+   "rollouts_after_step_300": 0,
+   "steps_after_300": null,
+   "compounds": 113,
+   "visits_per_compound_mean": 5.3097345132743365,
+   "visits_per_compound_hist": {
+    "1": 11,
+    "2": 12,
+    "3": 18,
+    "4": 7,
+    "5": 12,
+    "6": 17,
+    "7": 10,
+    "8": 6,
+    "9": 11,
+    "10": 4,
+    "12": 1,
+    "13": 4
+   },
+   "compounds_ge4_visits": 72,
+   "parse_rate": 0.9666666666666667,
+   "distinct_recipes": 469,
+   "gate_pass": true
+  }
+ },
+ "gate": {
+  "phase12_beta0": true,
+  "E1": true,
+  "E1_full": true,
+  "22C1": true
+ },
+ "definitions": "training rollout = row whose target is in rl3_train.jsonl; visit = 8 contiguous rows of one target within a step; steps 0..299 counted (the step-300 checkpoint), later steps reported separately; parse = precset_of(parse_completion) non-empty; gate >= 4,000 rollouts and >= 60 compounds with >= 4 visits"
+}
