@@ -8,11 +8,11 @@ Credence 0.09 (not defensible).
 Limits (assumptions): 'Better' is a single scalar
 
 ### 1. NEW: the model only reweights; new recipes come from outside
-Credence 0.38 (not defensible).
+Credence 0.39 (not defensible).
 
 #### 1.1. RL reweights inside base support; adds no recipes
-Credence 0.66 (defensible).
-Evidence for: RL paid to explore: new recipes 10.1% vs floor 16.1% [PHASE22_RESULTS.md P-22C-1] (w=0.45); Yue et al.: RLVR sharpens [arXiv 2504.13837] (w=0.40); pass@k: +1.0 pt, bar 5 (sharpening) [finding 4; DECISIONS row 1] (w=0.31); New-recipe rate flat over checkpoints [finding 33] (w=0.23); E1: richer reward still only reweights [finding 30] (w=0.22); Invisible Leash [arXiv 2507.14843] (w=0.20); RL beta_atoms <= SFT-on-own-samples (P-23A-4 holds; CIs overlap) [PHASE23_RESULTS.md P-23A-4] (w=0.16); GDPO redistributes inside RS-SFT support [finding 26] (w=0.15); ~2 sets per group; temperature no lever [finding 2] (w=0.12)
+Credence 0.67 (defensible).
+Evidence for: RL paid to explore: new recipes 10.1% vs floor 16.1% [PHASE22_RESULTS.md P-22C-1] (w=0.45); Yue et al.: RLVR sharpens [arXiv 2504.13837] (w=0.40); pass@k: +1.0 pt, bar 5 (sharpening) [finding 4; DECISIONS row 1] (w=0.31); P-26-1 holds: on its own training compounds RL adds no recipes beyond visit-order chance (second-half new recipes E1-full 83 vs null 98 [85,112]; 22C-1 91 vs 88 [75,100]); Phase 12 and E1 below the null [docs/phases/PHASE26_RESULTS.md; results/phase26/p26.json P-26-1] (w=0.26); New-recipe rate flat over checkpoints [finding 33] (w=0.23); E1: richer reward still only reweights [finding 30] (w=0.22); Invisible Leash [arXiv 2507.14843] (w=0.20); RL beta_atoms <= SFT-on-own-samples (P-23A-4 holds; CIs overlap) [PHASE23_RESULTS.md P-23A-4] (w=0.16); GDPO redistributes inside RS-SFT support [finding 26] (w=0.15); ~2 sets per group; temperature no lever [finding 2] (w=0.12); 26 measurements: newcomers (first seen at visit >= 2) not lifted beyond shuffle in E1-full (0.033 vs 0.039) or 22C-1 (0.043 vs 0.044), lifted in E1 (0.065 vs 0.050, p=0.019); new recipes per visit fall by third (E1-full 1.50, 0.57, 0.39), no null [docs/phases/PHASE26_RESULTS.md; results/phase26/p26.json measurements] (w=0.07)
 Evidence against: ProRL: expansion at long scale [ProRL] (w=0.30); Phase 12: hits 10 -> 14/35 [finding 22] (w=0.09); 'RL reaches unreachable recipes' (withdrawn) [finding 34] (w=0.00)
 Limits (assumptions): 300 steps, QLoRA, 8B is representative; Absent from a 200-sample reference = cannot write
 Caveats (bugs touching this evidence): HF T=1.0 vs vLLM T=0.9 samples mixed (2026-11-17); Probability tail biased up to ~1.7M x (2026-10-28); Every SFT before Phase 20 truncated (2026-11-16)
@@ -80,7 +80,8 @@ Evidence against: Phase 18: 18A-1, 18B-1, 18C-1 fail [PHASE18_RESULTS.md] (w=0.1
 Caveats (bugs touching this evidence): Every SFT before Phase 20 truncated (2026-11-16)
 
 ### - On the compounds RL trained on, it moves weight toward recipes in proportion to their advantage (the paper's equation describes our RL runs)
-Credence 0.50 (contested).
+Credence 0.66 (defensible).
+Evidence for: P-26-2 holds: log-share change rises with first-half advantage beyond the shuffle (observed minus shuffled slope E1-full 0.180 [0.096,0.272], 22C-1 0.197 [0.119,0.282]; secondaries 0.156, 0.136) [docs/phases/PHASE26_RESULTS.md; results/phase26/p26.json P-26-2] (w=0.33)
 
 ### - M1 (missing piece: absent, unjoined or unsaid; what supply closes it) is the paper's highest-priority central question
 Credence 0.47 (contested).

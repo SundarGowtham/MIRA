@@ -1718,7 +1718,7 @@
    "label": "Phase 26: what RL did on the compounds it trained on (saved rollouts)",
    "date": "2026-12-23",
    "phase": "26",
-   "status": "planned",
+   "status": "done",
    "family": "analyze",
    "hypothetical": {
     "strength": 0.5,
@@ -1727,8 +1727,35 @@
      "C_tilt": 1
     }
    },
-   "note": "Registered 2026-12-23 from misc/ROLLOUT.md. CPU only, no training, no sampling; MIRA reopened for analysis only. Not a circle: every earlier RL-adds-nothing result used compounds RL never trained on (0/35 ASTRAL, 3/40 held out); this uses the training compounds' own rollouts, a dataset not used for Q1a before. Stage 0 (counts, gate) runs before the prereg commit; predictions only after the user commits the prereg and says go. Stage 0 done 2026-12-23 (before the prereg commit; prereg_commit null in the JSON): research/phase26_rollouts.py stage0 -> results/phase26/stage0.json. All 4 runs pass the gate: 4,800 training rollouts each (steps 0-299), 113 of 114 compounds (Li0.5Ca0.5(Fe1.5Sn0.5)O4 never visited), 5.31 visits per compound, 72 compounds with >= 4 visits, identical visit schedule in all 4 runs; parse 0.900 / 0.914 / 0.958 / 0.967 (Phase 12, E1, E1-full, 22C-1). Phase 12 also has 544 rollouts at steps 300-333, not counted. 360 probe rows per run excluded. Predictions wait for the user's prereg commit and go.",
-   "src": "docs/phases/PHASE26_PREREG.md; results/phase26/stage0.json"
+   "note": "Registered 2026-12-23 from misc/ROLLOUT.md. CPU only, no training, no sampling; MIRA reopened for analysis only. Not a circle: every earlier RL-adds-nothing result used compounds RL never trained on (0/35 ASTRAL, 3/40 held out); this uses the training compounds' own rollouts, a dataset not used for Q1a before. Stage 0 (counts, gate) runs before the prereg commit; predictions only after the user commits the prereg and says go. Stage 0 done 2026-12-23 (before the prereg commit; prereg_commit null in the JSON): research/phase26_rollouts.py stage0 -> results/phase26/stage0.json. All 4 runs pass the gate: 4,800 training rollouts each (steps 0-299), 113 of 114 compounds (Li0.5Ca0.5(Fe1.5Sn0.5)O4 never visited), 5.31 visits per compound, 72 compounds with >= 4 visits, identical visit schedule in all 4 runs; parse 0.900 / 0.914 / 0.958 / 0.967 (Phase 12, E1, E1-full, 22C-1). Phase 12 also has 544 rollouts at steps 300-333, not counted. 360 probe rows per run excluded. Predictions wait for the user's prereg commit and go. Predictions run 2026-12-23 after the user committed the prereg (e2f1b8c) and said go: research/phase26_rollouts.py predict -> results/phase26/p26.json. Choices the prereg left open, fixed after the commit and tagged [E]: steps 0-299; compounds with >= 4 visits (72); odd visit counts put the extra visit in the second half; unparsed answers dropped; 22C-1 novelty replayed; advantages checked against TRL's parquet logs (96/96 training rows per run, max diff 5.4e-4). P-26-1 holds, P-26-2 holds, in both primary and both secondary runs.",
+   "src": "docs/phases/PHASE26_PREREG.md; docs/phases/PHASE26_RESULTS.md; results/phase26/stage0.json; results/phase26/p26.json"
+  },
+  {
+   "id": "R_26_1",
+   "type": "result",
+   "label": "P-26-1 holds: on its own training compounds RL adds no recipes beyond visit-order chance (second-half new recipes E1-full 83 vs null 98 [85,112]; 22C-1 91 vs 88 [75,100]); Phase 12 and E1 below the null",
+   "verdict": "pass",
+   "q": "Q1a",
+   "date": "2026-12-23",
+   "src": "docs/phases/PHASE26_RESULTS.md; results/phase26/p26.json P-26-1"
+  },
+  {
+   "id": "R_26_2",
+   "type": "result",
+   "label": "P-26-2 holds: log-share change rises with first-half advantage beyond the shuffle (observed minus shuffled slope E1-full 0.180 [0.096,0.272], 22C-1 0.197 [0.119,0.282]; secondaries 0.156, 0.136)",
+   "verdict": "pass",
+   "q": "Q1a",
+   "date": "2026-12-23",
+   "src": "docs/phases/PHASE26_RESULTS.md; results/phase26/p26.json P-26-2"
+  },
+  {
+   "id": "R_26_m",
+   "type": "result",
+   "label": "26 measurements: newcomers (first seen at visit >= 2) not lifted beyond shuffle in E1-full (0.033 vs 0.039) or 22C-1 (0.043 vs 0.044), lifted in E1 (0.065 vs 0.050, p=0.019); new recipes per visit fall by third (E1-full 1.50, 0.57, 0.39), no null",
+   "verdict": "finding",
+   "q": "Q1a",
+   "date": "2026-12-23",
+   "src": "docs/phases/PHASE26_RESULTS.md; results/phase26/p26.json measurements"
   }
  ],
  "edges": [
@@ -3587,6 +3614,42 @@
    "s": "X_26",
    "t": "M_vshuffle",
    "type": "uses"
+  },
+  {
+   "s": "X_26",
+   "t": "R_26_1",
+   "type": "yields"
+  },
+  {
+   "s": "X_26",
+   "t": "R_26_2",
+   "type": "yields"
+  },
+  {
+   "s": "X_26",
+   "t": "R_26_m",
+   "type": "yields"
+  },
+  {
+   "s": "R_26_1",
+   "t": "C_reweight",
+   "type": "supports",
+   "w": 0.4,
+   "note": "first test on the compounds RL was rewarded on (earlier tests used unseen compounds): no recipes beyond visit-order chance in either clean-start run, fewer than chance in three of four runs; same internal data (checker/ranker-graded rollouts), no lab outcome"
+  },
+  {
+   "s": "R_26_2",
+   "t": "C_tilt",
+   "type": "supports",
+   "w": 0.5,
+   "note": "recipes with higher first-half advantage gain log share beyond the shuffle in all four runs (CIs exclude 0); slope sizes 0.14-0.20 per advantage unit, net of regression to the mean"
+  },
+  {
+   "s": "R_26_m",
+   "t": "C_reweight",
+   "type": "supports",
+   "w": 0.1,
+   "note": "newcomers are not lifted beyond shuffle in the two primary runs; E1 is the exception (p=0.019), hence low weight"
   }
  ]
 }
