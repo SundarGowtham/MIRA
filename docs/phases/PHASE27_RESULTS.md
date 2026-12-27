@@ -81,3 +81,91 @@ checker caveat above. Because 27C weakens 25C's reading, `R_25C2 → C_assoc` wa
 w = 0.5 to 0.2 on the user's decision (2026-12-27). The engine classes `X_27C` as a **circle** on Q8: it uses the same
 data and method as `X_25C`. It is a reanalysis that the spec ordered in place of a fresh
 decoy run, which would also be a circle.
+
+---
+
+## 27A. Does thinking push the model back to the textbook answer? (2026-12-27, GPU)
+
+Base Qwen3-8B, no adapter, vLLM, T 0.9, top-p 0.95, 8,192 new tokens. ON: 128 fresh samples
+per compound (seed base 2701). OFF: 1,024 per compound (seed base 2702). The two arms differ
+only in `enable_thinking`. Prereg `900e66f` (provenance pinned in the JSON; prereg blob
+`3754331`); run code `fc1a707`. ON ran 06:05–10:50 UTC and OFF 10:50–11:36 UTC; scoring and
+analysis finished at 11:40. Code: `data_curation/phase27_sample.py`,
+`research/phase27_score.py`, `research/phase27_analysis.py`, chain
+`scripts/run_phase27_chain.sh`. Output: `results/phase27/p27a.json`. Samples are in
+`data/novelty/phase27/` (gitignored). CIs: 95%, cluster bootstrap over compounds, 10,000
+draws, seed 20261227. Effect = textbook share ON minus OFF.
+
+### Predictions
+
+| id | statement (short) | n compounds | value | 95% CI | verdict |
+|---|---|---|---|---|---|
+| P-27A-1 | mean effect ≥ +0.05, CI above 0 | 35 | −0.079 | [−0.176, +0.020] | **FAIL** |
+| P-27A-2 | non-hint compounds: effect > 0, CI above 0 | 21 | −0.023 | [−0.149, +0.118] | **FAIL** |
+| P-27A-3 | OFF textbook share < 0.50: effect > 0, CI above 0 (needs ≥ 8) | 7 | +0.390 | [+0.264, +0.546] | **UNTESTABLE** (7 < 8) |
+| P-27A-4 | clear winners: robot share OFF − ON > 0, CI above 0 | 13 | −0.009 | [−0.018, −0.001] | **FAIL** (opposite direction) |
+| P-27A-5 | P-27A-1 on recognized-only answers (≥ 20 per arm) | 35, none dropped | −0.129 | [−0.203, −0.054] | **FAIL** (opposite direction) |
+
+**Pre-registered outcome row: "1 fails: drop the question. Use the fallback: where does the
+better recipe get lost, and what brings it back?"** 27B was not run. It required P-27A-1, 2,
+3 and 5 to hold. Chain stage S4 exited 99 (`go_27B_by_rule = False`), and no FILLER samples
+were generated.
+
+### Measurements (pooled; per compound in the JSON)
+
+| | ON | OFF |
+|---|---|---|
+| answers | 4,480 | 35,840 |
+| parse rate | 0.994 | 0.999 |
+| checker validity | 0.883 | 0.733 |
+| clipped | 0.0067 | 0 |
+| median output tokens | 4,893 | 383 |
+| prose before the JSON | 0.0031 | 0 |
+| parsed answers with every ingredient recognized | 0.978 | 0.826 |
+| distinct recipes per compound, first 128 | 10.6 | 7.7 |
+| exp(entropy), first 128 | 4.64 | 3.84 |
+| robot recipe written (answers) | 91 | 0 |
+| robot recipe recovered, first 128, of 35 | 12 | 0 |
+
+- **P-27A-1 with unparsed answers counted as not textbook:** −0.083 [−0.179, +0.016], n = 35.
+- **The 18 never-written sets in 1,024 OFF samples:** 0/18. *Selection caveat: the 18 were
+  chosen because they never appeared in the stored 22D thinking-on samples, so any other
+  sample, including OFF, looks better on them (regression to the mean).* Even so, none
+  appear.
+- **Fresh ON vs stored 22D textbook share:** diff −0.010 [−0.022, +0.002], Spearman 0.969
+  (35 compounds). The fresh ON arm reproduces 22D.
+- [E] **Hint compounds (14):** effect −0.164 [−0.295, −0.032].
+- Per compound, 25 of 35 effects are negative, 9 positive and 1 is zero (Li2TiSiO5, both arms
+  1.000). OFF writes the textbook ingredients in every parsed answer for 16 compounds. The
+  large positive effects (KTiPO5 +0.798, KTa2PO8 +0.403, KTiNbO5 +0.375, Li3Pr2(BO3)3
+  +0.230, BaLiBO3 +0.146) come from compounds where OFF validity is low (0.11–0.44) and
+  many OFF answers contain unrecognized ingredients. Under the P-27A-5 filter they shrink or
+  reverse: +0.177, −0.132, +0.116, −0.060, −0.003.
+
+### Reading
+
+The question is answered in the opposite direction from the hypothesis. **With thinking
+off, the model writes the textbook ingredient more often, not less.** On recognized answers
+the difference is −0.13 with a CI that excludes 0. The post-hoc comparison that motivated
+Q9 (a higher carbonate share with thinking on for 12 of 14 phosphates, measured in
+different ways) does not replicate in a matched design. On the hint compounds it reverses
+(−0.16).
+
+Thinking-off answers are sloppier: lower validity, more unrecognized ingredients such as
+H2O. They are also more conservative: fewer distinct recipes, and the textbook set in every
+answer for 16 compounds. P-27A-5 was added to catch the first of these. It made the result
+more negative, not less, so sloppiness does not explain it.
+
+[E] **The robot recipe appears only with thinking on.** It shows up in 91 of 4,480 ON
+answers across 12 compounds, and in 0 of 35,840 OFF answers. P-27A-4 predicted the reverse
+("thinking costs the better answer"). None of these 12 compounds is among the 18 Base-unseen
+sets, and 0/18 appear in OFF either. So thinking does not unlock the blocked sets (Q8).
+Within what Base can already write, the reasoning trace is where the non-textbook recipes
+come from. The single-slot, thinking-off log-probability reads of 25A therefore describe a
+*more* conservative distribution than the one the model actually samples. This is
+consistent with finding 28's caveat about empty-think teacher forcing.
+
+**Argument object.** `X_27A` → done. It yields `R_27A1`–`R_27A5` (P-27A-1..5) and `R_27A6`,
+`R_27A7` ([E]). `R_27A1` (w 0.6), `R_27A5` (w 0.6) and `R_27A2` (w 0.2) attack `C_think`,
+whose credence falls to 0.18. `X_27B` → cancelled by rule. No new edge to `C_assoc`: none of
+the robot recipes that thinking produces is a Base-unseen set.

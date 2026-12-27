@@ -87,12 +87,13 @@ Evidence against: Reward capacity 14% [CLAUDE.md finding 1] (w=0.08)
 Limits (assumptions): 4,800 answers per RL run (42 per training compound) is enough RL to judge
 Caveats (bugs touching this evidence): HF T=1.0 vs vLLM T=0.9 samples mixed (2026-11-17); Every SFT before Phase 20 truncated (2026-11-16)
 
-### - With thinking on, the model writes the textbook ingredient more often than with thinking off
-Credence 0.50 (contested).
-
 ### - M1 (missing piece: absent, unjoined or unsaid; what supply closes it) is the paper's highest-priority central question
 Credence 0.47 (contested).
 Evidence against: M1 first-rank acceptability b1 0.007; highest Q3 0.262 (P-25P-1 fails; internal decision support) [results/priority/REPORT.md P-25P-1; results/priority/stage2.json] (w=0.05)
+
+### - With thinking on, the model writes the textbook ingredient more often than with thinking off
+Credence 0.18 (not defensible).
+Evidence against: P-27A-1 fails: mean effect (textbook share ON minus OFF) over 35 compounds -0.079 [-0.176, +0.020]; bar was >= +0.05 with CI above 0. Point estimate is in the opposite direction (25 compounds lower ON, 9 higher, 1 tied) [PHASE27_RESULTS.md 27A; results/phase27/p27a.json P-27A-1] (w=0.33); P-27A-5 fails, in the opposite direction: on answers whose every ingredient is recognized, mean effect -0.129 [-0.203, -0.054], n = 35 compounds, none dropped; CI entirely below 0 [PHASE27_RESULTS.md 27A; results/phase27/p27a.json P-27A-5] (w=0.33); P-27A-2 fails: on the 21 non-hint compounds, mean effect -0.023 [-0.149, +0.118] [PHASE27_RESULTS.md 27A; results/phase27/p27a.json P-27A-2] (w=0.11)
 
 ### - Learned judges do not beat hand-built ones
 Credence 0.12 (not defensible).

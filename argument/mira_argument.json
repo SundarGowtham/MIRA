@@ -1904,9 +1904,9 @@
         "id": "X_27A",
         "type": "experiment",
         "label": "27A: Base sampled with thinking on (128 fresh) vs off (1,024) on the 35 ASTRAL compounds",
-        "date": "2026-12-28",
+        "date": "2026-12-27",
         "phase": "27",
-        "status": "running",
+        "status": "done",
         "family": "generate",
         "hypothetical": {
           "strength": 0.5,
@@ -1914,8 +1914,8 @@
             "C_think": 1
           }
         },
-        "note": "Registered 2026-12-27 from docs/phases/PHASE27_SPEC.md. Sampling only, no training. The engine flags 27A as re-proposing X_xfer (23C): that match is on question (Q8) and dataset (D_ASTRAL) only. 23C was cancelled because it needed training; 27A trains nothing. Not run until the user gives the prereg commit hash. Gate S27 run 2026-12-27 before the prereg commit (prereg_commit null in the JSON): PASS. OFF renders as ON + EMPTY_THINK (4 tokens); ON prompt tokens match stored 22D; parse 64/64 in both arms; OFF prose-before-JSON 0/64; clipped 0/64 both; median output tokens ON 5,160, OFF 383. Projected wall time: ON ~5.5-7.3 h, OFF ~1.1-1.5 h. First gate attempt crashed at vLLM init (ninja not on PATH; launcher fixed, no samples written). Change of plan 2026-12-27 (user, from chat), after Gate S27 and before the prereg commit: P-27A-5 added (repeat P-27A-1 on answers whose every ingredient is recognized), because a gate OFF answer listed H2O as an ingredient; 'pulls toward the textbook' and 27B now need P-27A-1, 2, 3 and 5. No textbook/robot shares were computed on gate samples. Prereg committed 900e66f (2026-12-27, committed by Claude at the user's request). Launched 2026-12-27 06:05 UTC: chain scripts/run_phase27_chain.sh (ON -> OFF -> score -> analyze -> 27B only if P-27A-1,2,3,5 hold; the user said go for the whole chain in advance).",
-        "src": "docs/phases/PHASE27_SPEC.md; docs/phases/PHASE27_PREREG.md; data_curation/phase27_sample.py; research/phase27_gate.py; results/phase27/gate_s27.json; results/phase27/gate_s27_off_answers.md"
+        "note": "Registered 2026-12-27 from docs/phases/PHASE27_SPEC.md. Sampling only, no training. The engine flags 27A as re-proposing X_xfer (23C): that match is on question (Q8) and dataset (D_ASTRAL) only. 23C was cancelled because it needed training; 27A trains nothing. Not run until the user gives the prereg commit hash. Gate S27 run 2026-12-27 before the prereg commit (prereg_commit null in the JSON): PASS. OFF renders as ON + EMPTY_THINK (4 tokens); ON prompt tokens match stored 22D; parse 64/64 in both arms; OFF prose-before-JSON 0/64; clipped 0/64 both; median output tokens ON 5,160, OFF 383. Projected wall time: ON ~5.5-7.3 h, OFF ~1.1-1.5 h. First gate attempt crashed at vLLM init (ninja not on PATH; launcher fixed, no samples written). Change of plan 2026-12-27 (user, from chat), after Gate S27 and before the prereg commit: P-27A-5 added (repeat P-27A-1 on answers whose every ingredient is recognized), because a gate OFF answer listed H2O as an ingredient; 'pulls toward the textbook' and 27B now need P-27A-1, 2, 3 and 5. No textbook/robot shares were computed on gate samples. Prereg committed 900e66f (2026-12-27, committed by Claude at the user's request). Launched 2026-12-27 06:05 UTC: chain scripts/run_phase27_chain.sh (ON -> OFF -> score -> analyze -> 27B only if P-27A-1,2,3,5 hold; the user said go for the whole chain in advance). Done 2026-12-27 (ON 06:05-10:50 UTC, OFF 10:50-11:36, scoring + analysis 11:36-11:40; date moved from the planned 2026-12-28 to the actual run date). Outcome row (pre-registered): '1 fails: drop the question; use the fallback'. P-27A-1, 2, 4, 5 fail (4 and 5 in the opposite direction); P-27A-3 untestable (7 compounds < 8). go_27B_by_rule = False.",
+        "src": "docs/phases/PHASE27_SPEC.md; docs/phases/PHASE27_PREREG.md; data_curation/phase27_sample.py; research/phase27_gate.py; results/phase27/gate_s27.json; results/phase27/gate_s27_off_answers.md; results/phase27/p27a.json; research/phase27_score.py; research/phase27_analysis.py; scripts/run_phase27_chain.sh"
       },
       {
         "id": "X_27B",
@@ -1923,7 +1923,7 @@
         "label": "27B: thinking on vs length-matched filler think block (128 per compound)",
         "date": "2026-12-29",
         "phase": "27",
-        "status": "planned",
+        "status": "cancelled",
         "family": "generate",
         "hypothetical": {
           "strength": 0.4,
@@ -1931,8 +1931,71 @@
             "C_think": 1
           }
         },
-        "note": "Registered 2026-12-27. Runs only if P-27A-1, 2 and 3 hold and the user says go. Same X_xfer re-proposal match as 27A (question and dataset only; 23C needed training, 27B does not).",
+        "note": "Registered 2026-12-27. Runs only if P-27A-1, 2 and 3 hold and the user says go. Same X_xfer re-proposal match as 27A (question and dataset only; 23C needed training, 27B does not). Cancelled 2026-12-27 by pre-registered rule: 27B needed P-27A-1, 2, 3 and 5 to hold; P-27A-1, 2, 5 failed and P-27A-3 was untestable (chain stage S4 exited 99, no FILLER samples generated). The user's advance 'go' covered only the rule-permitted case.",
         "src": "docs/phases/PHASE27_SPEC.md; docs/phases/PHASE27_PREREG.md"
+      },
+      {
+        "id": "R_27A1",
+        "type": "result",
+        "label": "P-27A-1 fails: mean effect (textbook share ON minus OFF) over 35 compounds -0.079 [-0.176, +0.020]; bar was >= +0.05 with CI above 0. Point estimate is in the opposite direction (25 compounds lower ON, 9 higher, 1 tied)",
+        "verdict": "fail",
+        "q": "Q9",
+        "date": "2026-12-27",
+        "src": "PHASE27_RESULTS.md 27A; results/phase27/p27a.json P-27A-1"
+      },
+      {
+        "id": "R_27A2",
+        "type": "result",
+        "label": "P-27A-2 fails: on the 21 non-hint compounds, mean effect -0.023 [-0.149, +0.118]",
+        "verdict": "fail",
+        "q": "Q9",
+        "date": "2026-12-27",
+        "src": "PHASE27_RESULTS.md 27A; results/phase27/p27a.json P-27A-2"
+      },
+      {
+        "id": "R_27A3",
+        "type": "result",
+        "label": "P-27A-3 untestable: only 7 compounds have OFF textbook share below 0.50 (bar 8). [E] On those 7, effect +0.390 [+0.264, +0.546]",
+        "verdict": "untestable",
+        "q": "Q9",
+        "date": "2026-12-27",
+        "src": "PHASE27_RESULTS.md 27A; results/phase27/p27a.json P-27A-3"
+      },
+      {
+        "id": "R_27A4",
+        "type": "result",
+        "label": "P-27A-4 fails, in the opposite direction: on the 13 clear winners, robot share OFF minus ON -0.009 [-0.018, -0.001]; OFF robot share is 0.000 on all 13",
+        "verdict": "fail",
+        "q": "Q9",
+        "date": "2026-12-27",
+        "src": "PHASE27_RESULTS.md 27A; results/phase27/p27a.json P-27A-4"
+      },
+      {
+        "id": "R_27A5",
+        "type": "result",
+        "label": "P-27A-5 fails, in the opposite direction: on answers whose every ingredient is recognized, mean effect -0.129 [-0.203, -0.054], n = 35 compounds, none dropped; CI entirely below 0",
+        "verdict": "fail",
+        "q": "Q9",
+        "date": "2026-12-27",
+        "src": "PHASE27_RESULTS.md 27A; results/phase27/p27a.json P-27A-5"
+      },
+      {
+        "id": "R_27A6",
+        "type": "result",
+        "label": "[E] The robot recipe appears only with thinking on: 91/4,480 ON answers across 12/35 compounds, vs 0/35,840 OFF answers (0/35 compounds). None of the 12 is among the 18 Base-unseen sets; 0/18 of those appear in 1,024 OFF samples either. With thinking off the model is less varied (7.7 vs 10.6 distinct recipes per 128) and writes the textbook set more, not less",
+        "verdict": "finding",
+        "q": "Q9",
+        "date": "2026-12-27",
+        "src": "PHASE27_RESULTS.md 27A; results/phase27/p27a.json"
+      },
+      {
+        "id": "R_27A7",
+        "type": "result",
+        "label": "[E] Thinking-off answers are sloppier but not textbook-poorer: share of parsed answers with every ingredient recognized OFF 0.826 vs ON 0.978; checker validity OFF 0.733 (n = 35,840) vs ON 0.883 (n = 4,480). Fresh ON textbook share matches stored 22D (diff -0.010 [-0.022, +0.002], Spearman 0.969)",
+        "verdict": "finding",
+        "q": "Q9",
+        "date": "2026-12-27",
+        "src": "PHASE27_RESULTS.md 27A; results/phase27/p27a.json"
       }
     ],
     "edges": [
@@ -4017,6 +4080,67 @@
         "type": "attacks",
         "w": 0.15,
         "note": "w = 0.15 confirmed by the user 2026-12-27. [E] The model does not prefer the missing atom over other offers (CIs include 0), so 25C's recovery is offer-following: it supports 'the join is what is missing' less than R_25C2's reading implied, and gives no evidence that the model recognizes the atom as right. Does not touch 25A's rank evidence."
+      },
+      {
+        "s": "X_27A",
+        "t": "R_27A1",
+        "type": "yields"
+      },
+      {
+        "s": "X_27A",
+        "t": "R_27A2",
+        "type": "yields"
+      },
+      {
+        "s": "X_27A",
+        "t": "R_27A3",
+        "type": "yields"
+      },
+      {
+        "s": "X_27A",
+        "t": "R_27A4",
+        "type": "yields"
+      },
+      {
+        "s": "X_27A",
+        "t": "R_27A5",
+        "type": "yields"
+      },
+      {
+        "s": "X_27A",
+        "t": "R_27A6",
+        "type": "yields"
+      },
+      {
+        "s": "X_27A",
+        "t": "R_27A7",
+        "type": "yields"
+      },
+      {
+        "s": "R_27A1",
+        "t": "C_think",
+        "type": "attacks",
+        "w": 0.6,
+        "note": "pre-registered main test fails; point estimate is negative (-0.079), so thinking does not raise the textbook share across the 35 compounds"
+      },
+      {
+        "s": "R_27A5",
+        "t": "C_think",
+        "type": "attacks",
+        "w": 0.6,
+        "note": "with the sloppiness filter the effect is negative with CI excluding 0 (-0.129 [-0.203, -0.054]): thinking-off answers contain the textbook ingredient more often, not less; the earlier post-hoc carbonate comparison (Q9 note) does not replicate when matched"
+      },
+      {
+        "s": "R_27A2",
+        "t": "C_think",
+        "type": "attacks",
+        "w": 0.2,
+        "note": "no effect away from the hint compounds (-0.023, CI spans 0)"
+      },
+      {
+        "s": "R_27A6",
+        "t": "Q9",
+        "type": "motivates"
       }
     ]
   }

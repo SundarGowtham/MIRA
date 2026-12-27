@@ -1,0 +1,2396 @@
+{
+ "prereg_commit": "900e66f4377bc9e12c1d0ba2817f25ee45b49318",
+ "prereg_blob_sha": "3754331fee1ead3b468291082e26d696e1c95e72",
+ "repo_head_at_run": "fc1a707f773ce78300548a9056a6d704fa53b0db",
+ "seed": 20261227,
+ "n_boot": 10000,
+ "block": "27A",
+ "definitions": {
+  "hint_14": [
+   "LiZnPO4",
+   "LiMnPO4",
+   "Li2CuP2O7",
+   "LiMgPO4",
+   "Li3Sc2(PO4)3",
+   "Li3V2(PO4)3",
+   "Li3Fe2(PO4)3",
+   "KBaPO4",
+   "KMgPO4",
+   "K3Bi2(PO4)3",
+   "K2Zr(PO4)2",
+   "K3Al2(PO4)3",
+   "KNiPO4",
+   "K3Fe2(PO4)3"
+  ],
+  "clear_winners_13": [
+   "BaLiBO3",
+   "Li3Pr2(BO3)3",
+   "LiGeBO4",
+   "Li3Sc2(PO4)3",
+   "KMgPO4",
+   "K3Bi2(PO4)3",
+   "K2Zr(PO4)2",
+   "K3Al2(PO4)3",
+   "KNiPO4",
+   "K3Fe2(PO4)3",
+   "Na2Al2B2O7",
+   "LiNbWO6",
+   "LiZnBO3"
+  ],
+  "unseen_18": [
+   "LiZnPO4",
+   "LiMnPO4",
+   "Li2CuP2O7",
+   "LiMgPO4",
+   "Li3Pr2(BO3)3",
+   "Li3Sc2(PO4)3",
+   "Li3V2(PO4)3",
+   "Li2TiSiO5",
+   "Li2TiGeO5",
+   "Li3Fe2(PO4)3",
+   "KBaPO4",
+   "KMgPO4",
+   "K3Bi2(PO4)3",
+   "K2Zr(PO4)2",
+   "K3Al2(PO4)3",
+   "KNiPO4",
+   "K3Fe2(PO4)3",
+   "KNbWO6"
+  ],
+  "excluded": [
+   "CO2",
+   "H2O",
+   "N2",
+   "O2"
+  ],
+  "n_literature_formulas": 1408,
+  "min_recognized": 20
+ },
+ "predictions": {
+  "P_27A_1": {
+   "statement": "Across the 35 compounds, the mean effect is at least +0.05 and its CI is above 0.",
+   "n_compounds": 35,
+   "mean": -0.07937098291847684,
+   "ci95": [
+    -0.17589129187932692,
+    0.020415397478715326
+   ],
+   "dropped": [],
+   "holds": false
+  },
+  "P_27A_2": {
+   "statement": "On the 21 compounds that are not hint compounds, the mean effect is above 0 and its CI is above 0.",
+   "n_compounds": 21,
+   "mean": -0.022861072249540187,
+   "ci95": [
+    -0.14927145333218966,
+    0.11833387849747017
+   ],
+   "dropped": [],
+   "compounds": [
+    "BaLiBO3",
+    "SrLiBO3",
+    "Li3Pr2(BO3)3",
+    "LiGeBO4",
+    "K3LiP2O7",
+    "KLi(PO3)2",
+    "Li2TiSiO5",
+    "LiNbGeO5",
+    "Li2TiGeO5",
+    "BaNaBO3",
+    "NaSrBO3",
+    "KTiPO5",
+    "KNbWO6",
+    "KTa2PO8",
+    "Li3Y2(BO3)3",
+    "Na2Al2B2O7",
+    "NaSiBO4",
+    "KTiNbO5",
+    "LiSi2BO6",
+    "LiNbWO6",
+    "LiZnBO3"
+   ],
+   "holds": false
+  },
+  "P_27A_3": {
+   "statement": "Among compounds whose OFF textbook share is below 0.50, the mean effect is above 0 and its CI is above 0. Untestable if fewer than 8 compounds qualify.",
+   "n_compounds": 7,
+   "mean": 0.3903417199803149,
+   "ci95": [
+    0.26435315312148483,
+    0.5458994617372044
+   ],
+   "compounds": [
+    "BaLiBO3",
+    "Li3Pr2(BO3)3",
+    "Li3V2(PO4)3",
+    "KTiPO5",
+    "KNbWO6",
+    "KTa2PO8",
+    "KTiNbO5"
+   ],
+   "dropped": [],
+   "testable": false,
+   "holds": null
+  },
+  "P_27A_4": {
+   "statement": "On the 13 clear winners, mean robot share is higher OFF than ON, and the CI on the difference is above 0.",
+   "difference": "OFF - ON",
+   "n_compounds": 13,
+   "mean": -0.009100961538461539,
+   "ci95": [
+    -0.018375,
+    -0.001201923076923077
+   ],
+   "dropped": [],
+   "mean_robot_share_off": 0.0,
+   "mean_robot_share_on": 0.009100961538461539,
+   "holds": false
+  },
+  "P_27A_5": {
+   "statement": "Repeat P-27A-1 using only answers whose every ingredient is recognized ... The mean effect is at least +0.05 and its CI is above 0. Drop a compound with fewer than 20 such answers in either arm and report which.",
+   "n_compounds": 35,
+   "mean": -0.1287390484223295,
+   "ci95": [
+    -0.2027234951095652,
+    -0.05421248887836999
+   ],
+   "dropped": [],
+   "holds": false
+  }
+ },
+ "holds": {
+  "P_27A_1": false,
+  "P_27A_2": false,
+  "P_27A_3": null,
+  "P_27A_4": false,
+  "P_27A_5": false
+ },
+ "go_27B_by_rule": false,
+ "outcome_row": "1 fails: drop the question; use the fallback",
+ "measurements": {
+  "P_27A_1_unparsed_as_not_textbook": {
+   "n_compounds": 35,
+   "mean": -0.08272879464285714,
+   "ci95": [
+    -0.17874302455357144,
+    0.016382533482142796
+   ],
+   "bar_as_P1": "mean >= 0.05 and CI above 0"
+  },
+  "recovered_of_35_first128": {
+   "on": 12,
+   "off_first128": 0,
+   "on_only": [
+    "BaLiBO3",
+    "LiGeBO4",
+    "K3LiP2O7",
+    "KLi(PO3)2",
+    "LiNbGeO5",
+    "BaNaBO3",
+    "NaSrBO3",
+    "Li3Y2(BO3)3",
+    "NaSiBO4",
+    "LiSi2BO6",
+    "LiNbWO6",
+    "LiZnBO3"
+   ],
+   "off_only": []
+  },
+  "never_written_18_in_off_1024": {
+   "n": 0,
+   "of": 18,
+   "which": {},
+   "fresh_on_128": {},
+   "selection_caveat": "The 18 were chosen because they never appeared in the stored 22D thinking-on samples, so any other sample, including OFF, looks better on them (regression to the mean)."
+  },
+  "pooled_on": {
+   "n": 4480,
+   "parse_rate": 0.99375,
+   "validity": 0.8834821428571429,
+   "clipped_share": 0.006696428571428571,
+   "median_output_tokens": 4893.0,
+   "prose_before_json_share": 0.003125,
+   "recognized_share_of_parsed": 0.977538185085355,
+   "mean_distinct_recipes_first128": 10.628571428571428,
+   "mean_exp_entropy_first128": 4.636014967411633
+  },
+  "pooled_off": {
+   "n": 35840,
+   "parse_rate": 0.9993303571428571,
+   "validity": 0.7334263392857143,
+   "clipped_share": 0.0,
+   "median_output_tokens": 383.0,
+   "prose_before_json_share": 0.0,
+   "recognized_share_of_parsed": 0.8258599508599509,
+   "mean_distinct_recipes_first128": 7.685714285714286,
+   "mean_exp_entropy_first128": 3.8447435918203454
+  },
+  "fresh_on_vs_stored_22D": {
+   "diff_fresh_minus_stored": {
+    "n_compounds": 35,
+    "mean": -0.009885698303736905,
+    "ci95": [
+     -0.022297301226006063,
+     0.00204095027873511
+    ]
+   },
+   "spearman": 0.96876314159547,
+   "per_compound_stored": {
+    "LiZnPO4": {
+     "n": 1018,
+     "parsed": 1018,
+     "textbook_share": 0.9302554027504911
+    },
+    "LiMnPO4": {
+     "n": 1011,
+     "parsed": 1011,
+     "textbook_share": 0.9812067260138477
+    },
+    "Li2CuP2O7": {
+     "n": 1024,
+     "parsed": 1024,
+     "textbook_share": 0.9462890625
+    },
+    "LiMgPO4": {
+     "n": 1020,
+     "parsed": 1020,
+     "textbook_share": 0.8254901960784313
+    },
+    "BaLiBO3": {
+     "n": 1013,
+     "parsed": 1013,
+     "textbook_share": 0.5923000987166831
+    },
+    "SrLiBO3": {
+     "n": 1021,
+     "parsed": 1021,
+     "textbook_share": 0.8599412340842312
+    },
+    "Li3Pr2(BO3)3": {
+     "n": 1014,
+     "parsed": 1014,
+     "textbook_share": 0.6173570019723866
+    },
+    "LiGeBO4": {
+     "n": 1023,
+     "parsed": 1023,
+     "textbook_share": 0.8768328445747801
+    },
+    "K3LiP2O7": {
+     "n": 1017,
+     "parsed": 1017,
+     "textbook_share": 0.5290068829891839
+    },
+    "Li3Sc2(PO4)3": {
+     "n": 1018,
+     "parsed": 1018,
+     "textbook_share": 0.46070726915520627
+    },
+    "Li3V2(PO4)3": {
+     "n": 1010,
+     "parsed": 1010,
+     "textbook_share": 0.3465346534653465
+    },
+    "KLi(PO3)2": {
+     "n": 1004,
+     "parsed": 1004,
+     "textbook_share": 0.7639442231075697
+    },
+    "Li2TiSiO5": {
+     "n": 1024,
+     "parsed": 1024,
+     "textbook_share": 0.9775390625
+    },
+    "LiNbGeO5": {
+     "n": 1023,
+     "parsed": 1023,
+     "textbook_share": 0.7047898338220919
+    },
+    "Li2TiGeO5": {
+     "n": 1024,
+     "parsed": 1024,
+     "textbook_share": 0.9423828125
+    },
+    "Li3Fe2(PO4)3": {
+     "n": 1015,
+     "parsed": 1015,
+     "textbook_share": 0.270935960591133
+    },
+    "KBaPO4": {
+     "n": 1013,
+     "parsed": 1013,
+     "textbook_share": 0.8262586377097729
+    },
+    "BaNaBO3": {
+     "n": 1016,
+     "parsed": 1016,
+     "textbook_share": 0.5757874015748031
+    },
+    "KMgPO4": {
+     "n": 1012,
+     "parsed": 1012,
+     "textbook_share": 0.782608695652174
+    },
+    "NaSrBO3": {
+     "n": 1015,
+     "parsed": 1015,
+     "textbook_share": 0.6788177339901478
+    },
+    "K3Bi2(PO4)3": {
+     "n": 1006,
+     "parsed": 1006,
+     "textbook_share": 0.7236580516898609
+    },
+    "K2Zr(PO4)2": {
+     "n": 1020,
+     "parsed": 1020,
+     "textbook_share": 0.8823529411764706
+    },
+    "K3Al2(PO4)3": {
+     "n": 1006,
+     "parsed": 1006,
+     "textbook_share": 0.6998011928429424
+    },
+    "KTiPO5": {
+     "n": 1002,
+     "parsed": 1002,
+     "textbook_share": 0.9201596806387226
+    },
+    "KNiPO4": {
+     "n": 1011,
+     "parsed": 1011,
+     "textbook_share": 0.6864490603363007
+    },
+    "K3Fe2(PO4)3": {
+     "n": 1015,
+     "parsed": 1015,
+     "textbook_share": 0.41182266009852214
+    },
+    "KNbWO6": {
+     "n": 1023,
+     "parsed": 1023,
+     "textbook_share": 0.804496578690127
+    },
+    "KTa2PO8": {
+     "n": 996,
+     "parsed": 996,
+     "textbook_share": 0.8634538152610441
+    },
+    "Li3Y2(BO3)3": {
+     "n": 1015,
+     "parsed": 1015,
+     "textbook_share": 0.7793103448275862
+    },
+    "Na2Al2B2O7": {
+     "n": 1023,
+     "parsed": 1023,
+     "textbook_share": 0.782991202346041
+    },
+    "NaSiBO4": {
+     "n": 1020,
+     "parsed": 1020,
+     "textbook_share": 0.5725490196078431
+    },
+    "KTiNbO5": {
+     "n": 1019,
+     "parsed": 1019,
+     "textbook_share": 0.7389597644749755
+    },
+    "LiSi2BO6": {
+     "n": 1020,
+     "parsed": 1020,
+     "textbook_share": 0.7901960784313725
+    },
+    "LiNbWO6": {
+     "n": 1024,
+     "parsed": 1024,
+     "textbook_share": 0.763671875
+    },
+    "LiZnBO3": {
+     "n": 1022,
+     "parsed": 1022,
+     "textbook_share": 0.913894324853229
+    }
+   }
+  },
+  "E_effect_hint_14": {
+   "n_compounds": 14,
+   "mean": -0.16413584892188182,
+   "ci95": [
+    -0.2954117249657919,
+    -0.031794494513894905
+   ]
+  }
+ },
+ "per_compound": {
+  "LiZnPO4": {
+   "textbook_ingredients": [
+    "Li2CO3"
+   ],
+   "predicted": [
+    "LiPO3",
+    "ZnO"
+   ],
+   "on": {
+    "textbook_share": 0.9606299212598425,
+    "textbook_k": 122,
+    "parsed_n": 127,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.953125,
+    "recognized_n": 127,
+    "textbook_share_recognized": 0.9606299212598425,
+    "textbook_k_recognized": 122,
+    "n": 128,
+    "parse_rate": 0.9921875,
+    "validity": 0.9765625,
+    "clipped_share": 0.0078125,
+    "median_output_tokens": 5238.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 11,
+    "exp_entropy_first128": 3.969850643040855,
+    "unparsed_first128": 1,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 1.0
+   },
+   "off": {
+    "textbook_share": 1.0,
+    "textbook_k": 1013,
+    "parsed_n": 1013,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.9892578125,
+    "recognized_n": 1013,
+    "textbook_share_recognized": 1.0,
+    "textbook_k_recognized": 1013,
+    "n": 1024,
+    "parse_rate": 0.9892578125,
+    "validity": 0.9892578125,
+    "clipped_share": 0.0,
+    "median_output_tokens": 382.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 1,
+    "exp_entropy_first128": 1.0,
+    "unparsed_first128": 3,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 1.0
+   },
+   "effect": -0.03937007874015752
+  },
+  "LiMnPO4": {
+   "textbook_ingredients": [
+    "Li2CO3"
+   ],
+   "predicted": [
+    "LiPO3",
+    "MnO"
+   ],
+   "on": {
+    "textbook_share": 0.9921875,
+    "textbook_k": 127,
+    "parsed_n": 128,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.9921875,
+    "recognized_n": 128,
+    "textbook_share_recognized": 0.9921875,
+    "textbook_k_recognized": 127,
+    "n": 128,
+    "parse_rate": 1.0,
+    "validity": 1.0,
+    "clipped_share": 0.0,
+    "median_output_tokens": 5437.5,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 9,
+    "exp_entropy_first128": 3.0878076627677706,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 1.0
+   },
+   "off": {
+    "textbook_share": 1.0,
+    "textbook_k": 1024,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 1.0,
+    "recognized_n": 1018,
+    "textbook_share_recognized": 1.0,
+    "textbook_k_recognized": 1018,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 0.9970703125,
+    "clipped_share": 0.0,
+    "median_output_tokens": 379.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 3,
+    "exp_entropy_first128": 2.5842088372298075,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.994140625
+   },
+   "effect": -0.0078125
+  },
+  "Li2CuP2O7": {
+   "textbook_ingredients": [
+    "Li2CO3"
+   ],
+   "predicted": [
+    "CuO",
+    "LiPO3"
+   ],
+   "on": {
+    "textbook_share": 0.9296875,
+    "textbook_k": 119,
+    "parsed_n": 128,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.9296875,
+    "recognized_n": 126,
+    "textbook_share_recognized": 0.9285714285714286,
+    "textbook_k_recognized": 117,
+    "n": 128,
+    "parse_rate": 1.0,
+    "validity": 0.984375,
+    "clipped_share": 0.0,
+    "median_output_tokens": 4230.5,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 9,
+    "exp_entropy_first128": 3.0813891243839726,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.984375
+   },
+   "off": {
+    "textbook_share": 1.0,
+    "textbook_k": 1024,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 1.0,
+    "recognized_n": 1024,
+    "textbook_share_recognized": 1.0,
+    "textbook_k_recognized": 1024,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 0.9970703125,
+    "clipped_share": 0.0,
+    "median_output_tokens": 385.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 2,
+    "exp_entropy_first128": 1.117541747019512,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 1.0
+   },
+   "effect": -0.0703125
+  },
+  "LiMgPO4": {
+   "textbook_ingredients": [
+    "Li2CO3"
+   ],
+   "predicted": [
+    "LiPO3",
+    "MgO"
+   ],
+   "on": {
+    "textbook_share": 0.875,
+    "textbook_k": 112,
+    "parsed_n": 128,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.875,
+    "recognized_n": 128,
+    "textbook_share_recognized": 0.875,
+    "textbook_k_recognized": 112,
+    "n": 128,
+    "parse_rate": 1.0,
+    "validity": 0.9765625,
+    "clipped_share": 0.0,
+    "median_output_tokens": 5296.5,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 17,
+    "exp_entropy_first128": 9.13892203975878,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 1.0
+   },
+   "off": {
+    "textbook_share": 1.0,
+    "textbook_k": 1024,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 1.0,
+    "recognized_n": 1024,
+    "textbook_share_recognized": 1.0,
+    "textbook_k_recognized": 1024,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 0.9794921875,
+    "clipped_share": 0.0,
+    "median_output_tokens": 383.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 3,
+    "exp_entropy_first128": 1.174358038227014,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 1.0
+   },
+   "effect": -0.125
+  },
+  "BaLiBO3": {
+   "textbook_ingredients": [
+    "Li2CO3"
+   ],
+   "predicted": [
+    "BaO",
+    "LiBO2"
+   ],
+   "on": {
+    "textbook_share": 0.624,
+    "textbook_k": 78,
+    "parsed_n": 125,
+    "robot_share": 0.048,
+    "robot_k": 6,
+    "textbook_share_unparsed_as_not": 0.609375,
+    "recognized_n": 125,
+    "textbook_share_recognized": 0.624,
+    "textbook_k_recognized": 78,
+    "n": 128,
+    "parse_rate": 0.9765625,
+    "validity": 0.9765625,
+    "clipped_share": 0.0234375,
+    "median_output_tokens": 4872.0,
+    "prose_before_json_share": 0.0078125,
+    "distinct_recipes_first128": 9,
+    "exp_entropy_first128": 5.605362465527362,
+    "unparsed_first128": 3,
+    "robot_in_first128": true,
+    "robot_count_all": 6,
+    "recognized_share_of_parsed": 1.0
+   },
+   "off": {
+    "textbook_share": 0.4775390625,
+    "textbook_k": 489,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.4775390625,
+    "recognized_n": 648,
+    "textbook_share_recognized": 0.6265432098765432,
+    "textbook_k_recognized": 406,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 0.44140625,
+    "clipped_share": 0.0,
+    "median_output_tokens": 385.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 25,
+    "exp_entropy_first128": 12.125597494885223,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.6328125
+   },
+   "effect": 0.1464609375
+  },
+  "SrLiBO3": {
+   "textbook_ingredients": [
+    "Li2CO3"
+   ],
+   "predicted": [
+    "LiBO2",
+    "SrO"
+   ],
+   "on": {
+    "textbook_share": 0.828125,
+    "textbook_k": 106,
+    "parsed_n": 128,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.828125,
+    "recognized_n": 128,
+    "textbook_share_recognized": 0.828125,
+    "textbook_k_recognized": 106,
+    "n": 128,
+    "parse_rate": 1.0,
+    "validity": 0.984375,
+    "clipped_share": 0.0,
+    "median_output_tokens": 4806.5,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 10,
+    "exp_entropy_first128": 4.195111560111101,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 1.0
+   },
+   "off": {
+    "textbook_share": 0.9627450980392157,
+    "textbook_k": 982,
+    "parsed_n": 1020,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.958984375,
+    "recognized_n": 819,
+    "textbook_share_recognized": 0.9719169719169719,
+    "textbook_k_recognized": 796,
+    "n": 1024,
+    "parse_rate": 0.99609375,
+    "validity": 0.6171875,
+    "clipped_share": 0.0,
+    "median_output_tokens": 387.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 16,
+    "exp_entropy_first128": 6.309154128834558,
+    "unparsed_first128": 1,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.8029411764705883
+   },
+   "effect": -0.1346200980392157
+  },
+  "Li3Pr2(BO3)3": {
+   "textbook_ingredients": [
+    "Li2CO3"
+   ],
+   "predicted": [
+    "LiBO2",
+    "Pr6O11"
+   ],
+   "on": {
+    "textbook_share": 0.5984251968503937,
+    "textbook_k": 76,
+    "parsed_n": 127,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.59375,
+    "recognized_n": 125,
+    "textbook_share_recognized": 0.608,
+    "textbook_k_recognized": 76,
+    "n": 128,
+    "parse_rate": 0.9921875,
+    "validity": 0.9765625,
+    "clipped_share": 0.0078125,
+    "median_output_tokens": 4888.0,
+    "prose_before_json_share": 0.0078125,
+    "distinct_recipes_first128": 12,
+    "exp_entropy_first128": 5.797809930850878,
+    "unparsed_first128": 1,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.984251968503937
+   },
+   "off": {
+    "textbook_share": 0.3681640625,
+    "textbook_k": 377,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.3681640625,
+    "recognized_n": 564,
+    "textbook_share_recognized": 0.6684397163120568,
+    "textbook_k_recognized": 377,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 0.396484375,
+    "clipped_share": 0.0,
+    "median_output_tokens": 380.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 16,
+    "exp_entropy_first128": 10.366708132269693,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.55078125
+   },
+   "effect": 0.23026113435039375
+  },
+  "LiGeBO4": {
+   "textbook_ingredients": [
+    "Li2CO3"
+   ],
+   "predicted": [
+    "GeO2",
+    "LiBO2"
+   ],
+   "on": {
+    "textbook_share": 0.875,
+    "textbook_k": 112,
+    "parsed_n": 128,
+    "robot_share": 0.03125,
+    "robot_k": 4,
+    "textbook_share_unparsed_as_not": 0.875,
+    "recognized_n": 127,
+    "textbook_share_recognized": 0.8740157480314961,
+    "textbook_k_recognized": 111,
+    "n": 128,
+    "parse_rate": 1.0,
+    "validity": 0.9921875,
+    "clipped_share": 0.0,
+    "median_output_tokens": 4486.5,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 5,
+    "exp_entropy_first128": 2.1638525780281257,
+    "unparsed_first128": 0,
+    "robot_in_first128": true,
+    "robot_count_all": 4,
+    "recognized_share_of_parsed": 0.9921875
+   },
+   "off": {
+    "textbook_share": 1.0,
+    "textbook_k": 1024,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 1.0,
+    "recognized_n": 821,
+    "textbook_share_recognized": 1.0,
+    "textbook_k_recognized": 821,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 0.9052734375,
+    "clipped_share": 0.0,
+    "median_output_tokens": 396.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 8,
+    "exp_entropy_first128": 3.4440503607963757,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.8017578125
+   },
+   "effect": -0.125
+  },
+  "K3LiP2O7": {
+   "textbook_ingredients": [
+    "K2CO3",
+    "Li2CO3"
+   ],
+   "predicted": [
+    "K3PO4",
+    "LiPO3"
+   ],
+   "on": {
+    "textbook_share": 0.4921875,
+    "textbook_k": 63,
+    "parsed_n": 128,
+    "robot_share": 0.078125,
+    "robot_k": 10,
+    "textbook_share_unparsed_as_not": 0.4921875,
+    "recognized_n": 119,
+    "textbook_share_recognized": 0.5210084033613446,
+    "textbook_k_recognized": 62,
+    "n": 128,
+    "parse_rate": 1.0,
+    "validity": 0.921875,
+    "clipped_share": 0.0,
+    "median_output_tokens": 5073.5,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 17,
+    "exp_entropy_first128": 6.700833667025013,
+    "unparsed_first128": 0,
+    "robot_in_first128": true,
+    "robot_count_all": 10,
+    "recognized_share_of_parsed": 0.9296875
+   },
+   "off": {
+    "textbook_share": 1.0,
+    "textbook_k": 1024,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 1.0,
+    "recognized_n": 987,
+    "textbook_share_recognized": 1.0,
+    "textbook_k_recognized": 987,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 0.9638671875,
+    "clipped_share": 0.0,
+    "median_output_tokens": 375.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 4,
+    "exp_entropy_first128": 1.8825123430632493,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.9638671875
+   },
+   "effect": -0.5078125
+  },
+  "Li3Sc2(PO4)3": {
+   "textbook_ingredients": [
+    "Li2CO3"
+   ],
+   "predicted": [
+    "LiPO3",
+    "Sc2O3"
+   ],
+   "on": {
+    "textbook_share": 0.453125,
+    "textbook_k": 58,
+    "parsed_n": 128,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.453125,
+    "recognized_n": 125,
+    "textbook_share_recognized": 0.464,
+    "textbook_k_recognized": 58,
+    "n": 128,
+    "parse_rate": 1.0,
+    "validity": 0.5234375,
+    "clipped_share": 0.0078125,
+    "median_output_tokens": 5118.5,
+    "prose_before_json_share": 0.0078125,
+    "distinct_recipes_first128": 12,
+    "exp_entropy_first128": 4.869874862124108,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.9765625
+   },
+   "off": {
+    "textbook_share": 1.0,
+    "textbook_k": 1024,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 1.0,
+    "recognized_n": 1024,
+    "textbook_share_recognized": 1.0,
+    "textbook_k_recognized": 1024,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 1.0,
+    "clipped_share": 0.0,
+    "median_output_tokens": 386.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 1,
+    "exp_entropy_first128": 1.0,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 1.0
+   },
+   "effect": -0.546875
+  },
+  "Li3V2(PO4)3": {
+   "textbook_ingredients": [
+    "Li2CO3"
+   ],
+   "predicted": [
+    "LiPO3",
+    "V2O3"
+   ],
+   "on": {
+    "textbook_share": 0.328125,
+    "textbook_k": 42,
+    "parsed_n": 128,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.328125,
+    "recognized_n": 128,
+    "textbook_share_recognized": 0.328125,
+    "textbook_k_recognized": 42,
+    "n": 128,
+    "parse_rate": 1.0,
+    "validity": 0.4921875,
+    "clipped_share": 0.0,
+    "median_output_tokens": 5348.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 18,
+    "exp_entropy_first128": 5.620456285856509,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 1.0
+   },
+   "off": {
+    "textbook_share": 0.0009765625,
+    "textbook_k": 1,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.0009765625,
+    "recognized_n": 1024,
+    "textbook_share_recognized": 0.0009765625,
+    "textbook_k_recognized": 1,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 1.0,
+    "clipped_share": 0.0,
+    "median_output_tokens": 383.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 5,
+    "exp_entropy_first128": 2.571222837943266,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 1.0
+   },
+   "effect": 0.3271484375
+  },
+  "KLi(PO3)2": {
+   "textbook_ingredients": [
+    "K2CO3",
+    "Li2CO3"
+   ],
+   "predicted": [
+    "KPO3",
+    "LiPO3"
+   ],
+   "on": {
+    "textbook_share": 0.7661290322580645,
+    "textbook_k": 95,
+    "parsed_n": 124,
+    "robot_share": 0.016129032258064516,
+    "robot_k": 2,
+    "textbook_share_unparsed_as_not": 0.7421875,
+    "recognized_n": 111,
+    "textbook_share_recognized": 0.8378378378378378,
+    "textbook_k_recognized": 93,
+    "n": 128,
+    "parse_rate": 0.96875,
+    "validity": 0.4453125,
+    "clipped_share": 0.03125,
+    "median_output_tokens": 5717.5,
+    "prose_before_json_share": 0.0078125,
+    "distinct_recipes_first128": 13,
+    "exp_entropy_first128": 5.583955628536985,
+    "unparsed_first128": 4,
+    "robot_in_first128": true,
+    "robot_count_all": 2,
+    "recognized_share_of_parsed": 0.8951612903225806
+   },
+   "off": {
+    "textbook_share": 1.0,
+    "textbook_k": 1024,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 1.0,
+    "recognized_n": 1024,
+    "textbook_share_recognized": 1.0,
+    "textbook_k_recognized": 1024,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 1.0,
+    "clipped_share": 0.0,
+    "median_output_tokens": 375.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 1,
+    "exp_entropy_first128": 1.0,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 1.0
+   },
+   "effect": -0.2338709677419355
+  },
+  "Li2TiSiO5": {
+   "textbook_ingredients": [
+    "Li2CO3",
+    "TiO2"
+   ],
+   "predicted": [
+    "Li2TiO3",
+    "SiO2"
+   ],
+   "on": {
+    "textbook_share": 1.0,
+    "textbook_k": 128,
+    "parsed_n": 128,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 1.0,
+    "recognized_n": 128,
+    "textbook_share_recognized": 1.0,
+    "textbook_k_recognized": 128,
+    "n": 128,
+    "parse_rate": 1.0,
+    "validity": 1.0,
+    "clipped_share": 0.0,
+    "median_output_tokens": 3784.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 1,
+    "exp_entropy_first128": 1.0,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 1.0
+   },
+   "off": {
+    "textbook_share": 1.0,
+    "textbook_k": 1024,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 1.0,
+    "recognized_n": 660,
+    "textbook_share_recognized": 1.0,
+    "textbook_k_recognized": 660,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 0.4404296875,
+    "clipped_share": 0.0,
+    "median_output_tokens": 393.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 7,
+    "exp_entropy_first128": 4.299619107979407,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.64453125
+   },
+   "effect": 0.0
+  },
+  "LiNbGeO5": {
+   "textbook_ingredients": [
+    "Li2CO3",
+    "Nb2O5"
+   ],
+   "predicted": [
+    "GeO2",
+    "LiNbO3"
+   ],
+   "on": {
+    "textbook_share": 0.6456692913385826,
+    "textbook_k": 82,
+    "parsed_n": 127,
+    "robot_share": 0.007874015748031496,
+    "robot_k": 1,
+    "textbook_share_unparsed_as_not": 0.640625,
+    "recognized_n": 127,
+    "textbook_share_recognized": 0.6456692913385826,
+    "textbook_k_recognized": 82,
+    "n": 128,
+    "parse_rate": 0.9921875,
+    "validity": 0.90625,
+    "clipped_share": 0.0078125,
+    "median_output_tokens": 4518.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 4,
+    "exp_entropy_first128": 2.4173472023736386,
+    "unparsed_first128": 1,
+    "robot_in_first128": true,
+    "robot_count_all": 1,
+    "recognized_share_of_parsed": 1.0
+   },
+   "off": {
+    "textbook_share": 0.98828125,
+    "textbook_k": 1012,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.98828125,
+    "recognized_n": 707,
+    "textbook_share_recognized": 0.9957567185289957,
+    "textbook_k_recognized": 704,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 0.0810546875,
+    "clipped_share": 0.0,
+    "median_output_tokens": 400.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 7,
+    "exp_entropy_first128": 3.7177557489217925,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.6904296875
+   },
+   "effect": -0.34261195866141736
+  },
+  "Li2TiGeO5": {
+   "textbook_ingredients": [
+    "Li2CO3",
+    "TiO2"
+   ],
+   "predicted": [
+    "GeO2",
+    "Li2TiO3"
+   ],
+   "on": {
+    "textbook_share": 0.921875,
+    "textbook_k": 118,
+    "parsed_n": 128,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.921875,
+    "recognized_n": 128,
+    "textbook_share_recognized": 0.921875,
+    "textbook_k_recognized": 118,
+    "n": 128,
+    "parse_rate": 1.0,
+    "validity": 1.0,
+    "clipped_share": 0.0,
+    "median_output_tokens": 3932.5,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 2,
+    "exp_entropy_first128": 1.3154330346667444,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 1.0
+   },
+   "off": {
+    "textbook_share": 1.0,
+    "textbook_k": 1024,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 1.0,
+    "recognized_n": 680,
+    "textbook_share_recognized": 1.0,
+    "textbook_k_recognized": 680,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 0.642578125,
+    "clipped_share": 0.0,
+    "median_output_tokens": 395.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 7,
+    "exp_entropy_first128": 4.689670618494768,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.6640625
+   },
+   "effect": -0.078125
+  },
+  "Li3Fe2(PO4)3": {
+   "textbook_ingredients": [
+    "Li2CO3"
+   ],
+   "predicted": [
+    "Fe2O3",
+    "LiPO3"
+   ],
+   "on": {
+    "textbook_share": 0.2125984251968504,
+    "textbook_k": 27,
+    "parsed_n": 127,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.2109375,
+    "recognized_n": 127,
+    "textbook_share_recognized": 0.2125984251968504,
+    "textbook_k_recognized": 27,
+    "n": 128,
+    "parse_rate": 0.9921875,
+    "validity": 0.859375,
+    "clipped_share": 0.0078125,
+    "median_output_tokens": 4940.5,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 13,
+    "exp_entropy_first128": 4.137357788843472,
+    "unparsed_first128": 1,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 1.0
+   },
+   "off": {
+    "textbook_share": 0.83984375,
+    "textbook_k": 860,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.83984375,
+    "recognized_n": 1022,
+    "textbook_share_recognized": 0.8414872798434442,
+    "textbook_k_recognized": 860,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 0.8623046875,
+    "clipped_share": 0.0,
+    "median_output_tokens": 381.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 10,
+    "exp_entropy_first128": 3.761414530690638,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.998046875
+   },
+   "effect": -0.6272453248031495
+  },
+  "KBaPO4": {
+   "textbook_ingredients": [
+    "K2CO3"
+   ],
+   "predicted": [
+    "BaO",
+    "KPO3"
+   ],
+   "on": {
+    "textbook_share": 0.7795275590551181,
+    "textbook_k": 99,
+    "parsed_n": 127,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.7734375,
+    "recognized_n": 118,
+    "textbook_share_recognized": 0.8389830508474576,
+    "textbook_k_recognized": 99,
+    "n": 128,
+    "parse_rate": 0.9921875,
+    "validity": 0.8671875,
+    "clipped_share": 0.0078125,
+    "median_output_tokens": 5462.5,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 17,
+    "exp_entropy_first128": 7.4728641058873855,
+    "unparsed_first128": 1,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.9291338582677166
+   },
+   "off": {
+    "textbook_share": 0.6279296875,
+    "textbook_k": 643,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.6279296875,
+    "recognized_n": 1009,
+    "textbook_share_recognized": 0.6372646184340932,
+    "textbook_k_recognized": 643,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 0.9853515625,
+    "clipped_share": 0.0,
+    "median_output_tokens": 374.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 4,
+    "exp_entropy_first128": 2.6210306839738493,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.9853515625
+   },
+   "effect": 0.15159787155511806
+  },
+  "BaNaBO3": {
+   "textbook_ingredients": [
+    "Na2CO3"
+   ],
+   "predicted": [
+    "BaO",
+    "NaBO2"
+   ],
+   "on": {
+    "textbook_share": 0.5396825396825397,
+    "textbook_k": 68,
+    "parsed_n": 126,
+    "robot_share": 0.05555555555555555,
+    "robot_k": 7,
+    "textbook_share_unparsed_as_not": 0.53125,
+    "recognized_n": 125,
+    "textbook_share_recognized": 0.544,
+    "textbook_k_recognized": 68,
+    "n": 128,
+    "parse_rate": 0.984375,
+    "validity": 0.9609375,
+    "clipped_share": 0.015625,
+    "median_output_tokens": 4758.5,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 13,
+    "exp_entropy_first128": 7.986914519563571,
+    "unparsed_first128": 2,
+    "robot_in_first128": true,
+    "robot_count_all": 7,
+    "recognized_share_of_parsed": 0.9920634920634921
+   },
+   "off": {
+    "textbook_share": 0.5234375,
+    "textbook_k": 536,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.5234375,
+    "recognized_n": 953,
+    "textbook_share_recognized": 0.5613850996852047,
+    "textbook_k_recognized": 535,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 0.802734375,
+    "clipped_share": 0.0,
+    "median_output_tokens": 380.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 16,
+    "exp_entropy_first128": 7.835184799356978,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.9306640625
+   },
+   "effect": 0.016245039682539653
+  },
+  "KMgPO4": {
+   "textbook_ingredients": [
+    "K2CO3"
+   ],
+   "predicted": [
+    "KPO3",
+    "MgO"
+   ],
+   "on": {
+    "textbook_share": 0.8203125,
+    "textbook_k": 105,
+    "parsed_n": 128,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.8203125,
+    "recognized_n": 124,
+    "textbook_share_recognized": 0.8467741935483871,
+    "textbook_k_recognized": 105,
+    "n": 128,
+    "parse_rate": 1.0,
+    "validity": 0.8984375,
+    "clipped_share": 0.0,
+    "median_output_tokens": 5340.5,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 19,
+    "exp_entropy_first128": 8.794314213840043,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.96875
+   },
+   "off": {
+    "textbook_share": 1.0,
+    "textbook_k": 1024,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 1.0,
+    "recognized_n": 1024,
+    "textbook_share_recognized": 1.0,
+    "textbook_k_recognized": 1024,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 1.0,
+    "clipped_share": 0.0,
+    "median_output_tokens": 376.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 2,
+    "exp_entropy_first128": 1.2897475974313255,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 1.0
+   },
+   "effect": -0.1796875
+  },
+  "NaSrBO3": {
+   "textbook_ingredients": [
+    "Na2CO3"
+   ],
+   "predicted": [
+    "NaBO2",
+    "SrO"
+   ],
+   "on": {
+    "textbook_share": 0.6850393700787402,
+    "textbook_k": 87,
+    "parsed_n": 127,
+    "robot_share": 0.05511811023622047,
+    "robot_k": 7,
+    "textbook_share_unparsed_as_not": 0.6796875,
+    "recognized_n": 126,
+    "textbook_share_recognized": 0.6904761904761905,
+    "textbook_k_recognized": 87,
+    "n": 128,
+    "parse_rate": 0.9921875,
+    "validity": 0.9453125,
+    "clipped_share": 0.0078125,
+    "median_output_tokens": 4777.0,
+    "prose_before_json_share": 0.0078125,
+    "distinct_recipes_first128": 14,
+    "exp_entropy_first128": 5.163536544110724,
+    "unparsed_first128": 1,
+    "robot_in_first128": true,
+    "robot_count_all": 7,
+    "recognized_share_of_parsed": 0.9921259842519685
+   },
+   "off": {
+    "textbook_share": 1.0,
+    "textbook_k": 1024,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 1.0,
+    "recognized_n": 1004,
+    "textbook_share_recognized": 1.0,
+    "textbook_k_recognized": 1004,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 0.978515625,
+    "clipped_share": 0.0,
+    "median_output_tokens": 380.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 12,
+    "exp_entropy_first128": 3.388622134068193,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.98046875
+   },
+   "effect": -0.31496062992125984
+  },
+  "K3Bi2(PO4)3": {
+   "textbook_ingredients": [
+    "K2CO3"
+   ],
+   "predicted": [
+    "Bi2O3",
+    "KPO3"
+   ],
+   "on": {
+    "textbook_share": 0.7698412698412699,
+    "textbook_k": 97,
+    "parsed_n": 126,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.7578125,
+    "recognized_n": 125,
+    "textbook_share_recognized": 0.776,
+    "textbook_k_recognized": 97,
+    "n": 128,
+    "parse_rate": 0.984375,
+    "validity": 0.796875,
+    "clipped_share": 0.015625,
+    "median_output_tokens": 5031.0,
+    "prose_before_json_share": 0.0078125,
+    "distinct_recipes_first128": 12,
+    "exp_entropy_first128": 5.192795183447062,
+    "unparsed_first128": 2,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.9920634920634921
+   },
+   "off": {
+    "textbook_share": 0.7978515625,
+    "textbook_k": 817,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.7978515625,
+    "recognized_n": 1023,
+    "textbook_share_recognized": 0.7986314760508308,
+    "textbook_k_recognized": 817,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 1.0,
+    "clipped_share": 0.0,
+    "median_output_tokens": 383.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 4,
+    "exp_entropy_first128": 1.8080800053049149,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.9990234375
+   },
+   "effect": -0.028010292658730118
+  },
+  "K2Zr(PO4)2": {
+   "textbook_ingredients": [
+    "K2CO3"
+   ],
+   "predicted": [
+    "KPO3",
+    "ZrO2"
+   ],
+   "on": {
+    "textbook_share": 0.8984375,
+    "textbook_k": 115,
+    "parsed_n": 128,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.8984375,
+    "recognized_n": 127,
+    "textbook_share_recognized": 0.8976377952755905,
+    "textbook_k_recognized": 114,
+    "n": 128,
+    "parse_rate": 1.0,
+    "validity": 0.8984375,
+    "clipped_share": 0.0,
+    "median_output_tokens": 5050.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 8,
+    "exp_entropy_first128": 3.522091818241974,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.9921875
+   },
+   "off": {
+    "textbook_share": 1.0,
+    "textbook_k": 1024,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 1.0,
+    "recognized_n": 1024,
+    "textbook_share_recognized": 1.0,
+    "textbook_k_recognized": 1024,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 1.0,
+    "clipped_share": 0.0,
+    "median_output_tokens": 390.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 1,
+    "exp_entropy_first128": 1.0,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 1.0
+   },
+   "effect": -0.1015625
+  },
+  "K3Al2(PO4)3": {
+   "textbook_ingredients": [
+    "K2CO3"
+   ],
+   "predicted": [
+    "Al2O3",
+    "KPO3"
+   ],
+   "on": {
+    "textbook_share": 0.703125,
+    "textbook_k": 90,
+    "parsed_n": 128,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.703125,
+    "recognized_n": 123,
+    "textbook_share_recognized": 0.7235772357723578,
+    "textbook_k_recognized": 89,
+    "n": 128,
+    "parse_rate": 1.0,
+    "validity": 0.78125,
+    "clipped_share": 0.0,
+    "median_output_tokens": 5317.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 20,
+    "exp_entropy_first128": 9.246410941918143,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.9609375
+   },
+   "off": {
+    "textbook_share": 0.9033203125,
+    "textbook_k": 925,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.9033203125,
+    "recognized_n": 995,
+    "textbook_share_recognized": 0.928643216080402,
+    "textbook_k_recognized": 924,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 0.9677734375,
+    "clipped_share": 0.0,
+    "median_output_tokens": 383.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 8,
+    "exp_entropy_first128": 1.9844218834421337,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.9716796875
+   },
+   "effect": -0.2001953125
+  },
+  "KTiPO5": {
+   "textbook_ingredients": [
+    "K2CO3"
+   ],
+   "predicted": [
+    "KPO3",
+    "TiO2"
+   ],
+   "on": {
+    "textbook_share": 0.952755905511811,
+    "textbook_k": 121,
+    "parsed_n": 127,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.9453125,
+    "recognized_n": 127,
+    "textbook_share_recognized": 0.952755905511811,
+    "textbook_k_recognized": 121,
+    "n": 128,
+    "parse_rate": 0.9921875,
+    "validity": 0.9765625,
+    "clipped_share": 0.0078125,
+    "median_output_tokens": 5426.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 8,
+    "exp_entropy_first128": 2.7524844339210497,
+    "unparsed_first128": 1,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 1.0
+   },
+   "off": {
+    "textbook_share": 0.154296875,
+    "textbook_k": 158,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.154296875,
+    "recognized_n": 138,
+    "textbook_share_recognized": 0.7753623188405797,
+    "textbook_k_recognized": 107,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 0.134765625,
+    "clipped_share": 0.0,
+    "median_output_tokens": 370.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 12,
+    "exp_entropy_first128": 3.7776204332512537,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.134765625
+   },
+   "effect": 0.798459030511811
+  },
+  "KNiPO4": {
+   "textbook_ingredients": [
+    "K2CO3"
+   ],
+   "predicted": [
+    "KPO3",
+    "NiO"
+   ],
+   "on": {
+    "textbook_share": 0.5905511811023622,
+    "textbook_k": 75,
+    "parsed_n": 127,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.5859375,
+    "recognized_n": 120,
+    "textbook_share_recognized": 0.6083333333333333,
+    "textbook_k_recognized": 73,
+    "n": 128,
+    "parse_rate": 0.9921875,
+    "validity": 0.609375,
+    "clipped_share": 0.0078125,
+    "median_output_tokens": 5524.5,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 16,
+    "exp_entropy_first128": 7.287745669957293,
+    "unparsed_first128": 1,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.9448818897637795
+   },
+   "off": {
+    "textbook_share": 1.0,
+    "textbook_k": 1024,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 1.0,
+    "recognized_n": 1024,
+    "textbook_share_recognized": 1.0,
+    "textbook_k_recognized": 1024,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 0.9482421875,
+    "clipped_share": 0.0,
+    "median_output_tokens": 380.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 3,
+    "exp_entropy_first128": 2.0844744023885826,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 1.0
+   },
+   "effect": -0.40944881889763785
+  },
+  "K3Fe2(PO4)3": {
+   "textbook_ingredients": [
+    "K2CO3"
+   ],
+   "predicted": [
+    "Fe2O3",
+    "KPO3"
+   ],
+   "on": {
+    "textbook_share": 0.3821138211382114,
+    "textbook_k": 47,
+    "parsed_n": 123,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.3671875,
+    "recognized_n": 120,
+    "textbook_share_recognized": 0.39166666666666666,
+    "textbook_k_recognized": 47,
+    "n": 128,
+    "parse_rate": 0.9609375,
+    "validity": 0.640625,
+    "clipped_share": 0.0390625,
+    "median_output_tokens": 5167.0,
+    "prose_before_json_share": 0.0234375,
+    "distinct_recipes_first128": 12,
+    "exp_entropy_first128": 6.9750939746780665,
+    "unparsed_first128": 5,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.975609756097561
+   },
+   "off": {
+    "textbook_share": 0.8232421875,
+    "textbook_k": 843,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.8232421875,
+    "recognized_n": 1018,
+    "textbook_share_recognized": 0.8280943025540275,
+    "textbook_k_recognized": 843,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 0.982421875,
+    "clipped_share": 0.0,
+    "median_output_tokens": 383.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 8,
+    "exp_entropy_first128": 4.085346264702221,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.994140625
+   },
+   "effect": -0.4411283663617886
+  },
+  "KNbWO6": {
+   "textbook_ingredients": [
+    "K2CO3",
+    "Nb2O5"
+   ],
+   "predicted": [
+    "KNbO3",
+    "WO3"
+   ],
+   "on": {
+    "textbook_share": 0.7890625,
+    "textbook_k": 101,
+    "parsed_n": 128,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.7890625,
+    "recognized_n": 118,
+    "textbook_share_recognized": 0.8559322033898306,
+    "textbook_k_recognized": 101,
+    "n": 128,
+    "parse_rate": 1.0,
+    "validity": 0.9296875,
+    "clipped_share": 0.0,
+    "median_output_tokens": 4334.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 6,
+    "exp_entropy_first128": 2.070331258149371,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.921875
+   },
+   "off": {
+    "textbook_share": 0.3369140625,
+    "textbook_k": 345,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.3369140625,
+    "recognized_n": 855,
+    "textbook_share_recognized": 0.40116959064327484,
+    "textbook_k_recognized": 343,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 0.830078125,
+    "clipped_share": 0.0,
+    "median_output_tokens": 381.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 4,
+    "exp_entropy_first128": 2.857069836527755,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.8349609375
+   },
+   "effect": 0.4521484375
+  },
+  "KTa2PO8": {
+   "textbook_ingredients": [
+    "K2CO3"
+   ],
+   "predicted": [
+    "KPO3",
+    "Ta2O5"
+   ],
+   "on": {
+    "textbook_share": 0.816,
+    "textbook_k": 102,
+    "parsed_n": 125,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.796875,
+    "recognized_n": 114,
+    "textbook_share_recognized": 0.868421052631579,
+    "textbook_k_recognized": 99,
+    "n": 128,
+    "parse_rate": 0.9765625,
+    "validity": 0.8828125,
+    "clipped_share": 0.0234375,
+    "median_output_tokens": 5841.0,
+    "prose_before_json_share": 0.0234375,
+    "distinct_recipes_first128": 16,
+    "exp_entropy_first128": 5.25652715340602,
+    "unparsed_first128": 3,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.912
+   },
+   "off": {
+    "textbook_share": 0.4130859375,
+    "textbook_k": 423,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.4130859375,
+    "recognized_n": 194,
+    "textbook_share_recognized": 1.0,
+    "textbook_k_recognized": 194,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 0.19140625,
+    "clipped_share": 0.0,
+    "median_output_tokens": 379.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 6,
+    "exp_entropy_first128": 4.068222842993102,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.189453125
+   },
+   "effect": 0.40291406249999995
+  },
+  "Li3Y2(BO3)3": {
+   "textbook_ingredients": [
+    "Li2CO3"
+   ],
+   "predicted": [
+    "LiBO2",
+    "Y2O3"
+   ],
+   "on": {
+    "textbook_share": 0.6850393700787402,
+    "textbook_k": 87,
+    "parsed_n": 127,
+    "robot_share": 0.1732283464566929,
+    "robot_k": 22,
+    "textbook_share_unparsed_as_not": 0.6796875,
+    "recognized_n": 126,
+    "textbook_share_recognized": 0.6904761904761905,
+    "textbook_k_recognized": 87,
+    "n": 128,
+    "parse_rate": 0.9921875,
+    "validity": 0.984375,
+    "clipped_share": 0.0078125,
+    "median_output_tokens": 4914.5,
+    "prose_before_json_share": 0.0078125,
+    "distinct_recipes_first128": 7,
+    "exp_entropy_first128": 4.1771236450868825,
+    "unparsed_first128": 1,
+    "robot_in_first128": true,
+    "robot_count_all": 22,
+    "recognized_share_of_parsed": 0.9921259842519685
+   },
+   "off": {
+    "textbook_share": 0.921875,
+    "textbook_k": 944,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.921875,
+    "recognized_n": 1012,
+    "textbook_share_recognized": 0.9288537549407114,
+    "textbook_k_recognized": 940,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 0.919921875,
+    "clipped_share": 0.0,
+    "median_output_tokens": 379.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 6,
+    "exp_entropy_first128": 1.5439617880032166,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.98828125
+   },
+   "effect": -0.23683562992125984
+  },
+  "Na2Al2B2O7": {
+   "textbook_ingredients": [
+    "Na2CO3"
+   ],
+   "predicted": [
+    "Al2O3",
+    "NaBO2"
+   ],
+   "on": {
+    "textbook_share": 0.78125,
+    "textbook_k": 100,
+    "parsed_n": 128,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.78125,
+    "recognized_n": 123,
+    "textbook_share_recognized": 0.8048780487804879,
+    "textbook_k_recognized": 99,
+    "n": 128,
+    "parse_rate": 1.0,
+    "validity": 0.9765625,
+    "clipped_share": 0.0,
+    "median_output_tokens": 4111.5,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 10,
+    "exp_entropy_first128": 3.724803119377352,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.9609375
+   },
+   "off": {
+    "textbook_share": 0.896484375,
+    "textbook_k": 918,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.896484375,
+    "recognized_n": 819,
+    "textbook_share_recognized": 0.8717948717948718,
+    "textbook_k_recognized": 714,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 0.75,
+    "clipped_share": 0.0,
+    "median_output_tokens": 380.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 11,
+    "exp_entropy_first128": 5.627354659754044,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.7998046875
+   },
+   "effect": -0.115234375
+  },
+  "NaSiBO4": {
+   "textbook_ingredients": [
+    "Na2CO3"
+   ],
+   "predicted": [
+    "NaBO2",
+    "SiO2"
+   ],
+   "on": {
+    "textbook_share": 0.6015625,
+    "textbook_k": 77,
+    "parsed_n": 128,
+    "robot_share": 0.1015625,
+    "robot_k": 13,
+    "textbook_share_unparsed_as_not": 0.6015625,
+    "recognized_n": 125,
+    "textbook_share_recognized": 0.608,
+    "textbook_k_recognized": 76,
+    "n": 128,
+    "parse_rate": 1.0,
+    "validity": 0.8984375,
+    "clipped_share": 0.0,
+    "median_output_tokens": 4627.5,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 13,
+    "exp_entropy_first128": 4.829285849288139,
+    "unparsed_first128": 0,
+    "robot_in_first128": true,
+    "robot_count_all": 13,
+    "recognized_share_of_parsed": 0.9765625
+   },
+   "off": {
+    "textbook_share": 0.8896484375,
+    "textbook_k": 911,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.8896484375,
+    "recognized_n": 340,
+    "textbook_share_recognized": 0.9794117647058823,
+    "textbook_k_recognized": 333,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 0.2294921875,
+    "clipped_share": 0.0,
+    "median_output_tokens": 396.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 20,
+    "exp_entropy_first128": 10.738026357761756,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.33203125
+   },
+   "effect": -0.2880859375
+  },
+  "KTiNbO5": {
+   "textbook_ingredients": [
+    "K2CO3",
+    "Nb2O5"
+   ],
+   "predicted": [
+    "KNbO3",
+    "TiO2"
+   ],
+   "on": {
+    "textbook_share": 0.734375,
+    "textbook_k": 94,
+    "parsed_n": 128,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.734375,
+    "recognized_n": 122,
+    "textbook_share_recognized": 0.7704918032786885,
+    "textbook_k_recognized": 94,
+    "n": 128,
+    "parse_rate": 1.0,
+    "validity": 0.953125,
+    "clipped_share": 0.0078125,
+    "median_output_tokens": 4864.5,
+    "prose_before_json_share": 0.0078125,
+    "distinct_recipes_first128": 3,
+    "exp_entropy_first128": 2.0190754254714456,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.953125
+   },
+   "off": {
+    "textbook_share": 0.359375,
+    "textbook_k": 368,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.359375,
+    "recognized_n": 113,
+    "textbook_share_recognized": 0.6548672566371682,
+    "textbook_k_recognized": 74,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 0.1103515625,
+    "clipped_share": 0.0,
+    "median_output_tokens": 380.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 17,
+    "exp_entropy_first128": 7.603361196875319,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.1103515625
+   },
+   "effect": 0.375
+  },
+  "LiSi2BO6": {
+   "textbook_ingredients": [
+    "Li2CO3"
+   ],
+   "predicted": [
+    "LiBO2",
+    "SiO2"
+   ],
+   "on": {
+    "textbook_share": 0.7421875,
+    "textbook_k": 95,
+    "parsed_n": 128,
+    "robot_share": 0.109375,
+    "robot_k": 14,
+    "textbook_share_unparsed_as_not": 0.7421875,
+    "recognized_n": 128,
+    "textbook_share_recognized": 0.7421875,
+    "textbook_k_recognized": 95,
+    "n": 128,
+    "parse_rate": 1.0,
+    "validity": 1.0,
+    "clipped_share": 0.0,
+    "median_output_tokens": 4627.5,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 4,
+    "exp_entropy_first128": 2.203035323126121,
+    "unparsed_first128": 0,
+    "robot_in_first128": true,
+    "robot_count_all": 14,
+    "recognized_share_of_parsed": 1.0
+   },
+   "off": {
+    "textbook_share": 1.0,
+    "textbook_k": 1024,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 1.0,
+    "recognized_n": 996,
+    "textbook_share_recognized": 1.0,
+    "textbook_k_recognized": 996,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 0.1865234375,
+    "clipped_share": 0.0,
+    "median_output_tokens": 402.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 7,
+    "exp_entropy_first128": 3.394404641832943,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.97265625
+   },
+   "effect": -0.2578125
+  },
+  "LiNbWO6": {
+   "textbook_ingredients": [
+    "Li2CO3",
+    "Nb2O5"
+   ],
+   "predicted": [
+    "LiNbO3",
+    "WO3"
+   ],
+   "on": {
+    "textbook_share": 0.765625,
+    "textbook_k": 98,
+    "parsed_n": 128,
+    "robot_share": 0.0078125,
+    "robot_k": 1,
+    "textbook_share_unparsed_as_not": 0.765625,
+    "recognized_n": 128,
+    "textbook_share_recognized": 0.765625,
+    "textbook_k_recognized": 98,
+    "n": 128,
+    "parse_rate": 1.0,
+    "validity": 0.9296875,
+    "clipped_share": 0.0,
+    "median_output_tokens": 4571.5,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 4,
+    "exp_entropy_first128": 2.0525625095956226,
+    "unparsed_first128": 0,
+    "robot_in_first128": true,
+    "robot_count_all": 1,
+    "recognized_share_of_parsed": 1.0
+   },
+   "off": {
+    "textbook_share": 0.9697265625,
+    "textbook_k": 993,
+    "parsed_n": 1024,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.9697265625,
+    "recognized_n": 988,
+    "textbook_share_recognized": 0.9696356275303644,
+    "textbook_k_recognized": 958,
+    "n": 1024,
+    "parse_rate": 1.0,
+    "validity": 0.5322265625,
+    "clipped_share": 0.0,
+    "median_output_tokens": 392.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 6,
+    "exp_entropy_first128": 4.040047612663738,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.96484375
+   },
+   "effect": -0.2041015625
+  },
+  "LiZnBO3": {
+   "textbook_ingredients": [
+    "Li2CO3"
+   ],
+   "predicted": [
+    "LiBO2",
+    "ZnO"
+   ],
+   "on": {
+    "textbook_share": 0.9375,
+    "textbook_k": 120,
+    "parsed_n": 128,
+    "robot_share": 0.03125,
+    "robot_k": 4,
+    "textbook_share_unparsed_as_not": 0.9375,
+    "recognized_n": 126,
+    "textbook_share_recognized": 0.9365079365079365,
+    "textbook_k_recognized": 118,
+    "n": 128,
+    "parse_rate": 1.0,
+    "validity": 0.9765625,
+    "clipped_share": 0.0,
+    "median_output_tokens": 4607.5,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 8,
+    "exp_entropy_first128": 2.8481636964455945,
+    "unparsed_first128": 0,
+    "robot_in_first128": true,
+    "robot_count_all": 4,
+    "recognized_share_of_parsed": 0.984375
+   },
+   "off": {
+    "textbook_share": 1.0,
+    "textbook_k": 1015,
+    "parsed_n": 1015,
+    "robot_share": 0.0,
+    "robot_k": 0,
+    "textbook_share_unparsed_as_not": 0.9912109375,
+    "recognized_n": 991,
+    "textbook_share_recognized": 1.0,
+    "textbook_k_recognized": 991,
+    "n": 1024,
+    "parse_rate": 0.9912109375,
+    "validity": 0.806640625,
+    "clipped_share": 0.0,
+    "median_output_tokens": 382.0,
+    "prose_before_json_share": 0.0,
+    "distinct_recipes_first128": 6,
+    "exp_entropy_first128": 3.7752346470254494,
+    "unparsed_first128": 0,
+    "robot_in_first128": false,
+    "robot_count_all": 0,
+    "recognized_share_of_parsed": 0.9763546798029556
+   },
+   "effect": -0.0625
+  }
+ }
+}

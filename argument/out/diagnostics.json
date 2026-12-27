@@ -11,11 +11,11 @@
   "C_data_limit": 0.571,
   "C_sig": 0.512,
   "C_cap": 0.506,
-  "C_think": 0.5,
   "C_reweight": 0.479,
   "C_M1central": 0.473,
   "C_better": 0.249,
   "C_new": 0.248,
+  "C_think": 0.178,
   "C_learned_vs_hand": 0.115,
   "C_bottleneck": 0.102,
   "C_root": 0.056
@@ -774,6 +774,15 @@
     "class": "tight"
    },
    {
+    "x": "X_27A",
+    "label": "27A: Base sampled with thinking on (128 fresh) vs off (1,024) on the 35 ASTRAL compounds",
+    "date": "2026-12-27",
+    "status": "done",
+    "scale": 2.37,
+    "verdicts": [],
+    "class": "tight"
+   },
+   {
     "x": "X_27C",
     "label": "27C: does the model favor the missing ingredient when offered, or keep whatever it is offered? (stored 25C children)",
     "date": "2026-12-27",
@@ -784,24 +793,6 @@
      "finding"
     ],
     "class": "circle"
-   },
-   {
-    "x": "X_27A",
-    "label": "27A: Base sampled with thinking on (128 fresh) vs off (1,024) on the 35 ASTRAL compounds",
-    "date": "2026-12-28",
-    "status": "running",
-    "scale": 2.37,
-    "verdicts": [],
-    "class": "tight? (predicted)"
-   },
-   {
-    "x": "X_27B",
-    "label": "27B: thinking on vs length-matched filler think block (128 per compound)",
-    "date": "2026-12-29",
-    "status": "planned",
-    "scale": 2.37,
-    "verdicts": [],
-    "class": "tight? (predicted)"
    }
   ],
   "Q_frame": [
@@ -823,38 +814,24 @@
    {
     "x": "X_27A",
     "label": "27A: Base sampled with thinking on (128 fresh) vs off (1,024) on the 35 ASTRAL compounds",
-    "date": "2026-12-28",
-    "status": "running",
+    "date": "2026-12-27",
+    "status": "done",
     "scale": 2.37,
-    "verdicts": [],
-    "class": "first"
-   },
-   {
-    "x": "X_27B",
-    "label": "27B: thinking on vs length-matched filler think block (128 per compound)",
-    "date": "2026-12-29",
-    "status": "planned",
-    "scale": 2.37,
-    "verdicts": [],
+    "verdicts": [
+     "fail",
+     "fail",
+     "untestable",
+     "fail",
+     "fail",
+     "finding",
+     "finding"
+    ],
     "class": "first"
    }
   ]
  },
  "flags": {
-  "reproposed_after_cancel": [
-   {
-    "planned": "X_27A",
-    "cancelled": "X_xfer",
-    "cancelled_on": "2026-12-10",
-    "note": "cancelled 2026-12-17: required training; Phase 25 is analysis-only (user decision relayed from chat)"
-   },
-   {
-    "planned": "X_27B",
-    "cancelled": "X_xfer",
-    "cancelled_on": "2026-12-10",
-    "note": "cancelled 2026-12-17: required training; Phase 25 is analysis-only (user decision relayed from chat)"
-   }
-  ],
+  "reproposed_after_cancel": [],
   "known_confound_reuse": [
    {
     "experiment": "X_22B",
@@ -960,21 +937,29 @@
   "question_loops": {
    "Q2": 1,
    "Q8": 1,
+   "Q9": 1,
    "Q3": 4
   },
   "loop_examples": {
    "Q2": [
     [
-     "R_22D",
      "Q2",
-     "X_22D"
+     "X_22D",
+     "R_22D"
     ]
    ],
    "Q8": [
     [
-     "R_23Au",
      "Q8",
-     "X_atoms"
+     "X_atoms",
+     "R_23Au"
+    ]
+   ],
+   "Q9": [
+    [
+     "X_27A",
+     "R_27A6",
+     "Q9"
     ]
    ],
    "Q3": [
@@ -984,26 +969,26 @@
      "X_22B"
     ],
     [
-     "X_p13",
-     "R_F23",
+     "X_p15a",
+     "R_F27",
      "Q3"
+    ],
+    [
+     "R_F23",
+     "Q3",
+     "X_p13"
     ],
     [
      "X_p17",
      "R_F34c",
      "Q3"
-    ],
-    [
-     "R_F27",
-     "Q3",
-     "X_p15a"
     ]
    ]
   },
-  "betti0": 3,
-  "betti1_cycle_rank": 183,
-  "n_nodes": 208,
-  "n_edges": 388
+  "betti0": 2,
+  "betti1_cycle_rank": 186,
+  "n_nodes": 215,
+  "n_edges": 399
  },
  "swings": [
   {
@@ -1014,24 +999,6 @@
    "swing_headline": 0.163,
    "root_if_pass": 0.041,
    "root_if_fail": 0.063
-  },
-  {
-   "x": "X_27A",
-   "label": "27A: Base sampled with thinking on (128 fresh) vs off (1,024) on the 35 ASTRAL compounds",
-   "effective_strength": 0.273,
-   "swing_all_claims": 0.266,
-   "swing_headline": 0.0,
-   "root_if_pass": 0.056,
-   "root_if_fail": 0.056
-  },
-  {
-   "x": "X_27B",
-   "label": "27B: thinking on vs length-matched filler think block (128 per compound)",
-   "effective_strength": 0.218,
-   "swing_all_claims": 0.215,
-   "swing_headline": 0.0,
-   "root_if_pass": 0.056,
-   "root_if_fail": 0.056
   }
  ],
  "trajectory": [
@@ -1517,7 +1484,8 @@
   {
    "date": "2026-12-27",
    "experiments": [
-    "X_27C"
+    "X_27C",
+    "X_27A"
    ],
    "credence": {
     "C_root": 0.056,
