@@ -1,0 +1,1227 @@
+{
+ "block": "27C",
+ "tag": "[E]",
+ "spec": "docs/phases/PHASE27_SPEC.md",
+ "repo_head_at_run": "be5d61250b713679cefb06bc627f0421755e1afe",
+ "seed": 20261227,
+ "n_boot": 10000,
+ "source_files": [
+  "data/novelty/phase25/s2311_e.jsonl",
+  "data/novelty/phase25/s2312_e.jsonl",
+  "data/novelty/phase25/s2313_e.jsonl",
+  "data/novelty/phase25/s2311_f.jsonl",
+  "data/novelty/phase25/s2312_f.jsonl",
+  "data/novelty/phase25/s2313_f.jsonl"
+ ],
+ "blocked_17": [
+  "LiZnPO4",
+  "LiMnPO4",
+  "Li2CuP2O7",
+  "LiMgPO4",
+  "Li3Sc2(PO4)3",
+  "Li3V2(PO4)3",
+  "Li2TiSiO5",
+  "Li2TiGeO5",
+  "Li3Fe2(PO4)3",
+  "KBaPO4",
+  "KMgPO4",
+  "K3Bi2(PO4)3",
+  "K2Zr(PO4)2",
+  "K3Al2(PO4)3",
+  "KNiPO4",
+  "K3Fe2(PO4)3",
+  "KNbWO6"
+ ],
+ "missing_atom": {
+  "LiZnPO4": [
+   "LiPO3"
+  ],
+  "LiMnPO4": [
+   "LiPO3"
+  ],
+  "Li2CuP2O7": [
+   "LiPO3"
+  ],
+  "LiMgPO4": [
+   "LiPO3"
+  ],
+  "Li3Sc2(PO4)3": [
+   "LiPO3"
+  ],
+  "Li3V2(PO4)3": [
+   "LiPO3"
+  ],
+  "Li2TiSiO5": [
+   "Li2TiO3"
+  ],
+  "Li2TiGeO5": [
+   "Li2TiO3"
+  ],
+  "Li3Fe2(PO4)3": [
+   "LiPO3"
+  ],
+  "KBaPO4": [
+   "KPO3"
+  ],
+  "KMgPO4": [
+   "KPO3"
+  ],
+  "K3Bi2(PO4)3": [
+   "KPO3"
+  ],
+  "K2Zr(PO4)2": [
+   "KPO3"
+  ],
+  "K3Al2(PO4)3": [
+   "KPO3"
+  ],
+  "KNiPO4": [
+   "KPO3"
+  ],
+  "K3Fe2(PO4)3": [
+   "KPO3"
+  ],
+  "KNbWO6": [
+   "KNbO3"
+  ]
+ },
+ "arms": {
+  "e": {
+   "n_children": 6720,
+   "step1": {
+    "missing": [
+     196,
+     239,
+     0.8200836820083682
+    ],
+    "other_all_35": [
+     5421,
+     6481,
+     0.8364449930566271
+    ],
+    "expected": [
+     196,
+     239,
+     5421,
+     6481
+    ],
+    "matches": true
+   },
+   "step2": {
+    "n_compounds": 15,
+    "compounds": [
+     "LiZnPO4",
+     "LiMnPO4",
+     "Li2CuP2O7",
+     "LiMgPO4",
+     "Li3Sc2(PO4)3",
+     "Li3V2(PO4)3",
+     "Li3Fe2(PO4)3",
+     "KBaPO4",
+     "KMgPO4",
+     "K3Bi2(PO4)3",
+     "K2Zr(PO4)2",
+     "K3Al2(PO4)3",
+     "KNiPO4",
+     "K3Fe2(PO4)3",
+     "KNbWO6"
+    ],
+    "missing": {
+     "k": 196,
+     "n": 239,
+     "rate": 0.8200836820083682
+    },
+    "other": {
+     "k": 2024,
+     "n": 2641,
+     "rate": 0.7663763725861417
+    },
+    "mean_per_compound_diff": 0.04342308396997312,
+    "mean_per_compound_diff_ci95": [
+     -0.04051805523974946,
+     0.12002920321714525
+    ],
+    "pooled_diff": 0.05370730942222657,
+    "pooled_diff_ci95": [
+     -0.03767533166407592,
+     0.12900296739700634
+    ],
+    "n_compounds_missing_higher": 8,
+    "n_compounds_missing_lower": 5,
+    "per_compound": {
+     "LiZnPO4": {
+      "k_miss": 11,
+      "n_miss": 13,
+      "k_oth": 139,
+      "n_oth": 179,
+      "diff": 0.06961753330468412
+     },
+     "LiMnPO4": {
+      "k_miss": 18,
+      "n_miss": 19,
+      "k_oth": 123,
+      "n_oth": 173,
+      "diff": 0.23638576209309392
+     },
+     "Li2CuP2O7": {
+      "k_miss": 13,
+      "n_miss": 13,
+      "k_oth": 139,
+      "n_oth": 179,
+      "diff": 0.22346368715083798
+     },
+     "LiMgPO4": {
+      "k_miss": 13,
+      "n_miss": 16,
+      "k_oth": 146,
+      "n_oth": 176,
+      "diff": -0.017045454545454586
+     },
+     "Li3Sc2(PO4)3": {
+      "k_miss": 10,
+      "n_miss": 15,
+      "k_oth": 118,
+      "n_oth": 177,
+      "diff": 0.0
+     },
+     "Li3V2(PO4)3": {
+      "k_miss": 11,
+      "n_miss": 12,
+      "k_oth": 129,
+      "n_oth": 180,
+      "diff": 0.19999999999999996
+     },
+     "Li3Fe2(PO4)3": {
+      "k_miss": 14,
+      "n_miss": 17,
+      "k_oth": 118,
+      "n_oth": 175,
+      "diff": 0.14924369747899158
+     },
+     "KBaPO4": {
+      "k_miss": 10,
+      "n_miss": 12,
+      "k_oth": 150,
+      "n_oth": 180,
+      "diff": 0.0
+     },
+     "KMgPO4": {
+      "k_miss": 12,
+      "n_miss": 12,
+      "k_oth": 141,
+      "n_oth": 180,
+      "diff": 0.21666666666666667
+     },
+     "K3Bi2(PO4)3": {
+      "k_miss": 12,
+      "n_miss": 17,
+      "k_oth": 132,
+      "n_oth": 175,
+      "diff": -0.04840336134453782
+     },
+     "K2Zr(PO4)2": {
+      "k_miss": 5,
+      "n_miss": 7,
+      "k_oth": 142,
+      "n_oth": 185,
+      "diff": -0.05328185328185331
+     },
+     "K3Al2(PO4)3": {
+      "k_miss": 6,
+      "n_miss": 16,
+      "k_oth": 127,
+      "n_oth": 176,
+      "diff": -0.34659090909090906
+     },
+     "KNiPO4": {
+      "k_miss": 15,
+      "n_miss": 16,
+      "k_oth": 139,
+      "n_oth": 176,
+      "diff": 0.1477272727272727
+     },
+     "K3Fe2(PO4)3": {
+      "k_miss": 11,
+      "n_miss": 18,
+      "k_oth": 138,
+      "n_oth": 174,
+      "diff": -0.18199233716475094
+     },
+     "KNbWO6": {
+      "k_miss": 35,
+      "n_miss": 36,
+      "k_oth": 143,
+      "n_oth": 156,
+      "diff": 0.05555555555555558
+     }
+    }
+   },
+   "step3": {
+    "n_compounds": 15,
+    "compounds": [
+     "LiZnPO4",
+     "LiMnPO4",
+     "Li2CuP2O7",
+     "LiMgPO4",
+     "Li3Sc2(PO4)3",
+     "Li3V2(PO4)3",
+     "Li3Fe2(PO4)3",
+     "KBaPO4",
+     "KMgPO4",
+     "K3Bi2(PO4)3",
+     "K2Zr(PO4)2",
+     "K3Al2(PO4)3",
+     "KNiPO4",
+     "K3Fe2(PO4)3",
+     "KNbWO6"
+    ],
+    "missing": {
+     "k": 81,
+     "n": 196,
+     "rate": 0.413265306122449
+    },
+    "other": {
+     "k": 1343,
+     "n": 2024,
+     "rate": 0.6635375494071146
+    },
+    "mean_per_compound_diff": -0.3125491023627412,
+    "mean_per_compound_diff_ci95": [
+     -0.4215843746043254,
+     -0.19468615390107818
+    ],
+    "pooled_diff": -0.25027224328466563,
+    "pooled_diff_ci95": [
+     -0.40680734068821883,
+     -0.0895292697942156
+    ],
+    "n_compounds_missing_higher": 2,
+    "n_compounds_missing_lower": 13,
+    "per_compound": {
+     "LiZnPO4": {
+      "k_miss": 2,
+      "n_miss": 11,
+      "k_oth": 90,
+      "n_oth": 139,
+      "diff": -0.46566383257030736
+     },
+     "LiMnPO4": {
+      "k_miss": 6,
+      "n_miss": 18,
+      "k_oth": 64,
+      "n_oth": 123,
+      "diff": -0.18699186991869926
+     },
+     "Li2CuP2O7": {
+      "k_miss": 8,
+      "n_miss": 13,
+      "k_oth": 104,
+      "n_oth": 139,
+      "diff": -0.13281682346430546
+     },
+     "LiMgPO4": {
+      "k_miss": 5,
+      "n_miss": 13,
+      "k_oth": 108,
+      "n_oth": 146,
+      "diff": -0.3551106427818756
+     },
+     "Li3Sc2(PO4)3": {
+      "k_miss": 6,
+      "n_miss": 10,
+      "k_oth": 70,
+      "n_oth": 118,
+      "diff": 0.006779661016949157
+     },
+     "Li3V2(PO4)3": {
+      "k_miss": 5,
+      "n_miss": 11,
+      "k_oth": 76,
+      "n_oth": 129,
+      "diff": -0.13460183227625094
+     },
+     "Li3Fe2(PO4)3": {
+      "k_miss": 3,
+      "n_miss": 14,
+      "k_oth": 85,
+      "n_oth": 118,
+      "diff": -0.5060532687651331
+     },
+     "KBaPO4": {
+      "k_miss": 1,
+      "n_miss": 10,
+      "k_oth": 97,
+      "n_oth": 150,
+      "diff": -0.5466666666666666
+     },
+     "KMgPO4": {
+      "k_miss": 3,
+      "n_miss": 12,
+      "k_oth": 99,
+      "n_oth": 141,
+      "diff": -0.4521276595744681
+     },
+     "K3Bi2(PO4)3": {
+      "k_miss": 3,
+      "n_miss": 12,
+      "k_oth": 96,
+      "n_oth": 132,
+      "diff": -0.4772727272727273
+     },
+     "K2Zr(PO4)2": {
+      "k_miss": 0,
+      "n_miss": 5,
+      "k_oth": 92,
+      "n_oth": 142,
+      "diff": -0.647887323943662
+     },
+     "K3Al2(PO4)3": {
+      "k_miss": 3,
+      "n_miss": 6,
+      "k_oth": 97,
+      "n_oth": 127,
+      "diff": -0.2637795275590551
+     },
+     "KNiPO4": {
+      "k_miss": 4,
+      "n_miss": 15,
+      "k_oth": 91,
+      "n_oth": 139,
+      "diff": -0.38800959232613913
+     },
+     "K3Fe2(PO4)3": {
+      "k_miss": 3,
+      "n_miss": 11,
+      "k_oth": 89,
+      "n_oth": 138,
+      "diff": -0.37220026350461133
+     },
+     "KNbWO6": {
+      "k_miss": 29,
+      "n_miss": 35,
+      "k_oth": 85,
+      "n_oth": 143,
+      "diff": 0.23416583416583425
+     }
+    },
+    "note": "rates are validity among children that kept the offered ingredient (k = valid, n = kept)"
+   },
+   "step4": {
+    "other_offers_in_parent_17": [
+     464,
+     3025
+    ],
+    "missing_offers_in_parent_17": [
+     16,
+     239
+    ],
+    "other_offers_in_parent_all35": [
+     1101,
+     6481
+    ],
+    "keep_rate_other_in_parent_17": [
+     427,
+     464,
+     0.9202586206896551
+    ],
+    "keep_rate_other_not_in_parent_17": [
+     1956,
+     2561,
+     0.7637641546270988
+    ],
+    "step2_without_parent_offers": {
+     "n_compounds": 15,
+     "compounds": [
+      "LiZnPO4",
+      "LiMnPO4",
+      "Li2CuP2O7",
+      "LiMgPO4",
+      "Li3Sc2(PO4)3",
+      "Li3V2(PO4)3",
+      "Li3Fe2(PO4)3",
+      "KBaPO4",
+      "KMgPO4",
+      "K3Bi2(PO4)3",
+      "K2Zr(PO4)2",
+      "K3Al2(PO4)3",
+      "KNiPO4",
+      "K3Fe2(PO4)3",
+      "KNbWO6"
+     ],
+     "missing": {
+      "k": 180,
+      "n": 223,
+      "rate": 0.8071748878923767
+     },
+     "other": {
+      "k": 1711,
+      "n": 2296,
+      "rate": 0.7452090592334495
+     },
+     "mean_per_compound_diff": 0.0598848849962516,
+     "mean_per_compound_diff_ci95": [
+      -0.02220453227251589,
+      0.13559156808194836
+     ],
+     "pooled_diff": 0.06196582865892719,
+     "pooled_diff_ci95": [
+      -0.025065173248970264,
+      0.13998901489753784
+     ],
+     "n_compounds_missing_higher": 9,
+     "n_compounds_missing_lower": 6,
+     "per_compound": {
+      "LiZnPO4": {
+       "k_miss": 10,
+       "n_miss": 12,
+       "k_oth": 112,
+       "n_oth": 150,
+       "diff": 0.08666666666666667
+      },
+      "LiMnPO4": {
+       "k_miss": 17,
+       "n_miss": 18,
+       "k_oth": 114,
+       "n_oth": 161,
+       "diff": 0.23636991028295373
+      },
+      "Li2CuP2O7": {
+       "k_miss": 12,
+       "n_miss": 12,
+       "k_oth": 119,
+       "n_oth": 158,
+       "diff": 0.24683544303797467
+      },
+      "LiMgPO4": {
+       "k_miss": 13,
+       "n_miss": 16,
+       "k_oth": 120,
+       "n_oth": 145,
+       "diff": -0.015086206896551713
+      },
+      "Li3Sc2(PO4)3": {
+       "k_miss": 9,
+       "n_miss": 14,
+       "k_oth": 100,
+       "n_oth": 155,
+       "diff": -0.0023041474654377225
+      },
+      "Li3V2(PO4)3": {
+       "k_miss": 11,
+       "n_miss": 12,
+       "k_oth": 107,
+       "n_oth": 156,
+       "diff": 0.23076923076923073
+      },
+      "Li3Fe2(PO4)3": {
+       "k_miss": 14,
+       "n_miss": 17,
+       "k_oth": 98,
+       "n_oth": 151,
+       "diff": 0.17452278924814957
+      },
+      "KBaPO4": {
+       "k_miss": 10,
+       "n_miss": 12,
+       "k_oth": 132,
+       "n_oth": 162,
+       "diff": 0.0185185185185186
+      },
+      "KMgPO4": {
+       "k_miss": 11,
+       "n_miss": 11,
+       "k_oth": 126,
+       "n_oth": 162,
+       "diff": 0.2222222222222222
+      },
+      "K3Bi2(PO4)3": {
+       "k_miss": 12,
+       "n_miss": 17,
+       "k_oth": 112,
+       "n_oth": 153,
+       "diff": -0.02614379084967311
+      },
+      "K2Zr(PO4)2": {
+       "k_miss": 5,
+       "n_miss": 7,
+       "k_oth": 122,
+       "n_oth": 164,
+       "diff": -0.029616724738675937
+      },
+      "K3Al2(PO4)3": {
+       "k_miss": 6,
+       "n_miss": 16,
+       "k_oth": 106,
+       "n_oth": 155,
+       "diff": -0.30887096774193545
+      },
+      "KNiPO4": {
+       "k_miss": 15,
+       "n_miss": 16,
+       "k_oth": 116,
+       "n_oth": 150,
+       "diff": 0.16416666666666668
+      },
+      "K3Fe2(PO4)3": {
+       "k_miss": 11,
+       "n_miss": 18,
+       "k_oth": 120,
+       "n_oth": 154,
+       "diff": -0.1681096681096681
+      },
+      "KNbWO6": {
+       "k_miss": 24,
+       "n_miss": 25,
+       "k_oth": 107,
+       "n_oth": 120,
+       "diff": 0.06833333333333325
+      }
+     }
+    }
+   }
+  },
+  "f": {
+   "n_children": 6720,
+   "step1": {
+    "missing": [
+     193,
+     241,
+     0.8008298755186722
+    ],
+    "other_all_35": [
+     5244,
+     6479,
+     0.8093841642228738
+    ],
+    "expected": [
+     193,
+     241,
+     5244,
+     6479
+    ],
+    "matches": true
+   },
+   "step2": {
+    "n_compounds": 15,
+    "compounds": [
+     "LiZnPO4",
+     "LiMnPO4",
+     "Li2CuP2O7",
+     "LiMgPO4",
+     "Li3Sc2(PO4)3",
+     "Li3V2(PO4)3",
+     "Li3Fe2(PO4)3",
+     "KBaPO4",
+     "KMgPO4",
+     "K3Bi2(PO4)3",
+     "K2Zr(PO4)2",
+     "K3Al2(PO4)3",
+     "KNiPO4",
+     "K3Fe2(PO4)3",
+     "KNbWO6"
+    ],
+    "missing": {
+     "k": 193,
+     "n": 241,
+     "rate": 0.8008298755186722
+    },
+    "other": {
+     "k": 2007,
+     "n": 2639,
+     "rate": 0.7605153467222433
+    },
+    "mean_per_compound_diff": 0.029756856187926672,
+    "mean_per_compound_diff_ci95": [
+     -0.024713081994410812,
+     0.08738904171350032
+    ],
+    "pooled_diff": 0.04031452879642894,
+    "pooled_diff_ci95": [
+     -0.01526713522233976,
+     0.09386388538311377
+    ],
+    "n_compounds_missing_higher": 8,
+    "n_compounds_missing_lower": 7,
+    "per_compound": {
+     "LiZnPO4": {
+      "k_miss": 19,
+      "n_miss": 21,
+      "k_oth": 139,
+      "n_oth": 171,
+      "diff": 0.09189640768588136
+     },
+     "LiMnPO4": {
+      "k_miss": 22,
+      "n_miss": 27,
+      "k_oth": 130,
+      "n_oth": 165,
+      "diff": 0.026936026936026924
+     },
+     "Li2CuP2O7": {
+      "k_miss": 12,
+      "n_miss": 18,
+      "k_oth": 140,
+      "n_oth": 174,
+      "diff": -0.13793103448275867
+     },
+     "LiMgPO4": {
+      "k_miss": 12,
+      "n_miss": 14,
+      "k_oth": 142,
+      "n_oth": 178,
+      "diff": 0.0593900481540931
+     },
+     "Li3Sc2(PO4)3": {
+      "k_miss": 12,
+      "n_miss": 18,
+      "k_oth": 128,
+      "n_oth": 174,
+      "diff": -0.06896551724137934
+     },
+     "Li3V2(PO4)3": {
+      "k_miss": 9,
+      "n_miss": 12,
+      "k_oth": 146,
+      "n_oth": 180,
+      "diff": -0.061111111111111116
+     },
+     "Li3Fe2(PO4)3": {
+      "k_miss": 16,
+      "n_miss": 21,
+      "k_oth": 131,
+      "n_oth": 171,
+      "diff": -0.00417710944026739
+     },
+     "KBaPO4": {
+      "k_miss": 10,
+      "n_miss": 10,
+      "k_oth": 139,
+      "n_oth": 182,
+      "diff": 0.2362637362637363
+     },
+     "KMgPO4": {
+      "k_miss": 13,
+      "n_miss": 15,
+      "k_oth": 128,
+      "n_oth": 177,
+      "diff": 0.1435028248587571
+     },
+     "K3Bi2(PO4)3": {
+      "k_miss": 9,
+      "n_miss": 13,
+      "k_oth": 127,
+      "n_oth": 179,
+      "diff": -0.017189514396218297
+     },
+     "K2Zr(PO4)2": {
+      "k_miss": 9,
+      "n_miss": 12,
+      "k_oth": 127,
+      "n_oth": 180,
+      "diff": 0.0444444444444444
+     },
+     "K3Al2(PO4)3": {
+      "k_miss": 6,
+      "n_miss": 9,
+      "k_oth": 139,
+      "n_oth": 183,
+      "diff": -0.09289617486338797
+     },
+     "KNiPO4": {
+      "k_miss": 13,
+      "n_miss": 15,
+      "k_oth": 124,
+      "n_oth": 177,
+      "diff": 0.16610169491525428
+     },
+     "K3Fe2(PO4)3": {
+      "k_miss": 7,
+      "n_miss": 11,
+      "k_oth": 135,
+      "n_oth": 181,
+      "diff": -0.10949271722752385
+     },
+     "KNbWO6": {
+      "k_miss": 24,
+      "n_miss": 25,
+      "k_oth": 132,
+      "n_oth": 167,
+      "diff": 0.16958083832335324
+     }
+    }
+   },
+   "step3": {
+    "n_compounds": 15,
+    "compounds": [
+     "LiZnPO4",
+     "LiMnPO4",
+     "Li2CuP2O7",
+     "LiMgPO4",
+     "Li3Sc2(PO4)3",
+     "Li3V2(PO4)3",
+     "Li3Fe2(PO4)3",
+     "KBaPO4",
+     "KMgPO4",
+     "K3Bi2(PO4)3",
+     "K2Zr(PO4)2",
+     "K3Al2(PO4)3",
+     "KNiPO4",
+     "K3Fe2(PO4)3",
+     "KNbWO6"
+    ],
+    "missing": {
+     "k": 71,
+     "n": 193,
+     "rate": 0.36787564766839376
+    },
+    "other": {
+     "k": 1141,
+     "n": 2007,
+     "rate": 0.5685102142501246
+    },
+    "mean_per_compound_diff": -0.2023010305150086,
+    "mean_per_compound_diff_ci95": [
+     -0.30626102349673523,
+     -0.09373538009422175
+    ],
+    "pooled_diff": -0.20063456658173084,
+    "pooled_diff_ci95": [
+     -0.3171573568702493,
+     -0.07631489087240892
+    ],
+    "n_compounds_missing_higher": 4,
+    "n_compounds_missing_lower": 11,
+    "per_compound": {
+     "LiZnPO4": {
+      "k_miss": 2,
+      "n_miss": 19,
+      "k_oth": 74,
+      "n_oth": 139,
+      "diff": -0.42711094282468764
+     },
+     "LiMnPO4": {
+      "k_miss": 5,
+      "n_miss": 22,
+      "k_oth": 75,
+      "n_oth": 130,
+      "diff": -0.3496503496503496
+     },
+     "Li2CuP2O7": {
+      "k_miss": 7,
+      "n_miss": 12,
+      "k_oth": 80,
+      "n_oth": 140,
+      "diff": 0.011904761904761973
+     },
+     "LiMgPO4": {
+      "k_miss": 5,
+      "n_miss": 12,
+      "k_oth": 72,
+      "n_oth": 142,
+      "diff": -0.09037558685446007
+     },
+     "Li3Sc2(PO4)3": {
+      "k_miss": 4,
+      "n_miss": 12,
+      "k_oth": 59,
+      "n_oth": 128,
+      "diff": -0.12760416666666669
+     },
+     "Li3V2(PO4)3": {
+      "k_miss": 3,
+      "n_miss": 9,
+      "k_oth": 97,
+      "n_oth": 146,
+      "diff": -0.3310502283105023
+     },
+     "Li3Fe2(PO4)3": {
+      "k_miss": 8,
+      "n_miss": 16,
+      "k_oth": 76,
+      "n_oth": 131,
+      "diff": -0.08015267175572516
+     },
+     "KBaPO4": {
+      "k_miss": 6,
+      "n_miss": 10,
+      "k_oth": 79,
+      "n_oth": 139,
+      "diff": 0.031654676258992764
+     },
+     "KMgPO4": {
+      "k_miss": 5,
+      "n_miss": 13,
+      "k_oth": 67,
+      "n_oth": 128,
+      "diff": -0.13882211538461536
+     },
+     "K3Bi2(PO4)3": {
+      "k_miss": 3,
+      "n_miss": 9,
+      "k_oth": 87,
+      "n_oth": 127,
+      "diff": -0.35170603674540685
+     },
+     "K2Zr(PO4)2": {
+      "k_miss": 1,
+      "n_miss": 9,
+      "k_oth": 72,
+      "n_oth": 127,
+      "diff": -0.4558180227471566
+     },
+     "K3Al2(PO4)3": {
+      "k_miss": 4,
+      "n_miss": 6,
+      "k_oth": 90,
+      "n_oth": 139,
+      "diff": 0.01918465227817745
+     },
+     "KNiPO4": {
+      "k_miss": 1,
+      "n_miss": 13,
+      "k_oth": 66,
+      "n_oth": 124,
+      "diff": -0.4553349875930521
+     },
+     "K3Fe2(PO4)3": {
+      "k_miss": 1,
+      "n_miss": 7,
+      "k_oth": 86,
+      "n_oth": 135,
+      "diff": -0.4941798941798942
+     },
+     "KNbWO6": {
+      "k_miss": 16,
+      "n_miss": 24,
+      "k_oth": 61,
+      "n_oth": 132,
+      "diff": 0.20454545454545453
+     }
+    },
+    "note": "rates are validity among children that kept the offered ingredient (k = valid, n = kept)"
+   },
+   "step4": {
+    "other_offers_in_parent_17": [
+     382,
+     3023
+    ],
+    "missing_offers_in_parent_17": [
+     13,
+     241
+    ],
+    "other_offers_in_parent_all35": [
+     955,
+     6479
+    ],
+    "keep_rate_other_in_parent_17": [
+     355,
+     382,
+     0.9293193717277487
+    ],
+    "keep_rate_other_not_in_parent_17": [
+     2017,
+     2641,
+     0.7637258614161303
+    ],
+    "step2_without_parent_offers": {
+     "n_compounds": 15,
+     "compounds": [
+      "LiZnPO4",
+      "LiMnPO4",
+      "Li2CuP2O7",
+      "LiMgPO4",
+      "Li3Sc2(PO4)3",
+      "Li3V2(PO4)3",
+      "Li3Fe2(PO4)3",
+      "KBaPO4",
+      "KMgPO4",
+      "K3Bi2(PO4)3",
+      "K2Zr(PO4)2",
+      "K3Al2(PO4)3",
+      "KNiPO4",
+      "K3Fe2(PO4)3",
+      "KNbWO6"
+     ],
+     "missing": {
+      "k": 182,
+      "n": 228,
+      "rate": 0.7982456140350878
+     },
+     "other": {
+      "k": 1735,
+      "n": 2343,
+      "rate": 0.7405036278275715
+     },
+     "mean_per_compound_diff": 0.05082345138095033,
+     "mean_per_compound_diff_ci95": [
+      -0.0012885664627388595,
+      0.10709110136768553
+     ],
+     "pooled_diff": 0.05774198620751625,
+     "pooled_diff_ci95": [
+      0.0065286322140806876,
+      0.10850846611824555
+     ],
+     "n_compounds_missing_higher": 9,
+     "n_compounds_missing_lower": 6,
+     "per_compound": {
+      "LiZnPO4": {
+       "k_miss": 19,
+       "n_miss": 21,
+       "k_oth": 128,
+       "n_oth": 160,
+       "diff": 0.10476190476190472
+      },
+      "LiMnPO4": {
+       "k_miss": 22,
+       "n_miss": 26,
+       "k_oth": 112,
+       "n_oth": 145,
+       "diff": 0.07374005305039788
+      },
+      "Li2CuP2O7": {
+       "k_miss": 12,
+       "n_miss": 18,
+       "k_oth": 114,
+       "n_oth": 147,
+       "diff": -0.108843537414966
+      },
+      "LiMgPO4": {
+       "k_miss": 12,
+       "n_miss": 14,
+       "k_oth": 127,
+       "n_oth": 160,
+       "diff": 0.06339285714285714
+      },
+      "Li3Sc2(PO4)3": {
+       "k_miss": 12,
+       "n_miss": 17,
+       "k_oth": 104,
+       "n_oth": 149,
+       "diff": 0.00789577575996847
+      },
+      "Li3V2(PO4)3": {
+       "k_miss": 9,
+       "n_miss": 12,
+       "k_oth": 125,
+       "n_oth": 156,
+       "diff": -0.05128205128205132
+      },
+      "Li3Fe2(PO4)3": {
+       "k_miss": 14,
+       "n_miss": 19,
+       "k_oth": 110,
+       "n_oth": 148,
+       "diff": -0.006401137980085347
+      },
+      "KBaPO4": {
+       "k_miss": 10,
+       "n_miss": 10,
+       "k_oth": 122,
+       "n_oth": 164,
+       "diff": 0.25609756097560976
+      },
+      "KMgPO4": {
+       "k_miss": 12,
+       "n_miss": 14,
+       "k_oth": 116,
+       "n_oth": 165,
+       "diff": 0.1541125541125541
+      },
+      "K3Bi2(PO4)3": {
+       "k_miss": 9,
+       "n_miss": 13,
+       "k_oth": 111,
+       "n_oth": 159,
+       "diff": -0.005805515239477477
+      },
+      "K2Zr(PO4)2": {
+       "k_miss": 9,
+       "n_miss": 12,
+       "k_oth": 108,
+       "n_oth": 159,
+       "diff": 0.07075471698113212
+      },
+      "K3Al2(PO4)3": {
+       "k_miss": 6,
+       "n_miss": 9,
+       "k_oth": 123,
+       "n_oth": 164,
+       "diff": -0.08333333333333337
+      },
+      "KNiPO4": {
+       "k_miss": 13,
+       "n_miss": 15,
+       "k_oth": 112,
+       "n_oth": 164,
+       "diff": 0.18373983739837396
+      },
+      "K3Fe2(PO4)3": {
+       "k_miss": 7,
+       "n_miss": 11,
+       "k_oth": 116,
+       "n_oth": 161,
+       "diff": -0.08413325804630156
+      },
+      "KNbWO6": {
+       "k_miss": 16,
+       "n_miss": 17,
+       "k_oth": 107,
+       "n_oth": 142,
+       "diff": 0.1876553438276719
+      }
+     }
+    }
+   }
+  }
+ },
+ "pooled_e_f_step2": {
+  "n_compounds": 15,
+  "compounds": [
+   "LiZnPO4",
+   "LiMnPO4",
+   "Li2CuP2O7",
+   "LiMgPO4",
+   "Li3Sc2(PO4)3",
+   "Li3V2(PO4)3",
+   "Li3Fe2(PO4)3",
+   "KBaPO4",
+   "KMgPO4",
+   "K3Bi2(PO4)3",
+   "K2Zr(PO4)2",
+   "K3Al2(PO4)3",
+   "KNiPO4",
+   "K3Fe2(PO4)3",
+   "KNbWO6"
+  ],
+  "missing": {
+   "k": 389,
+   "n": 480,
+   "rate": 0.8104166666666667
+  },
+  "other": {
+   "k": 4031,
+   "n": 5280,
+   "rate": 0.7634469696969697
+  },
+  "mean_per_compound_diff": 0.03107786769808262,
+  "mean_per_compound_diff_ci95": [
+   -0.030311630613600177,
+   0.08507820261467916
+  ],
+  "pooled_diff": 0.046969696969696995,
+  "pooled_diff_ci95": [
+   -0.016120884313180015,
+   0.09733119786572075
+  ],
+  "n_compounds_missing_higher": 10,
+  "n_compounds_missing_lower": 5,
+  "per_compound": {
+   "LiZnPO4": {
+    "k_miss": 30,
+    "n_miss": 34,
+    "k_oth": 278,
+    "n_oth": 350,
+    "diff": 0.0880672268907563
+   },
+   "LiMnPO4": {
+    "k_miss": 40,
+    "n_miss": 46,
+    "k_oth": 253,
+    "n_oth": 338,
+    "diff": 0.12104450733213268
+   },
+   "Li2CuP2O7": {
+    "k_miss": 25,
+    "n_miss": 31,
+    "k_oth": 279,
+    "n_oth": 353,
+    "diff": 0.016083340948551572
+   },
+   "LiMgPO4": {
+    "k_miss": 25,
+    "n_miss": 30,
+    "k_oth": 288,
+    "n_oth": 354,
+    "diff": 0.019774011299435013
+   },
+   "Li3Sc2(PO4)3": {
+    "k_miss": 22,
+    "n_miss": 33,
+    "k_oth": 246,
+    "n_oth": 351,
+    "diff": -0.03418803418803418
+   },
+   "Li3V2(PO4)3": {
+    "k_miss": 20,
+    "n_miss": 24,
+    "k_oth": 275,
+    "n_oth": 360,
+    "diff": 0.06944444444444453
+   },
+   "Li3Fe2(PO4)3": {
+    "k_miss": 30,
+    "n_miss": 38,
+    "k_oth": 249,
+    "n_oth": 346,
+    "diff": 0.06982050501977488
+   },
+   "KBaPO4": {
+    "k_miss": 20,
+    "n_miss": 22,
+    "k_oth": 289,
+    "n_oth": 362,
+    "diff": 0.11074836765444496
+   },
+   "KMgPO4": {
+    "k_miss": 25,
+    "n_miss": 27,
+    "k_oth": 269,
+    "n_oth": 357,
+    "diff": 0.17242452536570185
+   },
+   "K3Bi2(PO4)3": {
+    "k_miss": 21,
+    "n_miss": 30,
+    "k_oth": 259,
+    "n_oth": 354,
+    "diff": -0.031638418079096065
+   },
+   "K2Zr(PO4)2": {
+    "k_miss": 14,
+    "n_miss": 19,
+    "k_oth": 269,
+    "n_oth": 365,
+    "diff": -0.00014419610670513006
+   },
+   "K3Al2(PO4)3": {
+    "k_miss": 12,
+    "n_miss": 25,
+    "k_oth": 266,
+    "n_oth": 359,
+    "diff": -0.2609470752089137
+   },
+   "KNiPO4": {
+    "k_miss": 28,
+    "n_miss": 31,
+    "k_oth": 263,
+    "n_oth": 353,
+    "diff": 0.1581833135337658
+   },
+   "K3Fe2(PO4)3": {
+    "k_miss": 18,
+    "n_miss": 29,
+    "k_oth": 273,
+    "n_oth": 355,
+    "diff": -0.14832442933462842
+   },
+   "KNbWO6": {
+    "k_miss": 59,
+    "n_miss": 61,
+    "k_oth": 275,
+    "n_oth": 323,
+    "diff": 0.11581992589960921
+   }
+  }
+ }
+}

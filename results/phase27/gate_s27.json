@@ -1,0 +1,125 @@
+{
+ "block": "Gate S27",
+ "prereg": "docs/phases/PHASE27_PREREG.md",
+ "prereg_commit": null,
+ "repo_head_at_run": "be5d61250b713679cefb06bc627f0421755e1afe",
+ "gate_targets": [
+  "BaLiBO3",
+  "KNiPO4",
+  "Li3Fe2(PO4)3",
+  "LiZnPO4"
+ ],
+ "n_per_arm_per_target": 16,
+ "seed_bases": {
+  "on": 2711,
+  "off": 2712
+ },
+ "checks": {
+  "off_renders_as_EMPTY_THINK": true,
+  "on_renders_as_22D": true,
+  "parse_on_ge_0.70": true,
+  "parse_off_ge_0.70": true
+ },
+ "pass": true,
+ "rendering": {
+  "BaLiBO3": {
+   "off_equals_on_plus_EMPTY_THINK": true,
+   "off_tail_repr": "'|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n'",
+   "prompt_tokens_on_gate": [
+    834
+   ],
+   "prompt_tokens_22D_stored": 834,
+   "on_matches_22D": true,
+   "prompt_tokens_off_gate": [
+    838
+   ],
+   "off_minus_on_tokens": 4,
+   "EMPTY_THINK_tokens": 4
+  },
+  "KNiPO4": {
+   "off_equals_on_plus_EMPTY_THINK": true,
+   "off_tail_repr": "'|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n'",
+   "prompt_tokens_on_gate": [
+    834
+   ],
+   "prompt_tokens_22D_stored": 834,
+   "on_matches_22D": true,
+   "prompt_tokens_off_gate": [
+    838
+   ],
+   "off_minus_on_tokens": 4,
+   "EMPTY_THINK_tokens": 4
+  },
+  "Li3Fe2(PO4)3": {
+   "off_equals_on_plus_EMPTY_THINK": true,
+   "off_tail_repr": "'|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n'",
+   "prompt_tokens_on_gate": [
+    839
+   ],
+   "prompt_tokens_22D_stored": 839,
+   "on_matches_22D": true,
+   "prompt_tokens_off_gate": [
+    843
+   ],
+   "off_minus_on_tokens": 4,
+   "EMPTY_THINK_tokens": 4
+  },
+  "LiZnPO4": {
+   "off_equals_on_plus_EMPTY_THINK": true,
+   "off_tail_repr": "'|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n'",
+   "prompt_tokens_on_gate": [
+    835
+   ],
+   "prompt_tokens_22D_stored": 835,
+   "on_matches_22D": true,
+   "prompt_tokens_off_gate": [
+    839
+   ],
+   "off_minus_on_tokens": 4,
+   "EMPTY_THINK_tokens": 4
+  }
+ },
+ "on": {
+  "n": 64,
+  "parse_rate": 1.0,
+  "parse_by_target": {
+   "LiZnPO4": "16/16",
+   "KNiPO4": "16/16",
+   "BaLiBO3": "16/16",
+   "Li3Fe2(PO4)3": "16/16"
+  },
+  "clipped_share": 0.0,
+  "median_output_tokens": 5160.0,
+  "mean_output_tokens": 5186.375,
+  "prose_before_json_share": 0.0,
+  "batch_wall_s": 281.2182343006134,
+  "batch_size": 64,
+  "gen_tokens_per_s_in_gate_batch": 1180.3217555415679
+ },
+ "off": {
+  "n": 64,
+  "parse_rate": 1.0,
+  "parse_by_target": {
+   "LiZnPO4": "16/16",
+   "KNiPO4": "16/16",
+   "BaLiBO3": "16/16",
+   "Li3Fe2(PO4)3": "16/16"
+  },
+  "clipped_share": 0.0,
+  "median_output_tokens": 383.0,
+  "mean_output_tokens": 383.90625,
+  "prose_before_json_share": 0.0,
+  "batch_wall_s": 7.292455673217773,
+  "batch_size": 64,
+  "gen_tokens_per_s_in_gate_batch": 3369.2354264470373
+ },
+ "projected_wall_time": {
+  "on_hours_from_25C_rate": 7.333333333333333,
+  "on_hours_from_gate_throughput": 5.468132333623038,
+  "off_hours_from_gate_throughput_upper_bound": 1.1343819936116537,
+  "off_hours_scaled_by_on_gate_to_25C_ratio": 1.521324060746285,
+  "note": "gate batches are 64 requests; the main OFF run batches 1,024 per compound, so the gate throughput understates it. The scaled estimate assumes OFF speeds up from gate to main run by the same factor ON does from gate to 25C."
+ },
+ "off_answers_file": "results/phase27/gate_s27_off_answers.md",
+ "not_computed": "textbook and robot shares (prereg: not reported at the gate)"
+}

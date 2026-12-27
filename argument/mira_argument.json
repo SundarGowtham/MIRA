@@ -1834,6 +1834,105 @@
         "q": "Q1a",
         "date": "2026-11-24",
         "src": "PHASE20_RESULTS.md P-20-2; results/support_growth_by_checkpoint.json"
+      },
+      {
+        "id": "Q9",
+        "type": "question",
+        "label": "Does thinking push the model back to the textbook answer?",
+        "nov": 0.8,
+        "lab": -0.4,
+        "date": "2026-12-27",
+        "parent": "Q8",
+        "note": "Phase 27 (docs/phases/PHASE27_SPEC.md). 25A scored one slot with thinking off; 22D sampled with thinking on; a post-hoc [E] comparison showed a higher carbonate share with thinking on for 12 of 14 phosphates, measured in different ways. 27A is the matched version."
+      },
+      {
+        "id": "C_think",
+        "type": "claim",
+        "label": "With thinking on, the model writes the textbook ingredient more often than with thinking off",
+        "role": "candidate",
+        "nov": 0.7,
+        "lab": -0.4,
+        "tag": "Thinking returns to the textbook",
+        "note": "Candidate claim added 2026-12-27 for Phase 27 (Q9): tested by P-27A-1..3; P-27B-1 separates the content of the thoughts from the extra tokens."
+      },
+      {
+        "id": "M_toggle",
+        "type": "method",
+        "label": "Same model, same prompt, sampled with enable_thinking on vs off (27A)"
+      },
+      {
+        "id": "M_filler",
+        "type": "method",
+        "label": "Think block filled with length-matched filler text (\"Let me think. \" repeated), then the answer (27B)"
+      },
+      {
+        "id": "X_27C",
+        "type": "experiment",
+        "label": "27C: does the model favor the missing ingredient when offered, or keep whatever it is offered? (stored 25C children)",
+        "date": "2026-12-27",
+        "phase": "27",
+        "status": "done",
+        "family": "analysis",
+        "hypothetical": {
+          "strength": 0.3,
+          "claims": {
+            "C_assoc": 1
+          }
+        },
+        "note": "CPU, stored data, [E]. No new sampling: a fresh decoy run classes as a circle because 25C already offered thousands of other ingredients; 27C reads 25C arms (e) and (f) instead. Step 1 reproduced the committed totals exactly. The engine classes 27C as a circle on Q8 (same data D_ASTRAL/D_INT, same method M_supply as X_25C): it is a reanalysis of 25C's stored children, ordered by the spec in place of a fresh decoy run, which would also be a circle and would cost GPU time.",
+        "src": "docs/phases/PHASE27_RESULTS.md 27C; results/phase27/p27c.json; research/phase27_c.py"
+      },
+      {
+        "id": "R_27C1",
+        "type": "result",
+        "label": "[E] Offered the missing atom, the model keeps it about as often as any other offer: within the 15 blocked compounds that were ever offered it, 0.82 vs 0.77 (e) and 0.80 vs 0.76 (f); paired diff +0.04 [-0.04, +0.12] and +0.03 [-0.02, +0.09]; without offers already in a parent +0.06 [-0.02, +0.14] and +0.05 [-0.00, +0.11]. 25C shows the model follows an offer, not that it recognizes the right ingredient",
+        "verdict": "finding",
+        "q": "Q8",
+        "date": "2026-12-27",
+        "src": "PHASE27_RESULTS.md 27C steps 1, 2, 4; results/phase27/p27c.json"
+      },
+      {
+        "id": "R_27C2",
+        "type": "result",
+        "label": "[E] Within the blocked compounds, children that kept the missing atom pass the checker less often than children that kept another offer: 0.41 vs 0.66 (e), 0.37 vs 0.57 (f); paired diff -0.31 [-0.42, -0.19] and -0.20 [-0.31, -0.09]",
+        "verdict": "finding",
+        "q": "Q8",
+        "date": "2026-12-27",
+        "src": "PHASE27_RESULTS.md 27C step 3; results/phase27/p27c.json"
+      },
+      {
+        "id": "X_27A",
+        "type": "experiment",
+        "label": "27A: Base sampled with thinking on (128 fresh) vs off (1,024) on the 35 ASTRAL compounds",
+        "date": "2026-12-28",
+        "phase": "27",
+        "status": "planned",
+        "family": "generate",
+        "hypothetical": {
+          "strength": 0.5,
+          "claims": {
+            "C_think": 1
+          }
+        },
+        "note": "Registered 2026-12-27 from docs/phases/PHASE27_SPEC.md. Sampling only, no training. The engine flags 27A as re-proposing X_xfer (23C): that match is on question (Q8) and dataset (D_ASTRAL) only. 23C was cancelled because it needed training; 27A trains nothing. Not run until the user gives the prereg commit hash. Gate S27 run 2026-12-27 before the prereg commit (prereg_commit null in the JSON): PASS. OFF renders as ON + EMPTY_THINK (4 tokens); ON prompt tokens match stored 22D; parse 64/64 in both arms; OFF prose-before-JSON 0/64; clipped 0/64 both; median output tokens ON 5,160, OFF 383. Projected wall time: ON ~5.5-7.3 h, OFF ~1.1-1.5 h. First gate attempt crashed at vLLM init (ninja not on PATH; launcher fixed, no samples written). Change of plan 2026-12-27 (user, from chat), after Gate S27 and before the prereg commit: P-27A-5 added (repeat P-27A-1 on answers whose every ingredient is recognized), because a gate OFF answer listed H2O as an ingredient; 'pulls toward the textbook' and 27B now need P-27A-1, 2, 3 and 5. No textbook/robot shares were computed on gate samples.",
+        "src": "docs/phases/PHASE27_SPEC.md; docs/phases/PHASE27_PREREG.md; data_curation/phase27_sample.py; research/phase27_gate.py; results/phase27/gate_s27.json; results/phase27/gate_s27_off_answers.md"
+      },
+      {
+        "id": "X_27B",
+        "type": "experiment",
+        "label": "27B: thinking on vs length-matched filler think block (128 per compound)",
+        "date": "2026-12-29",
+        "phase": "27",
+        "status": "planned",
+        "family": "generate",
+        "hypothetical": {
+          "strength": 0.4,
+          "claims": {
+            "C_think": 1
+          }
+        },
+        "note": "Registered 2026-12-27. Runs only if P-27A-1, 2 and 3 hold and the user says go. Same X_xfer re-proposal match as 27A (question and dataset only; 23C needed training, 27B does not).",
+        "src": "docs/phases/PHASE27_SPEC.md; docs/phases/PHASE27_PREREG.md"
       }
     ],
     "edges": [
@@ -3586,8 +3685,8 @@
         "s": "R_25C2",
         "t": "C_assoc",
         "type": "supports",
-        "w": 0.5,
-        "note": "the atom drawn from the model's own vocabulary (atoms it writes for other ASTRAL targets) recovers 15/18, so the missing piece is the join to the target, not the atom; exact-set recovery, validity not required"
+        "w": 0.2,
+        "note": "the atom drawn from the model's own vocabulary (atoms it writes for other ASTRAL targets) recovers 15/18, so the missing piece is the join to the target, not the atom; exact-set recovery, validity not required | w lowered 0.5 -> 0.2 on 2026-12-27 (user decision relayed from chat): 27C found no detectable preference for the missing ingredient over other offers, so recovery after an offer is weak evidence that the model knew it."
       },
       {
         "s": "R_25C2",
@@ -3826,6 +3925,98 @@
         "s": "C_tilt",
         "t": "A_seed",
         "type": "assumes"
+      },
+      {
+        "s": "X_27C",
+        "t": "Q8",
+        "type": "asks"
+      },
+      {
+        "s": "X_27C",
+        "t": "D_ASTRAL",
+        "type": "uses"
+      },
+      {
+        "s": "X_27C",
+        "t": "D_INT",
+        "type": "uses"
+      },
+      {
+        "s": "X_27C",
+        "t": "M_supply",
+        "type": "uses"
+      },
+      {
+        "s": "X_27C",
+        "t": "R_27C1",
+        "type": "yields"
+      },
+      {
+        "s": "X_27C",
+        "t": "R_27C2",
+        "type": "yields"
+      },
+      {
+        "s": "X_27A",
+        "t": "Q9",
+        "type": "asks"
+      },
+      {
+        "s": "X_27A",
+        "t": "Q8",
+        "type": "asks"
+      },
+      {
+        "s": "X_27A",
+        "t": "D_ASTRAL",
+        "type": "uses"
+      },
+      {
+        "s": "X_27A",
+        "t": "D_INT",
+        "type": "uses"
+      },
+      {
+        "s": "X_27A",
+        "t": "M_toggle",
+        "type": "uses"
+      },
+      {
+        "s": "X_27B",
+        "t": "Q9",
+        "type": "asks"
+      },
+      {
+        "s": "X_27B",
+        "t": "Q8",
+        "type": "asks"
+      },
+      {
+        "s": "X_27B",
+        "t": "D_ASTRAL",
+        "type": "uses"
+      },
+      {
+        "s": "X_27B",
+        "t": "D_INT",
+        "type": "uses"
+      },
+      {
+        "s": "X_27B",
+        "t": "M_toggle",
+        "type": "uses"
+      },
+      {
+        "s": "X_27B",
+        "t": "M_filler",
+        "type": "uses"
+      },
+      {
+        "s": "R_27C1",
+        "t": "C_assoc",
+        "type": "attacks",
+        "w": 0.15,
+        "note": "w = 0.15 confirmed by the user 2026-12-27. [E] The model does not prefer the missing atom over other offers (CIs include 0), so 25C's recovery is offer-following: it supports 'the join is what is missing' less than R_25C2's reading implied, and gives no evidence that the model recognizes the atom as right. Does not touch 25A's rank evidence."
       }
     ]
   }

@@ -2,22 +2,23 @@
  "credence": {
   "C_atoms": 0.898,
   "C_outside": 0.812,
-  "C_assoc": 0.811,
-  "C_sft_noadd": 0.708,
   "C_wrong": 0.706,
   "C_sft_trade": 0.683,
-  "C_cap": 0.674,
-  "C_reweight": 0.671,
-  "C_sig": 0.668,
-  "C_tilt": 0.657,
+  "C_sft_noadd": 0.637,
+  "C_assoc": 0.628,
   "C_nojudge": 0.618,
+  "C_tilt": 0.591,
   "C_data_limit": 0.571,
+  "C_sig": 0.512,
+  "C_cap": 0.506,
+  "C_think": 0.5,
+  "C_reweight": 0.479,
   "C_M1central": 0.473,
-  "C_new": 0.386,
   "C_better": 0.249,
-  "C_bottleneck": 0.135,
+  "C_new": 0.248,
   "C_learned_vs_hand": 0.115,
-  "C_root": 0.086
+  "C_bottleneck": 0.102,
+  "C_root": 0.056
  },
  "headline": [
   "C_root",
@@ -35,18 +36,28 @@
     "A_ref"
    ],
    "value": 0.15,
-   "d_headline": -2.8559521682614823,
-   "d_root": -0.20349800583462785
+   "d_headline": -2.233165376665549,
+   "d_root": -0.13078616688305664
   },
   {
    "param": "risk",
-   "name": "risk of A_scale",
+   "name": "risk of A_seed",
    "ref": [
-    "A_scale"
+    "A_seed"
    ],
-   "value": 0.2,
-   "d_headline": -1.4294150134824166,
-   "d_root": -0.10810831559964601
+   "value": 0.1,
+   "d_headline": -1.2070486634821345,
+   "d_root": -0.1235202687228868
+  },
+  {
+   "param": "risk",
+   "name": "risk of A_rollouts",
+   "ref": [
+    "A_rollouts"
+   ],
+   "value": 0.25,
+   "d_headline": -1.1792799470842503,
+   "d_root": -0.07411216123373209
   },
   {
    "param": "risk",
@@ -55,8 +66,28 @@
     "A_whole"
    ],
    "value": 0.25,
-   "d_headline": -1.2562158419455296,
-   "d_root": -0.23063107327924492
+   "d_headline": -1.0835140115463844,
+   "d_root": -0.14822432246746414
+  },
+  {
+   "param": "risk",
+   "name": "risk of A_scale",
+   "ref": [
+    "A_scale"
+   ],
+   "value": 0.1,
+   "d_headline": -0.8698644397526698,
+   "d_root": -0.061760134361443404
+  },
+  {
+   "param": "risk",
+   "name": "risk of A_transfer",
+   "ref": [
+    "A_transfer"
+   ],
+   "value": 0.05,
+   "d_headline": -0.8240821008183188,
+   "d_root": -0.058509600973999015
   },
   {
    "param": "q",
@@ -65,8 +96,8 @@
     "D_INT"
    ],
    "value": 0.5,
-   "d_headline": 0.6431765826473097,
-   "d_root": 0.06435268491619138
+   "d_headline": 0.508107715633698,
+   "d_root": 0.04322577945390649
   },
   {
    "param": "risk",
@@ -75,8 +106,8 @@
     "A_public"
    ],
    "value": 0.2,
-   "d_headline": -0.588851175911967,
-   "d_root": -0.10810831559964604
+   "d_headline": -0.5078971929123677,
+   "d_root": -0.06948015115662382
   },
   {
    "param": "risk",
@@ -85,8 +116,8 @@
     "A_sameT"
    ],
    "value": 0.05,
-   "d_headline": -0.4958746744521828,
-   "d_root": -0.09103858155759667
+   "d_headline": -0.42770289929462546,
+   "d_root": -0.058509600973999015
   },
   {
    "param": "q",
@@ -95,8 +126,38 @@
     "D_ASTRAL"
    ],
    "value": 0.55,
-   "d_headline": 0.20917508094188772,
-   "d_root": 0.02611868856933037
+   "d_headline": 0.17545014349985932,
+   "d_root": 0.016757989893655966
+  },
+  {
+   "param": "q",
+   "name": "quality of D_LEE",
+   "ref": [
+    "D_LEE"
+   ],
+   "value": 0.2,
+   "d_headline": 0.12769109239085638,
+   "d_root": 0.016829145513870544
+  },
+  {
+   "param": "q",
+   "name": "quality of D_ARROWS3",
+   "ref": [
+    "D_ARROWS3"
+   ],
+   "value": 0.7,
+   "d_headline": 0.1259813276752587,
+   "d_root": 0.017234199778889903
+  },
+  {
+   "param": "q",
+   "name": "quality of D_PG",
+   "ref": [
+    "D_PG"
+   ],
+   "value": 0.7,
+   "d_headline": 0.12175461179502858,
+   "d_root": 0.01665598658465955
   },
   {
    "param": "w",
@@ -106,38 +167,8 @@
     "C_sft_noadd"
    ],
    "value": 0.8,
-   "d_headline": 0.17945431658024813,
-   "d_root": 0.03286963601425646
-  },
-  {
-   "param": "q",
-   "name": "quality of D_ARROWS3",
-   "ref": [
-    "D_ARROWS3"
-   ],
-   "value": 0.7,
-   "d_headline": 0.14606155336110827,
-   "d_root": 0.02681572042932951
-  },
-  {
-   "param": "q",
-   "name": "quality of D_LEE",
-   "ref": [
-    "D_LEE"
-   ],
-   "value": 0.2,
-   "d_headline": 0.1447265889942266,
-   "d_root": 0.025713315239783364
-  },
-  {
-   "param": "q",
-   "name": "quality of D_PG",
-   "ref": [
-    "D_PG"
-   ],
-   "value": 0.7,
-   "d_headline": 0.14116113916104653,
-   "d_root": 0.025916043997353654
+   "d_headline": 0.1153335242765089,
+   "d_root": 0.021124991783159578
   },
   {
    "param": "w",
@@ -147,8 +178,8 @@
     "C_nojudge"
    ],
    "value": 0.15,
-   "d_headline": 0.1138181567793684,
-   "d_root": 0.02089609347390265
+   "d_headline": 0.09817068334995267,
+   "d_root": 0.013429713756029051
   },
   {
    "param": "w",
@@ -158,8 +189,8 @@
     "C_nojudge"
    ],
    "value": 0.4,
-   "d_headline": 0.1138181567793684,
-   "d_root": 0.02089609347390265
+   "d_headline": 0.09817068334995267,
+   "d_root": 0.013429713756029051
   },
   {
    "param": "w",
@@ -169,8 +200,8 @@
     "C_nojudge"
    ],
    "value": 0.1,
-   "d_headline": 0.1138181567793684,
-   "d_root": 0.02089609347390265
+   "d_headline": 0.09817068334995267,
+   "d_root": 0.013429713756029051
   },
   {
    "param": "w",
@@ -180,18 +211,8 @@
     "C_wrong"
    ],
    "value": 0.2,
-   "d_headline": 0.09720054548941054,
-   "d_root": 0.017845234378538317
-  },
-  {
-   "param": "risk",
-   "name": "risk of A_scalar",
-   "ref": [
-    "A_scalar"
-   ],
-   "value": 0.1,
-   "d_headline": -0.0960962805330187,
-   "d_root": -0.0960962805330187
+   "d_headline": 0.08383762523215714,
+   "d_root": 0.011468956621596662
   },
   {
    "param": "w",
@@ -201,8 +222,8 @@
     "C_wrong"
    ],
    "value": 0.5,
-   "d_headline": 0.09496805157099816,
-   "d_root": 0.01743536654269299
+   "d_headline": 0.08191204973746696,
+   "d_root": 0.011205538594677879
   },
   {
    "param": "sev",
@@ -212,8 +233,8 @@
     "R_F28"
    ],
    "value": 0.4,
-   "d_headline": -0.07914004297583181,
-   "d_root": -0.014529472118910824
+   "d_headline": -0.06826004144788914,
+   "d_root": -0.009337948828898233
   },
   {
    "param": "sev",
@@ -223,8 +244,8 @@
     "R_F24"
    ],
    "value": 0.3,
-   "d_headline": -0.07776043639152845,
-   "d_root": -0.014276187502830657
+   "d_headline": -0.06707010018572572,
+   "d_root": -0.00917516529727733
   },
   {
    "param": "w",
@@ -234,8 +255,8 @@
     "C_nojudge"
    ],
    "value": 0.4,
-   "d_headline": -0.07639744848182926,
-   "d_root": -0.01402595394106175
+   "d_headline": -0.06589449289881218,
+   "d_root": -0.009014342648254198
   },
   {
    "param": "w",
@@ -245,8 +266,8 @@
     "C_outside"
    ],
    "value": 0.5,
-   "d_headline": 0.07492555542617423,
-   "d_root": 0.005046668642720629
+   "d_headline": 0.06508071285702224,
+   "d_root": 0.0032434443011039845
   },
   {
    "param": "w",
@@ -256,8 +277,8 @@
     "C_outside"
    ],
    "value": 0.7,
-   "d_headline": 0.07492555542617423,
-   "d_root": 0.005046668642720629
+   "d_headline": 0.06508071285702224,
+   "d_root": 0.0032434443011039845
   },
   {
    "param": "w",
@@ -267,30 +288,8 @@
     "C_outside"
    ],
    "value": 0.5,
-   "d_headline": 0.07492555542617423,
-   "d_root": 0.005046668642720629
-  },
-  {
-   "param": "w",
-   "name": "R_F27 -sup-> C_nojudge",
-   "ref": [
-    "R_F27",
-    "C_nojudge"
-   ],
-   "value": 0.8,
-   "d_headline": 0.07149621354982395,
-   "d_root": 0.013126126829335892
-  },
-  {
-   "param": "w",
-   "name": "R_F24 -sup-> C_wrong",
-   "ref": [
-    "R_F24",
-    "C_wrong"
-   ],
-   "value": 0.8,
-   "d_headline": 0.06804038184258737,
-   "d_root": 0.012491664064976822
+   "d_headline": 0.06508071285702224,
+   "d_root": 0.0032434443011039845
   }
  ],
  "revisits": {
@@ -346,7 +345,8 @@
     "status": "done",
     "scale": 2.37,
     "verdicts": [
-     "pass"
+     "pass",
+     "finding"
     ],
     "class": "spiral"
    },
@@ -644,6 +644,17 @@
     "class": "first"
    },
    {
+    "x": "X_review",
+    "label": "Review check: signature slope on the calibrated range",
+    "date": "2026-11-01",
+    "status": "done",
+    "scale": 1.11,
+    "verdicts": [
+     "fail"
+    ],
+    "class": "tight"
+   },
+   {
     "x": "X_p18",
     "label": "Phase 18 transport, judge locus, low rank",
     "date": "2026-11-15",
@@ -652,7 +663,7 @@
     "verdicts": [
      "fail"
     ],
-    "class": "tight"
+    "class": "circle"
    },
    {
     "x": "X_p19",
@@ -761,6 +772,36 @@
      "finding"
     ],
     "class": "tight"
+   },
+   {
+    "x": "X_27C",
+    "label": "27C: does the model favor the missing ingredient when offered, or keep whatever it is offered? (stored 25C children)",
+    "date": "2026-12-27",
+    "status": "done",
+    "scale": 2.37,
+    "verdicts": [
+     "finding",
+     "finding"
+    ],
+    "class": "circle"
+   },
+   {
+    "x": "X_27A",
+    "label": "27A: Base sampled with thinking on (128 fresh) vs off (1,024) on the 35 ASTRAL compounds",
+    "date": "2026-12-28",
+    "status": "planned",
+    "scale": 2.37,
+    "verdicts": [],
+    "class": "tight? (predicted)"
+   },
+   {
+    "x": "X_27B",
+    "label": "27B: thinking on vs length-matched filler think block (128 per compound)",
+    "date": "2026-12-29",
+    "status": "planned",
+    "scale": 2.37,
+    "verdicts": [],
+    "class": "tight? (predicted)"
    }
   ],
   "Q_frame": [
@@ -777,10 +818,43 @@
     ],
     "class": "first"
    }
+  ],
+  "Q9": [
+   {
+    "x": "X_27A",
+    "label": "27A: Base sampled with thinking on (128 fresh) vs off (1,024) on the 35 ASTRAL compounds",
+    "date": "2026-12-28",
+    "status": "planned",
+    "scale": 2.37,
+    "verdicts": [],
+    "class": "first"
+   },
+   {
+    "x": "X_27B",
+    "label": "27B: thinking on vs length-matched filler think block (128 per compound)",
+    "date": "2026-12-29",
+    "status": "planned",
+    "scale": 2.37,
+    "verdicts": [],
+    "class": "first"
+   }
   ]
  },
  "flags": {
-  "reproposed_after_cancel": [],
+  "reproposed_after_cancel": [
+   {
+    "planned": "X_27A",
+    "cancelled": "X_xfer",
+    "cancelled_on": "2026-12-10",
+    "note": "cancelled 2026-12-17: required training; Phase 25 is analysis-only (user decision relayed from chat)"
+   },
+   {
+    "planned": "X_27B",
+    "cancelled": "X_xfer",
+    "cancelled_on": "2026-12-10",
+    "note": "cancelled 2026-12-17: required training; Phase 25 is analysis-only (user decision relayed from chat)"
+   }
+  ],
   "known_confound_reuse": [
    {
     "experiment": "X_22B",
@@ -905,14 +979,14 @@
    ],
    "Q3": [
     [
-     "R_F23",
-     "Q3",
-     "X_p13"
+     "X_22B",
+     "R_22B",
+     "Q3"
     ],
     [
-     "R_22B",
+     "R_F27",
      "Q3",
-     "X_22B"
+     "X_p15a"
     ],
     [
      "X_p17",
@@ -920,26 +994,44 @@
      "Q3"
     ],
     [
-     "Q3",
-     "X_p15a",
-     "R_F27"
+     "X_p13",
+     "R_F23",
+     "Q3"
     ]
    ]
   },
-  "betti0": 2,
-  "betti1_cycle_rank": 164,
-  "n_nodes": 190,
-  "n_edges": 352
+  "betti0": 3,
+  "betti1_cycle_rank": 183,
+  "n_nodes": 208,
+  "n_edges": 388
  },
  "swings": [
   {
    "x": "X_C",
    "label": "Path C: new robot runs",
    "effective_strength": 0.536,
-   "swing_all_claims": 0.657,
-   "swing_headline": 0.19,
-   "root_if_pass": 0.063,
-   "root_if_fail": 0.098
+   "swing_all_claims": 0.631,
+   "swing_headline": 0.163,
+   "root_if_pass": 0.041,
+   "root_if_fail": 0.063
+  },
+  {
+   "x": "X_27A",
+   "label": "27A: Base sampled with thinking on (128 fresh) vs off (1,024) on the 35 ASTRAL compounds",
+   "effective_strength": 0.273,
+   "swing_all_claims": 0.266,
+   "swing_headline": 0.0,
+   "root_if_pass": 0.056,
+   "root_if_fail": 0.056
+  },
+  {
+   "x": "X_27B",
+   "label": "27B: thinking on vs length-matched filler think block (128 per compound)",
+   "effective_strength": 0.218,
+   "swing_all_claims": 0.215,
+   "swing_headline": 0.0,
+   "root_if_pass": 0.056,
+   "root_if_fail": 0.056
   }
  ],
  "trajectory": [
@@ -949,12 +1041,12 @@
     "X_capacity"
    ],
    "credence": {
-    "C_root": 0.007,
-    "C_new": 0.093,
-    "C_reweight": 0.439,
+    "C_root": 0.004,
+    "C_new": 0.061,
+    "C_reweight": 0.317,
     "C_outside": 0.425,
     "C_better": 0.082,
-    "C_bottleneck": 0.025,
+    "C_bottleneck": 0.019,
     "C_nojudge": 0.356,
     "C_learned_vs_hand": 0.089,
     "C_data_limit": 0.461
@@ -967,12 +1059,12 @@
     "X_closed"
    ],
    "credence": {
-    "C_root": 0.007,
-    "C_new": 0.093,
-    "C_reweight": 0.439,
+    "C_root": 0.004,
+    "C_new": 0.061,
+    "C_reweight": 0.317,
     "C_outside": 0.425,
     "C_better": 0.082,
-    "C_bottleneck": 0.025,
+    "C_bottleneck": 0.019,
     "C_nojudge": 0.356,
     "C_learned_vs_hand": 0.089,
     "C_data_limit": 0.461
@@ -985,17 +1077,17 @@
     "X_tsweep"
    ],
    "credence": {
-    "C_root": 0.008,
-    "C_new": 0.105,
-    "C_reweight": 0.496,
+    "C_root": 0.005,
+    "C_new": 0.068,
+    "C_reweight": 0.358,
     "C_outside": 0.425,
     "C_better": 0.082,
-    "C_bottleneck": 0.025,
+    "C_bottleneck": 0.019,
     "C_nojudge": 0.356,
     "C_learned_vs_hand": 0.089,
     "C_data_limit": 0.461
    },
-   "headline_movement": 0.07
+   "headline_movement": 0.049
   },
   {
    "date": "2026-08-23",
@@ -1004,17 +1096,17 @@
     "X_strat"
    ],
    "credence": {
-    "C_root": 0.009,
-    "C_new": 0.128,
-    "C_reweight": 0.601,
+    "C_root": 0.006,
+    "C_new": 0.083,
+    "C_reweight": 0.434,
     "C_outside": 0.425,
     "C_better": 0.082,
-    "C_bottleneck": 0.025,
+    "C_bottleneck": 0.019,
     "C_nojudge": 0.356,
     "C_learned_vs_hand": 0.089,
     "C_data_limit": 0.461
    },
-   "headline_movement": 0.129
+   "headline_movement": 0.092
   },
   {
    "date": "2026-08-25",
@@ -1022,17 +1114,17 @@
     "X_hard"
    ],
    "credence": {
-    "C_root": 0.009,
-    "C_new": 0.128,
-    "C_reweight": 0.601,
+    "C_root": 0.006,
+    "C_new": 0.083,
+    "C_reweight": 0.434,
     "C_outside": 0.425,
     "C_better": 0.082,
-    "C_bottleneck": 0.029,
+    "C_bottleneck": 0.022,
     "C_nojudge": 0.356,
     "C_learned_vs_hand": 0.089,
     "C_data_limit": 0.461
    },
-   "headline_movement": 0.004
+   "headline_movement": 0.003
   },
   {
    "date": "2026-08-27",
@@ -1040,17 +1132,17 @@
     "X_lowT"
    ],
    "credence": {
-    "C_root": 0.009,
-    "C_new": 0.128,
-    "C_reweight": 0.601,
+    "C_root": 0.006,
+    "C_new": 0.083,
+    "C_reweight": 0.434,
     "C_outside": 0.425,
     "C_better": 0.082,
-    "C_bottleneck": 0.031,
+    "C_bottleneck": 0.023,
     "C_nojudge": 0.356,
     "C_learned_vs_hand": 0.089,
     "C_data_limit": 0.461
    },
-   "headline_movement": 0.002
+   "headline_movement": 0.001
   },
   {
    "date": "2026-09-03",
@@ -1058,12 +1150,12 @@
     "X_astral3"
    ],
    "credence": {
-    "C_root": 0.009,
-    "C_new": 0.128,
-    "C_reweight": 0.601,
+    "C_root": 0.006,
+    "C_new": 0.083,
+    "C_reweight": 0.434,
     "C_outside": 0.425,
     "C_better": 0.082,
-    "C_bottleneck": 0.031,
+    "C_bottleneck": 0.023,
     "C_nojudge": 0.356,
     "C_learned_vs_hand": 0.089,
     "C_data_limit": 0.461
@@ -1077,17 +1169,17 @@
     "X_rgate"
    ],
    "credence": {
-    "C_root": 0.011,
-    "C_new": 0.128,
-    "C_reweight": 0.601,
+    "C_root": 0.007,
+    "C_new": 0.083,
+    "C_reweight": 0.434,
     "C_outside": 0.425,
     "C_better": 0.1,
-    "C_bottleneck": 0.038,
+    "C_bottleneck": 0.028,
     "C_nojudge": 0.434,
     "C_learned_vs_hand": 0.089,
     "C_data_limit": 0.461
    },
-   "headline_movement": 0.027
+   "headline_movement": 0.024
   },
   {
    "date": "2026-09-19",
@@ -1096,17 +1188,17 @@
     "X_p13"
    ],
    "credence": {
-    "C_root": 0.01,
-    "C_new": 0.125,
-    "C_reweight": 0.588,
+    "C_root": 0.007,
+    "C_new": 0.081,
+    "C_reweight": 0.424,
     "C_outside": 0.425,
     "C_better": 0.092,
-    "C_bottleneck": 0.035,
+    "C_bottleneck": 0.026,
     "C_nojudge": 0.384,
     "C_learned_vs_hand": 0.089,
     "C_data_limit": 0.479
    },
-   "headline_movement": 0.028
+   "headline_movement": 0.022
   },
   {
    "date": "2026-09-24",
@@ -1116,17 +1208,17 @@
     "X_p15t"
    ],
    "credence": {
-    "C_root": 0.024,
-    "C_new": 0.132,
-    "C_reweight": 0.621,
+    "C_root": 0.015,
+    "C_new": 0.086,
+    "C_reweight": 0.448,
     "C_outside": 0.425,
     "C_better": 0.198,
-    "C_bottleneck": 0.075,
+    "C_bottleneck": 0.056,
     "C_nojudge": 0.531,
     "C_learned_vs_hand": 0.089,
     "C_data_limit": 0.479
    },
-   "headline_movement": 0.2
+   "headline_movement": 0.173
   },
   {
    "date": "2026-10-14",
@@ -1134,17 +1226,17 @@
     "X_E1"
    ],
    "credence": {
-    "C_root": 0.025,
-    "C_new": 0.137,
-    "C_reweight": 0.647,
+    "C_root": 0.016,
+    "C_new": 0.089,
+    "C_reweight": 0.466,
     "C_outside": 0.425,
     "C_better": 0.198,
-    "C_bottleneck": 0.09,
+    "C_bottleneck": 0.067,
     "C_nojudge": 0.531,
     "C_learned_vs_hand": 0.089,
     "C_data_limit": 0.479
    },
-   "headline_movement": 0.047
+   "headline_movement": 0.033
   },
   {
    "date": "2026-10-15",
@@ -1154,17 +1246,17 @@
     "X_ckpt"
    ],
    "credence": {
-    "C_root": 0.017,
-    "C_new": 0.097,
-    "C_reweight": 0.662,
+    "C_root": 0.011,
+    "C_new": 0.063,
+    "C_reweight": 0.478,
     "C_outside": 0.425,
     "C_better": 0.198,
-    "C_bottleneck": 0.125,
+    "C_bottleneck": 0.094,
     "C_nojudge": 0.531,
     "C_learned_vs_hand": 0.089,
     "C_data_limit": 0.479
    },
-   "headline_movement": 0.098
+   "headline_movement": 0.07
   },
   {
    "date": "2026-10-28",
@@ -1172,17 +1264,35 @@
     "X_p17"
    ],
    "credence": {
-    "C_root": 0.016,
-    "C_new": 0.097,
-    "C_reweight": 0.662,
+    "C_root": 0.01,
+    "C_new": 0.063,
+    "C_reweight": 0.478,
     "C_outside": 0.425,
     "C_better": 0.182,
-    "C_bottleneck": 0.115,
+    "C_bottleneck": 0.086,
     "C_nojudge": 0.457,
     "C_learned_vs_hand": 0.089,
     "C_data_limit": 0.51
    },
-   "headline_movement": 0.027
+   "headline_movement": 0.025
+  },
+  {
+   "date": "2026-11-01",
+   "experiments": [
+    "X_review"
+   ],
+   "credence": {
+    "C_root": 0.01,
+    "C_new": 0.063,
+    "C_reweight": 0.478,
+    "C_outside": 0.425,
+    "C_better": 0.182,
+    "C_bottleneck": 0.086,
+    "C_nojudge": 0.457,
+    "C_learned_vs_hand": 0.089,
+    "C_data_limit": 0.51
+   },
+   "headline_movement": 0.0
   },
   {
    "date": "2026-11-15",
@@ -1190,12 +1300,12 @@
     "X_p18"
    ],
    "credence": {
-    "C_root": 0.016,
-    "C_new": 0.097,
-    "C_reweight": 0.662,
+    "C_root": 0.01,
+    "C_new": 0.063,
+    "C_reweight": 0.478,
     "C_outside": 0.425,
     "C_better": 0.182,
-    "C_bottleneck": 0.115,
+    "C_bottleneck": 0.086,
     "C_nojudge": 0.457,
     "C_learned_vs_hand": 0.089,
     "C_data_limit": 0.51
@@ -1208,17 +1318,17 @@
     "X_p19"
    ],
    "credence": {
-    "C_root": 0.018,
-    "C_new": 0.119,
-    "C_reweight": 0.643,
+    "C_root": 0.011,
+    "C_new": 0.077,
+    "C_reweight": 0.464,
     "C_outside": 0.425,
     "C_better": 0.165,
-    "C_bottleneck": 0.093,
+    "C_bottleneck": 0.069,
     "C_nojudge": 0.457,
     "C_learned_vs_hand": 0.089,
     "C_data_limit": 0.51
    },
-   "headline_movement": 0.082
+   "headline_movement": 0.063
   },
   {
    "date": "2026-11-24",
@@ -1226,17 +1336,17 @@
     "X_p20"
    ],
    "credence": {
-    "C_root": 0.037,
-    "C_new": 0.248,
-    "C_reweight": 0.627,
+    "C_root": 0.023,
+    "C_new": 0.156,
+    "C_reweight": 0.439,
     "C_outside": 0.558,
     "C_better": 0.165,
-    "C_bottleneck": 0.09,
+    "C_bottleneck": 0.067,
     "C_nojudge": 0.457,
     "C_learned_vs_hand": 0.089,
     "C_data_limit": 0.51
    },
-   "headline_movement": 0.3
+   "headline_movement": 0.251
   },
   {
    "date": "2026-11-27",
@@ -1244,17 +1354,17 @@
     "X_22A"
    ],
    "credence": {
-    "C_root": 0.046,
-    "C_new": 0.311,
-    "C_reweight": 0.627,
+    "C_root": 0.029,
+    "C_new": 0.196,
+    "C_reweight": 0.439,
     "C_outside": 0.702,
     "C_better": 0.165,
-    "C_bottleneck": 0.09,
+    "C_bottleneck": 0.067,
     "C_nojudge": 0.457,
     "C_learned_vs_hand": 0.089,
     "C_data_limit": 0.51
    },
-   "headline_movement": 0.216
+   "headline_movement": 0.19
   },
   {
    "date": "2026-11-28",
@@ -1263,17 +1373,17 @@
     "X_22B"
    ],
    "credence": {
-    "C_root": 0.055,
-    "C_new": 0.328,
-    "C_reweight": 0.627,
+    "C_root": 0.034,
+    "C_new": 0.207,
+    "C_reweight": 0.439,
     "C_outside": 0.741,
     "C_better": 0.185,
-    "C_bottleneck": 0.1,
+    "C_bottleneck": 0.075,
     "C_nojudge": 0.493,
     "C_learned_vs_hand": 0.109,
     "C_data_limit": 0.531
    },
-   "headline_movement": 0.095
+   "headline_movement": 0.083
   },
   {
    "date": "2026-12-03",
@@ -1281,17 +1391,17 @@
     "X_22C"
    ],
    "credence": {
-    "C_root": 0.058,
-    "C_new": 0.367,
-    "C_reweight": 0.657,
+    "C_root": 0.037,
+    "C_new": 0.235,
+    "C_reweight": 0.468,
     "C_outside": 0.789,
     "C_better": 0.175,
-    "C_bottleneck": 0.095,
+    "C_bottleneck": 0.071,
     "C_nojudge": 0.475,
     "C_learned_vs_hand": 0.099,
     "C_data_limit": 0.521
    },
-   "headline_movement": 0.135
+   "headline_movement": 0.122
   },
   {
    "date": "2026-12-05",
@@ -1300,17 +1410,17 @@
     "X_ops"
    ],
    "credence": {
-    "C_root": 0.061,
-    "C_new": 0.385,
-    "C_reweight": 0.664,
+    "C_root": 0.039,
+    "C_new": 0.248,
+    "C_reweight": 0.474,
     "C_outside": 0.82,
     "C_better": 0.175,
-    "C_bottleneck": 0.095,
+    "C_bottleneck": 0.071,
     "C_nojudge": 0.475,
     "C_learned_vs_hand": 0.099,
     "C_data_limit": 0.521
    },
-   "headline_movement": 0.059
+   "headline_movement": 0.052
   },
   {
    "date": "2026-12-07",
@@ -1318,17 +1428,17 @@
     "X_A"
    ],
    "credence": {
-    "C_root": 0.086,
-    "C_new": 0.385,
-    "C_reweight": 0.664,
+    "C_root": 0.056,
+    "C_new": 0.248,
+    "C_reweight": 0.474,
     "C_outside": 0.82,
     "C_better": 0.249,
-    "C_bottleneck": 0.135,
+    "C_bottleneck": 0.102,
     "C_nojudge": 0.618,
     "C_learned_vs_hand": 0.115,
     "C_data_limit": 0.571
    },
-   "headline_movement": 0.139
+   "headline_movement": 0.122
   },
   {
    "date": "2026-12-13",
@@ -1336,12 +1446,12 @@
     "X_25reopen"
    ],
    "credence": {
-    "C_root": 0.086,
-    "C_new": 0.385,
-    "C_reweight": 0.664,
+    "C_root": 0.056,
+    "C_new": 0.248,
+    "C_reweight": 0.474,
     "C_outside": 0.82,
     "C_better": 0.249,
-    "C_bottleneck": 0.135,
+    "C_bottleneck": 0.102,
     "C_nojudge": 0.618,
     "C_learned_vs_hand": 0.115,
     "C_data_limit": 0.571
@@ -1355,12 +1465,12 @@
     "X_25B"
    ],
    "credence": {
-    "C_root": 0.086,
-    "C_new": 0.385,
-    "C_reweight": 0.664,
+    "C_root": 0.056,
+    "C_new": 0.248,
+    "C_reweight": 0.474,
     "C_outside": 0.82,
     "C_better": 0.249,
-    "C_bottleneck": 0.135,
+    "C_bottleneck": 0.102,
     "C_nojudge": 0.618,
     "C_learned_vs_hand": 0.115,
     "C_data_limit": 0.571
@@ -1374,17 +1484,17 @@
     "X_25P"
    ],
    "credence": {
-    "C_root": 0.085,
-    "C_new": 0.381,
-    "C_reweight": 0.664,
+    "C_root": 0.055,
+    "C_new": 0.245,
+    "C_reweight": 0.474,
     "C_outside": 0.812,
     "C_better": 0.249,
-    "C_bottleneck": 0.135,
+    "C_bottleneck": 0.102,
     "C_nojudge": 0.618,
     "C_learned_vs_hand": 0.115,
     "C_data_limit": 0.571
    },
-   "headline_movement": 0.013
+   "headline_movement": 0.012
   },
   {
    "date": "2026-12-23",
@@ -1392,17 +1502,35 @@
     "X_26"
    ],
    "credence": {
-    "C_root": 0.086,
-    "C_new": 0.386,
-    "C_reweight": 0.671,
+    "C_root": 0.056,
+    "C_new": 0.248,
+    "C_reweight": 0.479,
     "C_outside": 0.812,
     "C_better": 0.249,
-    "C_bottleneck": 0.135,
+    "C_bottleneck": 0.102,
     "C_nojudge": 0.618,
     "C_learned_vs_hand": 0.115,
     "C_data_limit": 0.571
    },
-   "headline_movement": 0.013
+   "headline_movement": 0.009
+  },
+  {
+   "date": "2026-12-27",
+   "experiments": [
+    "X_27C"
+   ],
+   "credence": {
+    "C_root": 0.056,
+    "C_new": 0.248,
+    "C_reweight": 0.479,
+    "C_outside": 0.812,
+    "C_better": 0.249,
+    "C_bottleneck": 0.102,
+    "C_nojudge": 0.618,
+    "C_learned_vs_hand": 0.115,
+    "C_data_limit": 0.571
+   },
+   "headline_movement": 0.0
   }
  ],
  "tensions": {
@@ -1410,9 +1538,23 @@
    {
     "claim": "C_sig",
     "for": 0.48,
-    "against": 0.13,
-    "balance": 0.271,
-    "p": 0.668
+    "against": 0.455,
+    "balance": 0.948,
+    "p": 0.512
+   },
+   {
+    "claim": "C_reweight",
+    "for": 2.564,
+    "against": 0.684,
+    "balance": 0.267,
+    "p": 0.479
+   },
+   {
+    "claim": "C_assoc",
+    "for": 0.699,
+    "against": 0.179,
+    "balance": 0.256,
+    "p": 0.628
    },
    {
     "claim": "C_nojudge",
@@ -1420,13 +1562,6 @@
     "against": 0.244,
     "balance": 0.207,
     "p": 0.618
-   },
-   {
-    "claim": "C_reweight",
-    "for": 2.564,
-    "against": 0.388,
-    "balance": 0.151,
-    "p": 0.671
    },
    {
     "claim": "C_atoms",
@@ -1452,6 +1587,17 @@
   ],
   "reversals": [
    {
+    "claim": "C_sig",
+    "earlier": "R_rev2",
+    "earlier_date": "2026-11-01",
+    "earlier_sign": -1,
+    "later": "R_19",
+    "later_date": "2026-11-16",
+    "later_sign": 1,
+    "status": "standing",
+    "weight": 0.26
+   },
+   {
     "claim": "C_nojudge",
     "earlier": "R_F34c",
     "earlier_date": "2026-10-28",
@@ -1463,15 +1609,15 @@
     "weight": 0.244
    },
    {
-    "claim": "C_sig",
-    "earlier": "R_F34a",
-    "earlier_date": "2026-10-28",
+    "claim": "C_reweight",
+    "earlier": "R_F4",
+    "earlier_date": "2026-08-23",
     "earlier_sign": 1,
-    "later": "R_18",
-    "later_date": "2026-11-15",
+    "later": "R_p12x",
+    "later_date": "2026-12-23",
     "later_sign": -1,
     "status": "standing",
-    "weight": 0.13
+    "weight": 0.133
    },
    {
     "claim": "C_outside",
@@ -1494,17 +1640,6 @@
     "later_sign": 1,
     "status": "resolved",
     "weight": 0.078
-   },
-   {
-    "claim": "C_reweight",
-    "earlier": "R_F34b",
-    "earlier_date": "2026-10-28",
-    "earlier_sign": -1,
-    "later": "R_22C",
-    "later_date": "2026-12-03",
-    "later_sign": 1,
-    "status": "resolved",
-    "weight": 0.0
    }
   ]
  }
