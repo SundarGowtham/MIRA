@@ -789,7 +789,7 @@
     "x": "X_27A",
     "label": "27A: Base sampled with thinking on (128 fresh) vs off (1,024) on the 35 ASTRAL compounds",
     "date": "2026-12-28",
-    "status": "planned",
+    "status": "running",
     "scale": 2.37,
     "verdicts": [],
     "class": "tight? (predicted)"
@@ -824,7 +824,7 @@
     "x": "X_27A",
     "label": "27A: Base sampled with thinking on (128 fresh) vs off (1,024) on the 35 ASTRAL compounds",
     "date": "2026-12-28",
-    "status": "planned",
+    "status": "running",
     "scale": 2.37,
     "verdicts": [],
     "class": "first"
@@ -965,9 +965,9 @@
   "loop_examples": {
    "Q2": [
     [
-     "X_22D",
      "R_22D",
-     "Q2"
+     "Q2",
+     "X_22D"
     ]
    ],
    "Q8": [
@@ -979,14 +979,14 @@
    ],
    "Q3": [
     [
-     "X_22B",
      "R_22B",
-     "Q3"
+     "Q3",
+     "X_22B"
     ],
     [
-     "R_F27",
-     "Q3",
-     "X_p15a"
+     "X_p13",
+     "R_F23",
+     "Q3"
     ],
     [
      "X_p17",
@@ -994,9 +994,9 @@
      "Q3"
     ],
     [
-     "X_p13",
-     "R_F23",
-     "Q3"
+     "R_F27",
+     "Q3",
+     "X_p15a"
     ]
    ]
   },

@@ -9,6 +9,11 @@ Jobs:
          gate-only seed bases 2711 (ON) / 2712 (OFF) -> data/novelty/phase27/gate_{on,off}.jsonl
   on     27A ON:  128 fresh per ASTRAL compound, seed base 2701 -> data/novelty/phase27/on_astral.jsonl
   off    27A OFF: 1,024 per ASTRAL compound, seed base 2702  -> data/novelty/phase27/off_astral.jsonl
+  filler 27B FILLER: for the k-th fresh ON sample of each compound, the think block is given as INPUT:
+         ON rendering + "<think>" + F + "</think>\n\n", F = first L tokens of "Let me think. " repeated,
+         L = token count of that ON sample's think content; answer max new tokens = min(2048, 12288 - prompt).
+         ON samples cut off while still thinking (8,192 tokens, no </think>) are skipped and logged.
+         Seed base 2703 -> data/novelty/phase27/filler_astral.jsonl (+ filler_skipped.json)
 
 Imports 22D's Gen / seed_for / read_rows / append_rows (data_curation/phase22_search.py,
 unedited). Seeds: seed_for(base, t_idx, 0, 0) + k, the 22D rule; all seeds of all jobs are
@@ -42,7 +47,11 @@ JOBS = {  # job -> (thinking, n per compound, seed base, targets-key, output fil
     "gate_off": (False, 16, 2712, "gate", "gate_off.jsonl"),
     "on": (True, 128, 2701, "astral", "on_astral.jsonl"),
     "off": (False, 1024, 2702, "astral", "off_astral.jsonl"),
+    "filler": (None, 128, 2703, "astral", "filler_astral.jsonl"),  # 27B; thinking block supplied as input
 }
+CTX_LIMIT = 4096 + 8192  # = Gen's vLLM max_model_len
+FILLER_UNIT = "Let me think. "
+FILLER_MAX_NEW = 2048
 
 
 def targets_for(key: str) -> list[tuple[int, str]]:
@@ -89,6 +98,64 @@ class Gen27(Gen):
         return res
 
 
+def run_filler(gen: Gen27):
+    import json
+    _, n, base, key, fname = JOBS["filler"]
+    path = DATA_DIR / fname
+    on_rows = read_rows(DATA_DIR / JOBS["on"][4])
+    have = {}
+    for r in read_rows(path):
+        have.setdefault(r["target"], set()).add(r["child"])
+    unit_ids = gen.tok(FILLER_UNIT * 4, add_special_tokens=False)["input_ids"]
+    skipped = {}
+    meta = {**gen.meta, "thinking": "filler", "job": "filler", "seed_base": base}
+    tl = targets_for(key)
+    for j, (i, t) in enumerate(tl):
+        on_t = sorted((r for r in on_rows if r["target"] == t), key=lambda r: r["child"])
+        assert len(on_t) == n, (t, len(on_t))
+        prompts, seeds, info = [], [], []
+        skipped[t] = []
+        base_render = gen.render(TASK_PROMPT(t), True)
+        for r in on_t:
+            k, c = r["child"], r["completion"]
+            if "</think>" not in c:
+                assert r["clipped"], (t, k, "no </think> but not clipped")
+                skipped[t].append(k)
+                continue
+            if k in have.get(t, set()):
+                continue
+            content = c.split("<think>", 1)[1].split("</think>", 1)[0] if "<think>" in c else c.split("</think>", 1)[0]
+            L = len(gen.tok(content, add_special_tokens=False)["input_ids"])
+            reps = unit_ids * (L // max(1, len(unit_ids)) + 2)
+            F = gen.tok.decode(reps[:L])
+            inp = base_render + "<think>" + F + "</think>\n\n"
+            ptok = len(gen.tok(inp, add_special_tokens=False)["input_ids"])
+            mx = min(FILLER_MAX_NEW, CTX_LIMIT - ptok)
+            if mx <= 0:
+                skipped[t].append(k)
+                continue
+            prompts.append(inp); seeds.append(seed_for(base, i, 0, 0) + k)
+            info.append({"child": k, "L_on_think": L, "filler_tokens": len(gen.tok(F, add_special_tokens=False)["input_ids"]),
+                         "max_new": mx})
+        if prompts:
+            t0 = time.time()
+            params = [gen.SamplingParams(temperature=SAMPLING["temperature"], top_p=SAMPLING["top_p"],
+                                         max_tokens=d["max_new"], seed=s) for d, s in zip(info, seeds)]
+            outs = gen.llm.generate(prompts, params)
+            wall = time.time() - t0
+            rows = []
+            for d, s, o in zip(info, seeds, outs):
+                kk = len(o.outputs[0].token_ids)
+                rows.append({"target": t, "set": "astral", "arm": "filler", "gen": None, "child": d["child"],
+                             "prompt_kind": "task_filler", "completion": o.outputs[0].text, "n_tokens": kk,
+                             "clipped": kk >= d["max_new"], "seed": s, "prompt_tokens": len(o.prompt_token_ids),
+                             **d, "meta": {**meta, "batch_wall_s": wall, "batch_size": len(prompts)}})
+            append_rows(path, rows)
+            print(f"filler {t}: {len(rows)} in {wall / 60:.1f} min, skipped {len(skipped[t])} ({j + 1}/{len(tl)})",
+                  flush=True)
+    (DATA_DIR / "filler_skipped.json").write_text(json.dumps(skipped, indent=1))
+
+
 def run_job(gen: Gen27, job: str):
     thinking, n, base, key, fname = JOBS[job]
     path = DATA_DIR / fname
@@ -127,13 +194,16 @@ def run_job(gen: Gen27, job: str):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--job", required=True, choices=["gate", "on", "off"])
+    ap.add_argument("--job", required=True, choices=["gate", "on", "off", "filler"])
     a = ap.parse_args()
     seeds = all_seeds()
     print(f"seed check: {len(seeds)} requests across all jobs, all distinct", flush=True)
     gen = Gen27()
-    for job in (["gate_on", "gate_off"] if a.job == "gate" else [a.job]):
-        run_job(gen, job)
+    if a.job == "filler":
+        run_filler(gen)
+    else:
+        for job in (["gate_on", "gate_off"] if a.job == "gate" else [a.job]):
+            run_job(gen, job)
     notify(f"MIRA phase27 generation job {a.job}: COMPLETE")
 
 
