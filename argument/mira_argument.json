@@ -1,3655 +1,3831 @@
 {
- "meta": {
-  "name": "MIRA argument object",
-  "version": "0.1.0",
-  "created": "2026-12-03",
-  "schema": "argument/SCHEMA.md",
-  "note": "Hand-encoded from CLAUDE.md findings 1-35, docs/DECISIONS.md, docs/TIMELINE.md and docs/phases/*. Every result node cites its source. Strengths and severities are judgment calls, editable; the engine reports how much each one matters (gradients) so the judgment calls that move the paper are visible."
- },
- "nodes": [
-  {
-   "id": "Q0",
-   "type": "question",
-   "label": "Can MIRA innovate: new x better?",
-   "nov": 0.0,
-   "lab": 0.0,
-   "date": "2026-11-30"
-  },
-  {
-   "id": "Q1",
-   "type": "question",
-   "label": "Does training add recipes the base cannot write?",
-   "nov": -0.45,
-   "lab": -0.55,
-   "date": "2026-08-15",
-   "short": "Does training add recipes?",
-   "claim": "C_reweight",
-   "tiny": "Training adds recipes?"
-  },
-  {
-   "id": "Q1a",
-   "type": "question",
-   "label": "Does RL expand the boundary or sharpen?",
-   "nov": -0.75,
-   "lab": -0.7,
-   "date": "2026-08-15",
-   "parent": "Q1"
-  },
-  {
-   "id": "Q1b",
-   "type": "question",
-   "label": "Does SFT add support?",
-   "nov": -0.25,
-   "lab": -0.85,
-   "date": "2026-08-23",
-   "parent": "Q1"
-  },
-  {
-   "id": "Q2",
-   "type": "question",
-   "label": "Where can new recipes come from?",
-   "nov": 0.85,
-   "lab": -0.45,
-   "date": "2026-11-24",
-   "short": "Where can new recipes come from?",
-   "claim": "C_outside",
-   "tiny": "Source of new recipes"
-  },
-  {
-   "id": "Q3",
-   "type": "question",
-   "label": "Does any judge agree with the lab?",
-   "nov": 0.1,
-   "lab": 0.9,
-   "date": "2026-09-06",
-   "short": "Does any judge agree with the lab?",
-   "claim": "C_nojudge",
-   "tiny": "Judge vs lab"
-  },
-  {
-   "id": "Q4",
-   "type": "question",
-   "label": "Does the reward carry within-group signal?",
-   "nov": -0.2,
-   "lab": -0.95,
-   "date": "2026-08-10",
-   "short": "Does the reward carry signal?",
-   "claim": "C_cap",
-   "tiny": "Reward signal"
-  },
-  {
-   "id": "Q5",
-   "type": "question",
-   "label": "What does RL actually change (carbonate shift)?",
-   "nov": -0.55,
-   "lab": 0.35,
-   "date": "2026-09-20",
-   "short": "What does RL change?",
-   "claim": "C_wrong",
-   "tiny": "What RL changes"
-  },
-  {
-   "id": "Q6",
-   "type": "question",
-   "label": "Where is the change written in the network?",
-   "nov": -0.9,
-   "lab": -0.9,
-   "date": "2026-08-21",
-   "short": "Where is the change written?",
-   "claim": "C_sig",
-   "tiny": "Where it is written"
-  },
-  {
-   "id": "Q7",
-   "type": "question",
-   "label": "Is the instrument measuring what we think?",
-   "nov": 0.35,
-   "lab": -0.2,
-   "date": "2026-07-20"
-  },
-  {
-   "id": "D_INT",
-   "type": "dataset",
-   "label": "Model samples graded by our checker",
-   "lab_truth": false,
-   "unit": "recipe",
-   "n_units": 10000,
-   "n_chem": 200,
-   "quality": 0.5,
-   "src": "runs/*/generations.jsonl"
-  },
-  {
-   "id": "D_ASTRAL",
-   "type": "dataset",
-   "label": "ASTRAL (35 targets, 70 sets)",
-   "lab_truth": true,
-   "unit": "recipe",
-   "n_units": 70,
-   "n_chem": 35,
-   "quality": 0.55,
-   "src": "Chen et al., Nat. Synth. 2024"
-  },
-  {
-   "id": "D_ARROWS3",
-   "type": "dataset",
-   "label": "ARROWS3 (75 sets, 92% YBCO)",
-   "lab_truth": true,
-   "unit": "recipe",
-   "n_units": 75,
-   "n_chem": 3,
-   "quality": 0.7,
-   "src": "Szymanski et al., Nat. Commun. 2023"
-  },
-  {
-   "id": "D_LEE",
-   "type": "dataset",
-   "label": "Lee text-mined (80,806, no failures)",
-   "lab_truth": true,
-   "unit": "literature-record",
-   "n_units": 80806,
-   "n_chem": 5000,
-   "quality": 0.2,
-   "src": "Lee et al., Sci. Data 2025"
-  },
-  {
-   "id": "D_PG",
-   "type": "dataset",
-   "label": "Precursor Genome (1,035 pairs)",
-   "lab_truth": true,
-   "unit": "pair",
-   "n_units": 1035,
-   "n_chem": 39,
-   "quality": 0.7,
-   "src": "arXiv 2607.09903; github.com/lauren-walters/precursor-genome@78cb026 (ledger sha256 f8b8aabb...); results/phase24/stage0_inventory.json",
-   "status": "used",
-   "license": "CC BY 4.0",
-   "note": "quality 0.85->0.7: each pair run once (no replicates, no stated phase-fraction noise), one Tammann temperature per pair, so only 86 decisive product-matched comparisons at matched T"
-  },
-  {
-   "id": "D_ALAB",
-   "type": "dataset",
-   "label": "A-Lab corrected (353 recipes, 57 targets)",
-   "lab_truth": true,
-   "unit": "recipe",
-   "n_units": 353,
-   "n_chem": 57,
-   "quality": 0.45,
-   "src": "Szymanski et al. 2023; correction Nature 2026",
-   "status": "unopened"
-  },
-  {
-   "id": "D_NEW",
-   "type": "dataset",
-   "label": "New robot runs (3 targets x 30 sets)",
-   "lab_truth": true,
-   "unit": "recipe",
-   "n_units": 90,
-   "n_chem": 3,
-   "quality": 0.9,
-   "src": "hypothetical; needs a collaborator",
-   "status": "hypothetical"
-  },
-  {
-   "id": "M_checker",
-   "type": "method",
-   "label": "Checker (validator, 10/5 channels)"
-  },
-  {
-   "id": "M_ranker",
-   "type": "method",
-   "label": "Ranker (ASTRAL principles)"
-  },
-  {
-   "id": "M_comparator",
-   "type": "method",
-   "label": "Learned pairwise comparator"
-  },
-  {
-   "id": "M_learned",
-   "type": "method",
-   "label": "Learned judges V1-V3 (22B)"
-  },
-  {
-   "id": "M_pairjudge",
-   "type": "method",
-   "label": "Pair-level judges (planned)"
-  },
-  {
-   "id": "M_GDPO",
-   "type": "method",
-   "label": "RL: GDPO, beta=0, 300 steps"
-  },
-  {
-   "id": "M_SFT",
-   "type": "method",
-   "label": "SFT (corpus, RS-SFT, E3)"
-  },
-  {
-   "id": "M_search",
-   "type": "method",
-   "label": "Base as search operator"
-  },
-  {
-   "id": "M_bonus",
-   "type": "method",
-   "label": "RL with novelty bonus"
-  },
-  {
-   "id": "X_capacity",
-   "type": "experiment",
-   "label": "Reward geometry D1-D5",
-   "date": "2026-08-10",
-   "phase": "7",
-   "status": "done",
-   "family": "measure"
-  },
-  {
-   "id": "X_closed",
-   "type": "experiment",
-   "label": "Closed-book probe",
-   "date": "2026-08-14",
-   "phase": "8",
-   "status": "done",
-   "family": "measure"
-  },
-  {
-   "id": "X_tsweep",
-   "type": "experiment",
-   "label": "Temperature sweep",
-   "date": "2026-08-15",
-   "phase": "8",
-   "status": "done",
-   "family": "measure"
-  },
-  {
-   "id": "X_passk",
-   "type": "experiment",
-   "label": "pass@k n=200",
-   "date": "2026-08-23",
-   "phase": "10",
-   "status": "done",
-   "family": "measure"
-  },
-  {
-   "id": "X_strat",
-   "type": "experiment",
-   "label": "pass@1 by stratum",
-   "date": "2026-08-23",
-   "phase": "10",
-   "status": "done",
-   "family": "measure"
-  },
-  {
-   "id": "X_hard",
-   "type": "experiment",
-   "label": "Hardening probe",
-   "date": "2026-08-25",
-   "phase": "10",
-   "status": "done",
-   "family": "reward-design"
-  },
-  {
-   "id": "X_lowT",
-   "type": "experiment",
-   "label": "Low-temperature objective probe",
-   "date": "2026-08-27",
-   "phase": "10",
-   "status": "done",
-   "family": "reward-design"
-  },
-  {
-   "id": "X_astral3",
-   "type": "experiment",
-   "label": "3-model ASTRAL n=32",
-   "date": "2026-09-03",
-   "phase": "11",
-   "status": "done",
-   "family": "measure"
-  },
-  {
-   "id": "X_rssft",
-   "type": "experiment",
-   "label": "Phase 11 RS-SFT from base",
-   "date": "2026-09-06",
-   "phase": "11",
-   "status": "done",
-   "family": "train-sft"
-  },
-  {
-   "id": "X_rgate",
-   "type": "experiment",
-   "label": "Ranker v2 ASTRAL gate",
-   "date": "2026-09-06",
-   "phase": "11",
-   "status": "done",
-   "family": "judge-eval"
-  },
-  {
-   "id": "X_p12",
-   "type": "experiment",
-   "label": "Phase 12 GDPO from RS-SFT",
-   "date": "2026-09-19",
-   "phase": "12",
-   "status": "done",
-   "family": "train-rl"
-  },
-  {
-   "id": "X_p13",
-   "type": "experiment",
-   "label": "Phase 13 learned comparator",
-   "date": "2026-09-19",
-   "phase": "13",
-   "status": "done",
-   "family": "judge-eval"
-  },
-  {
-   "id": "X_p15a",
-   "type": "experiment",
-   "label": "Phase 15 ARROWS3 judge gates",
-   "date": "2026-09-24",
-   "phase": "15",
-   "status": "done",
-   "family": "judge-eval"
-  },
-  {
-   "id": "X_p15d",
-   "type": "experiment",
-   "label": "Phase 15 distributional + Lee",
-   "date": "2026-09-24",
-   "phase": "15",
-   "status": "done",
-   "family": "measure"
-  },
-  {
-   "id": "X_p15t",
-   "type": "experiment",
-   "label": "Phase 15 teacher-forcing dose",
-   "date": "2026-09-24",
-   "phase": "15",
-   "status": "done",
-   "family": "measure"
-  },
-  {
-   "id": "X_p15pg",
-   "type": "experiment",
-   "label": "Phase 15 Task 6: Precursor Genome check",
-   "date": "2026-09-24",
-   "phase": "15",
-   "status": "cancelled",
-   "family": "judge-eval",
-   "note": "cancelled before any data was downloaded; no reason recorded (PHASE15_SUMMARY.md); picked up 2026-12-07 as Phase 24 (X_A), the only untouched lab-truth dataset that can test C_nojudge (R_F27 vs R_F34c) on new chemistry, and the world-model paper's first dataset"
-  },
-  {
-   "id": "X_E1",
-   "type": "experiment",
-   "label": "Phase 16 E1 (ranker as reward)",
-   "date": "2026-10-14",
-   "phase": "16",
-   "status": "done",
-   "family": "train-rl"
-  },
-  {
-   "id": "X_E3",
-   "type": "experiment",
-   "label": "Phase 16 E3/E3c self-distillation",
-   "date": "2026-10-15",
-   "phase": "16",
-   "status": "done",
-   "family": "train-sft"
-  },
-  {
-   "id": "X_rcap",
-   "type": "experiment",
-   "label": "Ranker capacity",
-   "date": "2026-10-15",
-   "phase": "16",
-   "status": "done",
-   "family": "measure"
-  },
-  {
-   "id": "X_ckpt",
-   "type": "experiment",
-   "label": "New recipes by checkpoint",
-   "date": "2026-10-15",
-   "phase": "16",
-   "status": "done",
-   "family": "measure"
-  },
-  {
-   "id": "X_p17",
-   "type": "experiment",
-   "label": "Phase 17 reward audit + signatures",
-   "date": "2026-10-28",
-   "phase": "17",
-   "status": "done",
-   "family": "measure"
-  },
-  {
-   "id": "X_p18",
-   "type": "experiment",
-   "label": "Phase 18 transport, judge locus, low rank",
-   "date": "2026-11-15",
-   "phase": "18",
-   "status": "done",
-   "family": "measure"
-  },
-  {
-   "id": "X_p19",
-   "type": "experiment",
-   "label": "Phase 19 where written, coupling",
-   "date": "2026-11-16",
-   "phase": "19",
-   "status": "done",
-   "family": "measure"
-  },
-  {
-   "id": "X_p20",
-   "type": "experiment",
-   "label": "Phase 20 full-sequence retrain",
-   "date": "2026-11-24",
-   "phase": "20",
-   "status": "done",
-   "family": "train-sft"
-  },
-  {
-   "id": "X_22A",
-   "type": "experiment",
-   "label": "22A Base as search operator",
-   "date": "2026-11-27",
-   "phase": "22",
-   "status": "done",
-   "family": "generate"
-  },
-  {
-   "id": "X_22D",
-   "type": "experiment",
-   "label": "22D Base at n=1,024",
-   "date": "2026-11-28",
-   "phase": "22",
-   "status": "done",
-   "family": "generate"
-  },
-  {
-   "id": "X_22B",
-   "type": "experiment",
-   "label": "22B learned and program judges",
-   "date": "2026-11-28",
-   "phase": "22",
-   "status": "done",
-   "family": "judge-eval"
-  },
-  {
-   "id": "X_22C",
-   "type": "experiment",
-   "label": "22C-1 RL with novelty bonus",
-   "date": "2026-12-03",
-   "phase": "22",
-   "status": "done",
-   "family": "train-rl",
-   "note": "Report 3 due 2026-12-03/04; the lab-anchored read is whether it writes ASTRAL's 18 sets Base never wrote at n=1,024"
-  },
-  {
-   "id": "X_redo",
-   "type": "experiment",
-   "label": "Candidate: redo 22B on same data",
-   "date": "2026-12-05",
-   "status": "cancelled",
-   "family": "judge-eval",
-   "hypothetical": {
-    "strength": 0.5,
-    "claims": {
-     "C_nojudge": -1,
-     "C_data_limit": -1
-    }
-   },
-   "note": "cancelled 2026-12-07 at the MIRA freeze after Phase 24; both re-test ASTRAL/22B data already flagged as confounded (B_conf), and Phase 24 tested the judges on new lab data instead"
-  },
-  {
-   "id": "X_tie10",
-   "type": "experiment",
-   "label": "Candidate: re-score 22B with 10 wt% tie band",
-   "date": "2026-12-05",
-   "status": "cancelled",
-   "family": "judge-eval",
-   "hypothetical": {
-    "strength": 0.4,
-    "claims": {
-     "C_nojudge": -1
-    }
-   },
-   "note": "cancelled 2026-12-07 at the MIRA freeze after Phase 24; both re-test ASTRAL/22B data already flagged as confounded (B_conf), and Phase 24 tested the judges on new lab data instead"
-  },
-  {
-   "id": "X_A",
-   "type": "experiment",
-   "label": "Path A: pair judges on Precursor Genome",
-   "date": "2026-12-07",
-   "status": "done",
-   "family": "judge-eval",
-   "hypothetical": {
-    "strength": 0.6,
-    "claims": {
-     "C_nojudge": -1,
-     "C_data_limit": -1,
-     "C_learned_vs_hand": -1
-    }
-   },
-   "phase": "24",
-   "note": "Re-proposal of X_p15pg is not a repeat: that task was cancelled 2026-09-24 before any data was downloaded; no Precursor Genome file was opened until 2026-12-07. Gate G24 FAILED on its count criterion under the spec's matched-T outcome (86 decisive < 150; 61 products, 77 carbonate-tied); user instructed 2026-12-07 to proceed without waiting. Primary arm = matched T (underpowered, power rule in prereg); secondary = Tammann-normalized (345 decisive, hotter recipe wins 86% of T-differing items, temperature-confounded).",
-   "src": "docs/phases/PHASE24_RESULTS.md; results/phase24/stage1_scores.json; results/phase24/stage1_items.jsonl; results/phase24/transitions.jsonl; results/phase24/README.md (Stage 2 [E] world-model export); research/phase24/stage2_export.py"
-  },
-  {
-   "id": "X_B",
-   "type": "experiment",
-   "label": "Path B: pooled ~95 targets",
-   "date": "2026-12-20",
-   "status": "cancelled",
-   "family": "judge-eval",
-   "hypothetical": {
-    "strength": 0.6,
-    "claims": {
-     "C_nojudge": -1,
-     "C_data_limit": -1,
-     "C_learned_vs_hand": -1
-    }
-   },
-   "note": "cancelled 2026-12-07 at the MIRA freeze after Phase 24; pools ASTRAL (confound B_conf) and is in the same family as X_redo/X_tie10"
-  },
-  {
-   "id": "X_C",
-   "type": "experiment",
-   "label": "Path C: new robot runs",
-   "date": "2027-02-01",
-   "status": "planned",
-   "family": "judge-eval",
-   "hypothetical": {
-    "strength": 0.7,
-    "claims": {
-     "C_nojudge": -1,
-     "C_data_limit": -1,
-     "C_learned_vs_hand": -1
-    }
-   }
-  },
-  {
-   "id": "R_F1",
-   "type": "result",
-   "label": "Reward capacity 14%",
-   "verdict": "finding",
-   "src": "CLAUDE.md finding 1",
-   "date": "2026-08-10",
-   "q": "Q4"
-  },
-  {
-   "id": "R_F2",
-   "type": "result",
-   "label": "~2 sets per group; temperature no lever",
-   "verdict": "finding",
-   "src": "finding 2",
-   "date": "2026-08-15",
-   "q": "Q1"
-  },
-  {
-   "id": "R_F3",
-   "type": "result",
-   "label": "Closed-book = open-book",
-   "verdict": "finding",
-   "src": "finding 3",
-   "date": "2026-08-14",
-   "q": "Q7"
-  },
-  {
-   "id": "R_F4",
-   "type": "result",
-   "label": "pass@k: +1.0 pt, bar 5 (sharpening)",
-   "verdict": "fail",
-   "src": "finding 4; DECISIONS row 1",
-   "date": "2026-08-23",
-   "q": "Q1a"
-  },
-  {
-   "id": "R_F9",
-   "type": "result",
-   "label": "Hardening: capacity 17.7%, bar 40%",
-   "verdict": "fail",
-   "src": "finding 9; DECISIONS row 2",
-   "date": "2026-08-25",
-   "q": "Q4"
-  },
-  {
-   "id": "R_F10",
-   "type": "result",
-   "label": "SFT redistributes capability by stratum",
-   "verdict": "finding",
-   "src": "finding 10",
-   "date": "2026-08-23",
-   "q": "Q1b"
-  },
-  {
-   "id": "R_F15",
-   "type": "result",
-   "label": "Low-T objective: 23.8%, just under bar",
-   "verdict": "fail",
-   "src": "finding 15; DECISIONS row 3",
-   "date": "2026-08-27",
-   "q": "Q4"
-  },
-  {
-   "id": "R_F16",
-   "type": "result",
-   "label": "Corpus SFT destroys a base capability",
-   "verdict": "finding",
-   "src": "finding 16",
-   "date": "2026-09-03",
-   "q": "Q1b"
-  },
-  {
-   "id": "R_F18",
-   "type": "result",
-   "label": "RS-SFT retains base hits (10/35)",
-   "verdict": "pass",
-   "src": "finding 18; DECISIONS row 8",
-   "date": "2026-09-06",
-   "q": "Q1b"
-  },
-  {
-   "id": "R_F19",
-   "type": "result",
-   "label": "Ranker v2 gate: 21/35, bar 24",
-   "verdict": "fail",
-   "src": "finding 19; DECISIONS row 6",
-   "date": "2026-09-06",
-   "q": "Q3"
-  },
-  {
-   "id": "R_F22",
-   "type": "result",
-   "label": "Phase 12: hits 10 -> 14/35",
-   "verdict": "pass",
-   "src": "finding 22",
-   "date": "2026-09-19",
-   "q": "Q1a"
-  },
-  {
-   "id": "R_F23",
-   "type": "result",
-   "label": "Comparator: zero power on ASTRAL pairs",
-   "verdict": "untestable",
-   "src": "finding 23",
-   "date": "2026-09-19",
-   "q": "Q3"
-  },
-  {
-   "id": "R_F24",
-   "type": "result",
-   "label": "Carbonate shift real, wrong construct",
-   "verdict": "finding",
-   "src": "finding 24",
-   "date": "2026-09-24",
-   "q": "Q5"
-  },
-  {
-   "id": "R_F25",
-   "type": "result",
-   "label": "Ammonium avoidance is a solver bug",
-   "verdict": "finding",
-   "src": "finding 25",
-   "date": "2026-09-24",
-   "q": "Q5"
-  },
-  {
-   "id": "R_F26",
-   "type": "result",
-   "label": "GDPO redistributes inside RS-SFT support",
-   "verdict": "finding",
-   "src": "finding 26",
-   "date": "2026-09-24",
-   "q": "Q1a"
-  },
-  {
-   "id": "R_F27",
-   "type": "result",
-   "label": "ARROWS3: no judge beats 'avoid carbonates'",
-   "verdict": "fail",
-   "src": "finding 27",
-   "date": "2026-09-24",
-   "q": "Q3"
-  },
-  {
-   "id": "R_F28",
-   "type": "result",
-   "label": "Policy shift is class-based, yield-blind",
-   "verdict": "finding",
-   "src": "finding 28",
-   "date": "2026-09-24",
-   "q": "Q5"
-  },
-  {
-   "id": "R_F30",
-   "type": "result",
-   "label": "E1: richer reward still only reweights",
-   "verdict": "finding",
-   "src": "finding 30",
-   "date": "2026-10-14",
-   "q": "Q1a"
-  },
-  {
-   "id": "R_F31",
-   "type": "result",
-   "label": "E3: self-distillation adds recipes (old)",
-   "verdict": "pass",
-   "src": "finding 31",
-   "date": "2026-10-15",
-   "q": "Q1b"
-  },
-  {
-   "id": "R_F32",
-   "type": "result",
-   "label": "Ranker capacity 46.3%",
-   "verdict": "finding",
-   "src": "finding 32",
-   "date": "2026-10-15",
-   "q": "Q4"
-  },
-  {
-   "id": "R_F33",
-   "type": "result",
-   "label": "New-recipe rate flat over checkpoints",
-   "verdict": "finding",
-   "src": "finding 33",
-   "date": "2026-10-15",
-   "q": "Q1a"
-  },
-  {
-   "id": "R_F34a",
-   "type": "result",
-   "label": "SFT and RL leave different signatures",
-   "verdict": "pass",
-   "src": "finding 34",
-   "date": "2026-10-28",
-   "q": "Q6"
-  },
-  {
-   "id": "R_F34b",
-   "type": "result",
-   "label": "'RL reaches unreachable recipes' (withdrawn)",
-   "verdict": "withdrawn",
-   "src": "finding 34",
-   "date": "2026-10-28",
-   "q": "Q1a"
-  },
-  {
-   "id": "R_F34c",
-   "type": "result",
-   "label": "Tie stratum: only 5-ch checker beats chance (0.584)",
-   "verdict": "mixed",
-   "src": "finding 34",
-   "date": "2026-10-28",
-   "q": "Q3"
-  },
-  {
-   "id": "R_18",
-   "type": "result",
-   "label": "Phase 18: 18A-1, 18B-1, 18C-1 fail",
-   "verdict": "fail",
-   "src": "PHASE18_RESULTS.md",
-   "date": "2026-11-15",
-   "q": "Q6"
-  },
-  {
-   "id": "R_19",
-   "type": "result",
-   "label": "Phase 19: RL written later (19E-1 holds)",
-   "verdict": "mixed",
-   "src": "PHASE19_RESULTS.md",
-   "date": "2026-11-16",
-   "q": "Q6"
-  },
-  {
-   "id": "R_20a",
-   "type": "result",
-   "label": "Phase 20: full SFT adds no support (P-20-1 fails)",
-   "verdict": "fail",
-   "src": "PHASE20_RESULTS.md",
-   "date": "2026-11-24",
-   "q": "Q1b"
-  },
-  {
-   "id": "R_20h",
-   "type": "result",
-   "label": "Phase 20 headline: support from outside",
-   "verdict": "finding",
-   "src": "claude/PHASE20_STATUS.md",
-   "date": "2026-11-24",
-   "q": "Q1"
-  },
-  {
-   "id": "R_22A",
-   "type": "result",
-   "label": "Search adds +7.2 pts new recipes, hits flat",
-   "verdict": "pass",
-   "src": "PHASE22_RESULTS.md P-22A-1/2",
-   "date": "2026-11-27",
-   "q": "Q2"
-  },
-  {
-   "id": "R_22D",
-   "type": "result",
-   "label": "Base n=1,024: 17/35 sets (bar 18)",
-   "verdict": "fail",
-   "src": "PHASE22_RESULTS.md P-22D-1",
-   "date": "2026-11-28",
-   "q": "Q2"
-  },
-  {
-   "id": "R_22B",
-   "type": "result",
-   "label": "22B: every judge at chance (0.49-0.52)",
-   "verdict": "fail",
-   "src": "PHASE22_RESULTS.md",
-   "date": "2026-11-28",
-   "q": "Q3"
-  },
-  {
-   "id": "C_root",
-   "type": "claim",
-   "label": "Innovation = new x better; MIRA measures both halves",
-   "role": "thesis",
-   "nov": 0.0,
-   "lab": 0.0,
-   "tag": "Thesis: new × better"
-  },
-  {
-   "id": "C_new",
-   "type": "claim",
-   "label": "NEW: the model only reweights; new recipes come from outside",
-   "role": "headline",
-   "nov": 0.2,
-   "lab": -0.6,
-   "tag": "NEW"
-  },
-  {
-   "id": "C_reweight",
-   "type": "claim",
-   "label": "RL reweights inside base support; adds no recipes",
-   "role": "headline",
-   "nov": -0.6,
-   "lab": -0.7,
-   "tag": "RL only reweights"
-  },
-  {
-   "id": "C_sft_noadd",
-   "type": "claim",
-   "label": "SFT on own samples adds no support",
-   "role": "supporting",
-   "nov": -0.3,
-   "lab": -0.8,
-   "tag": "SFT adds no support"
-  },
-  {
-   "id": "C_outside",
-   "type": "claim",
-   "label": "New support must come from outside the model",
-   "role": "headline",
-   "nov": 0.8,
-   "lab": -0.5,
-   "tag": "Support comes from outside"
-  },
-  {
-   "id": "C_better",
-   "type": "claim",
-   "label": "BETTER: no available judge agrees with the lab",
-   "role": "headline",
-   "nov": 0.1,
-   "lab": 0.7,
-   "tag": "BETTER"
-  },
-  {
-   "id": "C_nojudge",
-   "type": "claim",
-   "label": "No judge beats a carbonate heuristic on lab data",
-   "role": "supporting",
-   "nov": 0.1,
-   "lab": 0.9,
-   "tag": "No judge beats the heuristic"
-  },
-  {
-   "id": "C_wrong",
-   "type": "claim",
-   "label": "RL optimizes a correct but wrong construct",
-   "role": "supporting",
-   "nov": -0.5,
-   "lab": 0.4,
-   "tag": "Right physics, wrong target"
-  },
-  {
-   "id": "C_data_limit",
-   "type": "claim",
-   "label": "Public lab data is too small to judge a judge",
-   "role": "supporting",
-   "nov": 0.3,
-   "lab": 0.95,
-   "tag": "Too little lab data"
-  },
-  {
-   "id": "C_bottleneck",
-   "type": "claim",
-   "label": "The judge, not generation, is the bottleneck",
-   "role": "headline",
-   "nov": 0.3,
-   "lab": 0.3,
-   "first_stated": "2026-08-25",
-   "first_src": "CLAUDE.md Central diagnosis (after finding 9)",
-   "restated": [
-    {
-     "date": "2026-11-30",
-     "by": "Claude, innovation reframe"
-    }
-   ],
-   "tag": "Judge is the bottleneck"
-  },
-  {
-   "id": "C_cap",
-   "type": "claim",
-   "label": "Reward capacity was not the limit on new recipes",
-   "role": "supporting",
-   "nov": -0.3,
-   "lab": -0.95,
-   "tag": "Capacity was not the limit"
-  },
-  {
-   "id": "C_sig",
-   "type": "claim",
-   "label": "SFT and RL write different update signatures",
-   "role": "supporting",
-   "nov": -0.9,
-   "lab": -0.95,
-   "tag": "SFT vs RL signatures"
-  },
-  {
-   "id": "C_sft_trade",
-   "type": "claim",
-   "label": "Corpus SFT trades away base capabilities",
-   "role": "supporting",
-   "nov": -0.2,
-   "lab": -0.6,
-   "tag": "Corpus SFT trades capability"
-  },
-  {
-   "id": "C_learned_vs_hand",
-   "type": "claim",
-   "label": "Learned judges do not beat hand-built ones",
-   "role": "candidate",
-   "nov": 0.4,
-   "lab": 0.85,
-   "tag": "Learned ≤ hand-built judges"
-  },
-  {
-   "id": "A_scale",
-   "type": "assumption",
-   "label": "300 steps, QLoRA, 8B is representative",
-   "risk": 0.2,
-   "removable": "costly"
-  },
-  {
-   "id": "A_ref",
-   "type": "assumption",
-   "label": "Absent from a 200-sample reference = cannot write",
-   "risk": 0.15,
-   "removable": "yes"
-  },
-  {
-   "id": "A_whole",
-   "type": "assumption",
-   "label": "Judges must be scored on whole recipes",
-   "risk": 0.25,
-   "removable": "yes"
-  },
-  {
-   "id": "A_public",
-   "type": "assumption",
-   "label": "Public lab data only",
-   "risk": 0.2,
-   "removable": "partly"
-  },
-  {
-   "id": "A_sameT",
-   "type": "assumption",
-   "label": "Compare routes at the same temperature",
-   "risk": 0.05,
-   "removable": "no (correct)"
-  },
-  {
-   "id": "A_scalar",
-   "type": "assumption",
-   "label": "'Better' is a single scalar",
-   "risk": 0.1,
-   "removable": "open (Hodge)"
-  },
-  {
-   "id": "B_trunc1",
-   "type": "bug",
-   "label": "v3 SFT trained on 100%-truncated sequences",
-   "date": "2026-07-21",
-   "class": "truncation"
-  },
-  {
-   "id": "B_thermo",
-   "type": "bug",
-   "label": "Thermo reward never wired to training",
-   "date": "2026-07-21",
-   "class": "wiring"
-  },
-  {
-   "id": "B_sentinel",
-   "type": "bug",
-   "label": "Sentinel 0.5 paid as reward",
-   "date": "2026-07-23",
-   "class": "reward-leak"
-  },
-  {
-   "id": "B_kl",
-   "type": "bug",
-   "label": "KL estimator blowup",
-   "date": "2026-09-10",
-   "class": "estimator"
-  },
-  {
-   "id": "B_c7",
-   "type": "bug",
-   "label": "Comparator C7 scale: 99.99% of margins",
-   "date": "2026-09-19",
-   "class": "estimator"
-  },
-  {
-   "id": "B_conf",
-   "type": "bug",
-   "label": "ASTRAL label = precursor class (confound)",
-   "date": "2026-09-19",
-   "class": "data-confound",
-   "taints_dataset": {
-    "D_ASTRAL": [
-     "Q3"
+    "meta": {
+      "name": "MIRA argument object",
+      "version": "0.1.0",
+      "created": "2026-12-03",
+      "schema": "argument/SCHEMA.md",
+      "note": "Hand-encoded from CLAUDE.md findings 1-35, docs/DECISIONS.md, docs/TIMELINE.md and docs/phases/*. Every result node cites its source. Strengths and severities are judgment calls, editable; the engine reports how much each one matters (gradients) so the judgment calls that move the paper are visible."
+    },
+    "nodes": [
+      {
+        "id": "Q0",
+        "type": "question",
+        "label": "Can MIRA innovate: new x better?",
+        "nov": 0,
+        "lab": 0,
+        "date": "2026-11-30"
+      },
+      {
+        "id": "Q1",
+        "type": "question",
+        "label": "Does training add recipes the base cannot write?",
+        "nov": -0.45,
+        "lab": -0.55,
+        "date": "2026-08-15",
+        "short": "Does training add recipes?",
+        "claim": "C_reweight",
+        "tiny": "Training adds recipes?"
+      },
+      {
+        "id": "Q1a",
+        "type": "question",
+        "label": "Does RL expand the boundary or sharpen?",
+        "nov": -0.75,
+        "lab": -0.7,
+        "date": "2026-08-15",
+        "parent": "Q1"
+      },
+      {
+        "id": "Q1b",
+        "type": "question",
+        "label": "Does SFT add support?",
+        "nov": -0.25,
+        "lab": -0.85,
+        "date": "2026-08-23",
+        "parent": "Q1"
+      },
+      {
+        "id": "Q2",
+        "type": "question",
+        "label": "Where can new recipes come from?",
+        "nov": 0.85,
+        "lab": -0.45,
+        "date": "2026-11-24",
+        "short": "Where can new recipes come from?",
+        "claim": "C_outside",
+        "tiny": "Source of new recipes"
+      },
+      {
+        "id": "Q3",
+        "type": "question",
+        "label": "Does any judge agree with the lab?",
+        "nov": 0.1,
+        "lab": 0.9,
+        "date": "2026-09-06",
+        "short": "Does any judge agree with the lab?",
+        "claim": "C_nojudge",
+        "tiny": "Judge vs lab"
+      },
+      {
+        "id": "Q4",
+        "type": "question",
+        "label": "Does the reward carry within-group signal?",
+        "nov": -0.2,
+        "lab": -0.95,
+        "date": "2026-08-10",
+        "short": "Does the reward carry signal?",
+        "claim": "C_cap",
+        "tiny": "Reward signal"
+      },
+      {
+        "id": "Q5",
+        "type": "question",
+        "label": "What does RL actually change (carbonate shift)?",
+        "nov": -0.55,
+        "lab": 0.35,
+        "date": "2026-09-20",
+        "short": "What does RL change?",
+        "claim": "C_wrong",
+        "tiny": "What RL changes"
+      },
+      {
+        "id": "Q6",
+        "type": "question",
+        "label": "Where is the change written in the network?",
+        "nov": -0.9,
+        "lab": -0.9,
+        "date": "2026-08-21",
+        "short": "Where is the change written?",
+        "claim": "C_sig",
+        "tiny": "Where it is written"
+      },
+      {
+        "id": "Q7",
+        "type": "question",
+        "label": "Is the instrument measuring what we think?",
+        "nov": 0.35,
+        "lab": -0.2,
+        "date": "2026-07-20"
+      },
+      {
+        "id": "D_INT",
+        "type": "dataset",
+        "label": "Model samples graded by our checker",
+        "lab_truth": false,
+        "unit": "recipe",
+        "n_units": 10000,
+        "n_chem": 200,
+        "quality": 0.5,
+        "src": "runs/*/generations.jsonl"
+      },
+      {
+        "id": "D_ASTRAL",
+        "type": "dataset",
+        "label": "ASTRAL (35 targets, 70 sets)",
+        "lab_truth": true,
+        "unit": "recipe",
+        "n_units": 70,
+        "n_chem": 35,
+        "quality": 0.55,
+        "src": "Chen et al., Nat. Synth. 2024"
+      },
+      {
+        "id": "D_ARROWS3",
+        "type": "dataset",
+        "label": "ARROWS3 (75 sets, 92% YBCO)",
+        "lab_truth": true,
+        "unit": "recipe",
+        "n_units": 75,
+        "n_chem": 3,
+        "quality": 0.7,
+        "src": "Szymanski et al., Nat. Commun. 2023"
+      },
+      {
+        "id": "D_LEE",
+        "type": "dataset",
+        "label": "Lee text-mined (80,806, no failures)",
+        "lab_truth": true,
+        "unit": "literature-record",
+        "n_units": 80806,
+        "n_chem": 5000,
+        "quality": 0.2,
+        "src": "Lee et al., Sci. Data 2025"
+      },
+      {
+        "id": "D_PG",
+        "type": "dataset",
+        "label": "Precursor Genome (1,035 pairs)",
+        "lab_truth": true,
+        "unit": "pair",
+        "n_units": 1035,
+        "n_chem": 39,
+        "quality": 0.7,
+        "src": "arXiv 2607.09903; github.com/lauren-walters/precursor-genome@78cb026 (ledger sha256 f8b8aabb...); results/phase24/stage0_inventory.json",
+        "status": "used",
+        "license": "CC BY 4.0",
+        "note": "quality 0.85->0.7: each pair run once (no replicates, no stated phase-fraction noise), one Tammann temperature per pair, so only 86 decisive product-matched comparisons at matched T"
+      },
+      {
+        "id": "D_ALAB",
+        "type": "dataset",
+        "label": "A-Lab corrected (353 recipes, 57 targets)",
+        "lab_truth": true,
+        "unit": "recipe",
+        "n_units": 353,
+        "n_chem": 57,
+        "quality": 0.45,
+        "src": "Szymanski et al. 2023; correction Nature 2026",
+        "status": "unopened"
+      },
+      {
+        "id": "D_NEW",
+        "type": "dataset",
+        "label": "New robot runs (3 targets x 30 sets)",
+        "lab_truth": true,
+        "unit": "recipe",
+        "n_units": 90,
+        "n_chem": 3,
+        "quality": 0.9,
+        "src": "hypothetical; needs a collaborator",
+        "status": "hypothetical"
+      },
+      {
+        "id": "M_checker",
+        "type": "method",
+        "label": "Checker (validator, 10/5 channels)"
+      },
+      {
+        "id": "M_ranker",
+        "type": "method",
+        "label": "Ranker (ASTRAL principles)"
+      },
+      {
+        "id": "M_comparator",
+        "type": "method",
+        "label": "Learned pairwise comparator"
+      },
+      {
+        "id": "M_learned",
+        "type": "method",
+        "label": "Learned judges V1-V3 (22B)"
+      },
+      {
+        "id": "M_pairjudge",
+        "type": "method",
+        "label": "Pair-level judges (planned)"
+      },
+      {
+        "id": "M_GDPO",
+        "type": "method",
+        "label": "RL: GDPO, beta=0, 300 steps"
+      },
+      {
+        "id": "M_SFT",
+        "type": "method",
+        "label": "SFT (corpus, RS-SFT, E3)"
+      },
+      {
+        "id": "M_search",
+        "type": "method",
+        "label": "Base as search operator"
+      },
+      {
+        "id": "M_bonus",
+        "type": "method",
+        "label": "RL with novelty bonus"
+      },
+      {
+        "id": "X_capacity",
+        "type": "experiment",
+        "label": "Reward geometry D1-D5",
+        "date": "2026-08-10",
+        "phase": "7",
+        "status": "done",
+        "family": "measure"
+      },
+      {
+        "id": "X_closed",
+        "type": "experiment",
+        "label": "Closed-book probe",
+        "date": "2026-08-14",
+        "phase": "8",
+        "status": "done",
+        "family": "measure"
+      },
+      {
+        "id": "X_tsweep",
+        "type": "experiment",
+        "label": "Temperature sweep",
+        "date": "2026-08-15",
+        "phase": "8",
+        "status": "done",
+        "family": "measure"
+      },
+      {
+        "id": "X_passk",
+        "type": "experiment",
+        "label": "pass@k n=200",
+        "date": "2026-08-23",
+        "phase": "10",
+        "status": "done",
+        "family": "measure"
+      },
+      {
+        "id": "X_strat",
+        "type": "experiment",
+        "label": "pass@1 by stratum",
+        "date": "2026-08-23",
+        "phase": "10",
+        "status": "done",
+        "family": "measure"
+      },
+      {
+        "id": "X_hard",
+        "type": "experiment",
+        "label": "Hardening probe",
+        "date": "2026-08-25",
+        "phase": "10",
+        "status": "done",
+        "family": "reward-design"
+      },
+      {
+        "id": "X_lowT",
+        "type": "experiment",
+        "label": "Low-temperature objective probe",
+        "date": "2026-08-27",
+        "phase": "10",
+        "status": "done",
+        "family": "reward-design"
+      },
+      {
+        "id": "X_astral3",
+        "type": "experiment",
+        "label": "3-model ASTRAL n=32",
+        "date": "2026-09-03",
+        "phase": "11",
+        "status": "done",
+        "family": "measure"
+      },
+      {
+        "id": "X_rssft",
+        "type": "experiment",
+        "label": "Phase 11 RS-SFT from base",
+        "date": "2026-09-06",
+        "phase": "11",
+        "status": "done",
+        "family": "train-sft"
+      },
+      {
+        "id": "X_rgate",
+        "type": "experiment",
+        "label": "Ranker v2 ASTRAL gate",
+        "date": "2026-09-06",
+        "phase": "11",
+        "status": "done",
+        "family": "judge-eval"
+      },
+      {
+        "id": "X_p12",
+        "type": "experiment",
+        "label": "Phase 12 GDPO from RS-SFT",
+        "date": "2026-09-19",
+        "phase": "12",
+        "status": "done",
+        "family": "train-rl"
+      },
+      {
+        "id": "X_p13",
+        "type": "experiment",
+        "label": "Phase 13 learned comparator",
+        "date": "2026-09-19",
+        "phase": "13",
+        "status": "done",
+        "family": "judge-eval"
+      },
+      {
+        "id": "X_p15a",
+        "type": "experiment",
+        "label": "Phase 15 ARROWS3 judge gates",
+        "date": "2026-09-24",
+        "phase": "15",
+        "status": "done",
+        "family": "judge-eval"
+      },
+      {
+        "id": "X_p15d",
+        "type": "experiment",
+        "label": "Phase 15 distributional + Lee",
+        "date": "2026-09-24",
+        "phase": "15",
+        "status": "done",
+        "family": "measure"
+      },
+      {
+        "id": "X_p15t",
+        "type": "experiment",
+        "label": "Phase 15 teacher-forcing dose",
+        "date": "2026-09-24",
+        "phase": "15",
+        "status": "done",
+        "family": "measure"
+      },
+      {
+        "id": "X_p15pg",
+        "type": "experiment",
+        "label": "Phase 15 Task 6: Precursor Genome check",
+        "date": "2026-09-24",
+        "phase": "15",
+        "status": "cancelled",
+        "family": "judge-eval",
+        "note": "cancelled before any data was downloaded; no reason recorded (PHASE15_SUMMARY.md); picked up 2026-12-07 as Phase 24 (X_A), the only untouched lab-truth dataset that can test C_nojudge (R_F27 vs R_F34c) on new chemistry, and the world-model paper's first dataset"
+      },
+      {
+        "id": "X_E1",
+        "type": "experiment",
+        "label": "Phase 16 E1 (ranker as reward)",
+        "date": "2026-10-14",
+        "phase": "16",
+        "status": "done",
+        "family": "train-rl"
+      },
+      {
+        "id": "X_E3",
+        "type": "experiment",
+        "label": "Phase 16 E3/E3c self-distillation",
+        "date": "2026-10-15",
+        "phase": "16",
+        "status": "done",
+        "family": "train-sft"
+      },
+      {
+        "id": "X_rcap",
+        "type": "experiment",
+        "label": "Ranker capacity",
+        "date": "2026-10-15",
+        "phase": "16",
+        "status": "done",
+        "family": "measure"
+      },
+      {
+        "id": "X_ckpt",
+        "type": "experiment",
+        "label": "New recipes by checkpoint",
+        "date": "2026-10-15",
+        "phase": "16",
+        "status": "done",
+        "family": "measure"
+      },
+      {
+        "id": "X_p17",
+        "type": "experiment",
+        "label": "Phase 17 reward audit + signatures",
+        "date": "2026-10-28",
+        "phase": "17",
+        "status": "done",
+        "family": "measure"
+      },
+      {
+        "id": "X_p18",
+        "type": "experiment",
+        "label": "Phase 18 transport, judge locus, low rank",
+        "date": "2026-11-15",
+        "phase": "18",
+        "status": "done",
+        "family": "measure"
+      },
+      {
+        "id": "X_p19",
+        "type": "experiment",
+        "label": "Phase 19 where written, coupling",
+        "date": "2026-11-16",
+        "phase": "19",
+        "status": "done",
+        "family": "measure"
+      },
+      {
+        "id": "X_p20",
+        "type": "experiment",
+        "label": "Phase 20 full-sequence retrain",
+        "date": "2026-11-24",
+        "phase": "20",
+        "status": "done",
+        "family": "train-sft"
+      },
+      {
+        "id": "X_22A",
+        "type": "experiment",
+        "label": "22A Base as search operator",
+        "date": "2026-11-27",
+        "phase": "22",
+        "status": "done",
+        "family": "generate"
+      },
+      {
+        "id": "X_22D",
+        "type": "experiment",
+        "label": "22D Base at n=1,024",
+        "date": "2026-11-28",
+        "phase": "22",
+        "status": "done",
+        "family": "generate"
+      },
+      {
+        "id": "X_22B",
+        "type": "experiment",
+        "label": "22B learned and program judges",
+        "date": "2026-11-28",
+        "phase": "22",
+        "status": "done",
+        "family": "judge-eval"
+      },
+      {
+        "id": "X_22C",
+        "type": "experiment",
+        "label": "22C-1 RL with novelty bonus",
+        "date": "2026-12-03",
+        "phase": "22",
+        "status": "done",
+        "family": "train-rl",
+        "note": "Report 3 due 2026-12-03/04; the lab-anchored read is whether it writes ASTRAL's 18 sets Base never wrote at n=1,024"
+      },
+      {
+        "id": "X_redo",
+        "type": "experiment",
+        "label": "Candidate: redo 22B on same data",
+        "date": "2026-12-05",
+        "status": "cancelled",
+        "family": "judge-eval",
+        "hypothetical": {
+          "strength": 0.5,
+          "claims": {
+            "C_nojudge": -1,
+            "C_data_limit": -1
+          }
+        },
+        "note": "cancelled 2026-12-07 at the MIRA freeze after Phase 24; both re-test ASTRAL/22B data already flagged as confounded (B_conf), and Phase 24 tested the judges on new lab data instead"
+      },
+      {
+        "id": "X_tie10",
+        "type": "experiment",
+        "label": "Candidate: re-score 22B with 10 wt% tie band",
+        "date": "2026-12-05",
+        "status": "cancelled",
+        "family": "judge-eval",
+        "hypothetical": {
+          "strength": 0.4,
+          "claims": {
+            "C_nojudge": -1
+          }
+        },
+        "note": "cancelled 2026-12-07 at the MIRA freeze after Phase 24; both re-test ASTRAL/22B data already flagged as confounded (B_conf), and Phase 24 tested the judges on new lab data instead"
+      },
+      {
+        "id": "X_A",
+        "type": "experiment",
+        "label": "Path A: pair judges on Precursor Genome",
+        "date": "2026-12-07",
+        "status": "done",
+        "family": "judge-eval",
+        "hypothetical": {
+          "strength": 0.6,
+          "claims": {
+            "C_nojudge": -1,
+            "C_data_limit": -1,
+            "C_learned_vs_hand": -1
+          }
+        },
+        "phase": "24",
+        "note": "Re-proposal of X_p15pg is not a repeat: that task was cancelled 2026-09-24 before any data was downloaded; no Precursor Genome file was opened until 2026-12-07. Gate G24 FAILED on its count criterion under the spec's matched-T outcome (86 decisive < 150; 61 products, 77 carbonate-tied); user instructed 2026-12-07 to proceed without waiting. Primary arm = matched T (underpowered, power rule in prereg); secondary = Tammann-normalized (345 decisive, hotter recipe wins 86% of T-differing items, temperature-confounded).",
+        "src": "docs/phases/PHASE24_RESULTS.md; results/phase24/stage1_scores.json; results/phase24/stage1_items.jsonl; results/phase24/transitions.jsonl; results/phase24/README.md (Stage 2 [E] world-model export); research/phase24/stage2_export.py"
+      },
+      {
+        "id": "X_B",
+        "type": "experiment",
+        "label": "Path B: pooled ~95 targets",
+        "date": "2026-12-20",
+        "status": "cancelled",
+        "family": "judge-eval",
+        "hypothetical": {
+          "strength": 0.6,
+          "claims": {
+            "C_nojudge": -1,
+            "C_data_limit": -1,
+            "C_learned_vs_hand": -1
+          }
+        },
+        "note": "cancelled 2026-12-07 at the MIRA freeze after Phase 24; pools ASTRAL (confound B_conf) and is in the same family as X_redo/X_tie10"
+      },
+      {
+        "id": "X_C",
+        "type": "experiment",
+        "label": "Path C: new robot runs",
+        "date": "2027-02-01",
+        "status": "planned",
+        "family": "judge-eval",
+        "hypothetical": {
+          "strength": 0.7,
+          "claims": {
+            "C_nojudge": -1,
+            "C_data_limit": -1,
+            "C_learned_vs_hand": -1
+          }
+        }
+      },
+      {
+        "id": "R_F1",
+        "type": "result",
+        "label": "Reward capacity 14%",
+        "verdict": "finding",
+        "src": "CLAUDE.md finding 1",
+        "date": "2026-08-10",
+        "q": "Q4"
+      },
+      {
+        "id": "R_F2",
+        "type": "result",
+        "label": "~2 sets per group; temperature no lever",
+        "verdict": "finding",
+        "src": "finding 2",
+        "date": "2026-08-15",
+        "q": "Q1"
+      },
+      {
+        "id": "R_F3",
+        "type": "result",
+        "label": "Closed-book = open-book",
+        "verdict": "finding",
+        "src": "finding 3",
+        "date": "2026-08-14",
+        "q": "Q7"
+      },
+      {
+        "id": "R_F4",
+        "type": "result",
+        "label": "pass@k: +1.0 pt, bar 5 (sharpening)",
+        "verdict": "fail",
+        "src": "finding 4; DECISIONS row 1",
+        "date": "2026-08-23",
+        "q": "Q1a"
+      },
+      {
+        "id": "R_F9",
+        "type": "result",
+        "label": "Hardening: capacity 17.7%, bar 40%",
+        "verdict": "fail",
+        "src": "finding 9; DECISIONS row 2",
+        "date": "2026-08-25",
+        "q": "Q4"
+      },
+      {
+        "id": "R_F10",
+        "type": "result",
+        "label": "SFT redistributes capability by stratum",
+        "verdict": "finding",
+        "src": "finding 10",
+        "date": "2026-08-23",
+        "q": "Q1b"
+      },
+      {
+        "id": "R_F15",
+        "type": "result",
+        "label": "Low-T objective: 23.8%, just under bar",
+        "verdict": "fail",
+        "src": "finding 15; DECISIONS row 3",
+        "date": "2026-08-27",
+        "q": "Q4"
+      },
+      {
+        "id": "R_F16",
+        "type": "result",
+        "label": "Corpus SFT destroys a base capability",
+        "verdict": "finding",
+        "src": "finding 16",
+        "date": "2026-09-03",
+        "q": "Q1b"
+      },
+      {
+        "id": "R_F18",
+        "type": "result",
+        "label": "RS-SFT retains base hits (10/35)",
+        "verdict": "pass",
+        "src": "finding 18; DECISIONS row 8",
+        "date": "2026-09-06",
+        "q": "Q1b"
+      },
+      {
+        "id": "R_F19",
+        "type": "result",
+        "label": "Ranker v2 gate: 21/35, bar 24",
+        "verdict": "fail",
+        "src": "finding 19; DECISIONS row 6",
+        "date": "2026-09-06",
+        "q": "Q3"
+      },
+      {
+        "id": "R_F22",
+        "type": "result",
+        "label": "Phase 12: hits 10 -> 14/35",
+        "verdict": "pass",
+        "src": "finding 22",
+        "date": "2026-09-19",
+        "q": "Q1a"
+      },
+      {
+        "id": "R_F23",
+        "type": "result",
+        "label": "Comparator: zero power on ASTRAL pairs",
+        "verdict": "untestable",
+        "src": "finding 23",
+        "date": "2026-09-19",
+        "q": "Q3"
+      },
+      {
+        "id": "R_F24",
+        "type": "result",
+        "label": "Carbonate shift real, wrong construct",
+        "verdict": "finding",
+        "src": "finding 24",
+        "date": "2026-09-24",
+        "q": "Q5"
+      },
+      {
+        "id": "R_F25",
+        "type": "result",
+        "label": "Ammonium avoidance is a solver bug",
+        "verdict": "finding",
+        "src": "finding 25",
+        "date": "2026-09-24",
+        "q": "Q5"
+      },
+      {
+        "id": "R_F26",
+        "type": "result",
+        "label": "GDPO redistributes inside RS-SFT support",
+        "verdict": "finding",
+        "src": "finding 26",
+        "date": "2026-09-24",
+        "q": "Q1a"
+      },
+      {
+        "id": "R_F27",
+        "type": "result",
+        "label": "ARROWS3: no judge beats 'avoid carbonates'",
+        "verdict": "fail",
+        "src": "finding 27",
+        "date": "2026-09-24",
+        "q": "Q3"
+      },
+      {
+        "id": "R_F28",
+        "type": "result",
+        "label": "Policy shift is class-based, yield-blind",
+        "verdict": "finding",
+        "src": "finding 28",
+        "date": "2026-09-24",
+        "q": "Q5"
+      },
+      {
+        "id": "R_F30",
+        "type": "result",
+        "label": "E1: richer reward still only reweights",
+        "verdict": "finding",
+        "src": "finding 30",
+        "date": "2026-10-14",
+        "q": "Q1a"
+      },
+      {
+        "id": "R_F31",
+        "type": "result",
+        "label": "E3: self-distillation adds recipes (old)",
+        "verdict": "pass",
+        "src": "finding 31",
+        "date": "2026-10-15",
+        "q": "Q1b"
+      },
+      {
+        "id": "R_F32",
+        "type": "result",
+        "label": "Ranker capacity 46.3%",
+        "verdict": "finding",
+        "src": "finding 32",
+        "date": "2026-10-15",
+        "q": "Q4"
+      },
+      {
+        "id": "R_F33",
+        "type": "result",
+        "label": "New-recipe rate flat over checkpoints",
+        "verdict": "finding",
+        "src": "finding 33",
+        "date": "2026-10-15",
+        "q": "Q1a"
+      },
+      {
+        "id": "R_F34a",
+        "type": "result",
+        "label": "SFT and RL leave different signatures",
+        "verdict": "pass",
+        "src": "finding 34",
+        "date": "2026-10-28",
+        "q": "Q6"
+      },
+      {
+        "id": "R_F34b",
+        "type": "result",
+        "label": "'RL reaches unreachable recipes' (withdrawn)",
+        "verdict": "withdrawn",
+        "src": "finding 34",
+        "date": "2026-10-28",
+        "q": "Q1a"
+      },
+      {
+        "id": "R_F34c",
+        "type": "result",
+        "label": "Tie stratum: only 5-ch checker beats chance (0.584)",
+        "verdict": "mixed",
+        "src": "finding 34",
+        "date": "2026-10-28",
+        "q": "Q3"
+      },
+      {
+        "id": "R_18",
+        "type": "result",
+        "label": "Phase 18: 18A-1, 18B-1, 18C-1 fail",
+        "verdict": "fail",
+        "src": "PHASE18_RESULTS.md",
+        "date": "2026-11-15",
+        "q": "Q6"
+      },
+      {
+        "id": "R_19",
+        "type": "result",
+        "label": "Phase 19: RL written later (19E-1 holds)",
+        "verdict": "mixed",
+        "src": "PHASE19_RESULTS.md",
+        "date": "2026-11-16",
+        "q": "Q6"
+      },
+      {
+        "id": "R_20a",
+        "type": "result",
+        "label": "Phase 20: full SFT adds no support (P-20-1 fails)",
+        "verdict": "fail",
+        "src": "PHASE20_RESULTS.md",
+        "date": "2026-11-24",
+        "q": "Q1b"
+      },
+      {
+        "id": "R_20h",
+        "type": "result",
+        "label": "Phase 20 headline: support from outside",
+        "verdict": "finding",
+        "src": "claude/PHASE20_STATUS.md",
+        "date": "2026-11-24",
+        "q": "Q1"
+      },
+      {
+        "id": "R_22A",
+        "type": "result",
+        "label": "Search adds +7.2 pts new recipes, hits flat",
+        "verdict": "pass",
+        "src": "PHASE22_RESULTS.md P-22A-1/2",
+        "date": "2026-11-27",
+        "q": "Q2"
+      },
+      {
+        "id": "R_22D",
+        "type": "result",
+        "label": "Base n=1,024: 17/35 sets (bar 18)",
+        "verdict": "fail",
+        "src": "PHASE22_RESULTS.md P-22D-1",
+        "date": "2026-11-28",
+        "q": "Q2"
+      },
+      {
+        "id": "R_22B",
+        "type": "result",
+        "label": "22B: every judge at chance (0.49-0.52)",
+        "verdict": "fail",
+        "src": "PHASE22_RESULTS.md",
+        "date": "2026-11-28",
+        "q": "Q3"
+      },
+      {
+        "id": "C_root",
+        "type": "claim",
+        "label": "Innovation = new x better; MIRA measures both halves",
+        "role": "thesis",
+        "nov": 0,
+        "lab": 0,
+        "tag": "Thesis: new × better"
+      },
+      {
+        "id": "C_new",
+        "type": "claim",
+        "label": "NEW: the model only reweights; new recipes come from outside",
+        "role": "headline",
+        "nov": 0.2,
+        "lab": -0.6,
+        "tag": "NEW"
+      },
+      {
+        "id": "C_reweight",
+        "type": "claim",
+        "label": "RL reweights inside base support; adds no recipes",
+        "role": "headline",
+        "nov": -0.6,
+        "lab": -0.7,
+        "tag": "RL only reweights"
+      },
+      {
+        "id": "C_sft_noadd",
+        "type": "claim",
+        "label": "SFT on own samples adds no support",
+        "role": "supporting",
+        "nov": -0.3,
+        "lab": -0.8,
+        "tag": "SFT adds no support"
+      },
+      {
+        "id": "C_outside",
+        "type": "claim",
+        "label": "New support must come from outside the model",
+        "role": "headline",
+        "nov": 0.8,
+        "lab": -0.5,
+        "tag": "Support comes from outside"
+      },
+      {
+        "id": "C_better",
+        "type": "claim",
+        "label": "BETTER: no available judge agrees with the lab",
+        "role": "headline",
+        "nov": 0.1,
+        "lab": 0.7,
+        "tag": "BETTER"
+      },
+      {
+        "id": "C_nojudge",
+        "type": "claim",
+        "label": "No judge beats a carbonate heuristic on lab data",
+        "role": "supporting",
+        "nov": 0.1,
+        "lab": 0.9,
+        "tag": "No judge beats the heuristic"
+      },
+      {
+        "id": "C_wrong",
+        "type": "claim",
+        "label": "RL optimizes a correct but wrong construct",
+        "role": "supporting",
+        "nov": -0.5,
+        "lab": 0.4,
+        "tag": "Right physics, wrong target"
+      },
+      {
+        "id": "C_data_limit",
+        "type": "claim",
+        "label": "Public lab data is too small to judge a judge",
+        "role": "supporting",
+        "nov": 0.3,
+        "lab": 0.95,
+        "tag": "Too little lab data"
+      },
+      {
+        "id": "C_bottleneck",
+        "type": "claim",
+        "label": "The judge, not generation, is the bottleneck",
+        "role": "headline",
+        "nov": 0.3,
+        "lab": 0.3,
+        "first_stated": "2026-08-25",
+        "first_src": "CLAUDE.md Central diagnosis (after finding 9)",
+        "restated": [
+          {
+            "date": "2026-11-30",
+            "by": "Claude, innovation reframe"
+          }
+        ],
+        "tag": "Judge is the bottleneck"
+      },
+      {
+        "id": "C_cap",
+        "type": "claim",
+        "label": "Reward capacity was not the limit on new recipes",
+        "role": "supporting",
+        "nov": -0.3,
+        "lab": -0.95,
+        "tag": "Capacity was not the limit"
+      },
+      {
+        "id": "C_sig",
+        "type": "claim",
+        "label": "SFT and RL write different update signatures",
+        "role": "supporting",
+        "nov": -0.9,
+        "lab": -0.95,
+        "tag": "SFT vs RL signatures"
+      },
+      {
+        "id": "C_sft_trade",
+        "type": "claim",
+        "label": "Corpus SFT trades away base capabilities",
+        "role": "supporting",
+        "nov": -0.2,
+        "lab": -0.6,
+        "tag": "Corpus SFT trades capability"
+      },
+      {
+        "id": "C_learned_vs_hand",
+        "type": "claim",
+        "label": "Learned judges do not beat hand-built ones",
+        "role": "candidate",
+        "nov": 0.4,
+        "lab": 0.85,
+        "tag": "Learned ≤ hand-built judges"
+      },
+      {
+        "id": "A_scale",
+        "type": "assumption",
+        "label": "QLoRA on one 8B model is representative",
+        "risk": 0.1,
+        "removable": "costly",
+        "note": "Audit 2026-12-23: was \"300 steps, QLoRA, 8B is representative\" at risk 0.2. Run length moved to A_rollouts so it is counted once."
+      },
+      {
+        "id": "A_ref",
+        "type": "assumption",
+        "label": "Absent from a 200-sample reference = cannot write",
+        "risk": 0.15,
+        "removable": "yes"
+      },
+      {
+        "id": "A_whole",
+        "type": "assumption",
+        "label": "Judges must be scored on whole recipes",
+        "risk": 0.25,
+        "removable": "yes"
+      },
+      {
+        "id": "A_public",
+        "type": "assumption",
+        "label": "Public lab data only",
+        "risk": 0.2,
+        "removable": "partly"
+      },
+      {
+        "id": "A_sameT",
+        "type": "assumption",
+        "label": "Compare routes at the same temperature",
+        "risk": 0.05,
+        "removable": "no (correct)"
+      },
+      {
+        "id": "A_scalar",
+        "type": "assumption",
+        "label": "'Better' is a single scalar",
+        "risk": 0.1,
+        "removable": "open (Hodge)"
+      },
+      {
+        "id": "B_trunc1",
+        "type": "bug",
+        "label": "v3 SFT trained on 100%-truncated sequences",
+        "date": "2026-07-21",
+        "class": "truncation"
+      },
+      {
+        "id": "B_thermo",
+        "type": "bug",
+        "label": "Thermo reward never wired to training",
+        "date": "2026-07-21",
+        "class": "wiring"
+      },
+      {
+        "id": "B_sentinel",
+        "type": "bug",
+        "label": "Sentinel 0.5 paid as reward",
+        "date": "2026-07-23",
+        "class": "reward-leak"
+      },
+      {
+        "id": "B_kl",
+        "type": "bug",
+        "label": "KL estimator blowup",
+        "date": "2026-09-10",
+        "class": "estimator"
+      },
+      {
+        "id": "B_c7",
+        "type": "bug",
+        "label": "Comparator C7 scale: 99.99% of margins",
+        "date": "2026-09-19",
+        "class": "estimator"
+      },
+      {
+        "id": "B_conf",
+        "type": "bug",
+        "label": "ASTRAL label = precursor class (confound)",
+        "date": "2026-09-19",
+        "class": "data-confound",
+        "taints_dataset": {
+          "D_ASTRAL": [
+            "Q3"
+          ]
+        },
+        "taint_severity": 0.6,
+        "note": "a property of the data; no code fix exists, only different data"
+      },
+      {
+        "id": "B_amm",
+        "type": "bug",
+        "label": "Balance solver never tries NH3 without N2",
+        "date": "2026-09-22",
+        "class": "solver"
+      },
+      {
+        "id": "B_tail",
+        "type": "bug",
+        "label": "Probability tail biased up to ~1.7M x",
+        "date": "2026-10-28",
+        "class": "estimator",
+        "resolution": "headline withdrawn before publication (finding 34)"
+      },
+      {
+        "id": "B_trunc2",
+        "type": "bug",
+        "label": "Every SFT before Phase 20 truncated",
+        "date": "2026-11-16",
+        "class": "truncation"
+      },
+      {
+        "id": "B_mix",
+        "type": "bug",
+        "label": "HF T=1.0 vs vLLM T=0.9 samples mixed",
+        "date": "2026-11-17",
+        "class": "sampling"
+      },
+      {
+        "id": "B_22B",
+        "type": "bug",
+        "label": "22B design: empty tie stratum, confounded training",
+        "date": "2026-12-02",
+        "class": "design",
+        "note": "found in the Dec 2 audit of 22B"
+      },
+      {
+        "id": "L_yue",
+        "type": "literature",
+        "label": "Yue et al.: RLVR sharpens",
+        "src": "arXiv 2504.13837"
+      },
+      {
+        "id": "L_leash",
+        "type": "literature",
+        "label": "Invisible Leash",
+        "src": "arXiv 2507.14843"
+      },
+      {
+        "id": "L_prorl",
+        "type": "literature",
+        "label": "ProRL: expansion at long scale",
+        "src": "ProRL"
+      },
+      {
+        "id": "L_arrows",
+        "type": "literature",
+        "label": "ARROWS3: data-updated physics judge finds routes",
+        "src": "Nat. Commun. 2023"
+      },
+      {
+        "id": "L_walters",
+        "type": "literature",
+        "label": "Walters 2026: learned model beats Tammann",
+        "src": "arXiv 2611.23527"
+      },
+      {
+        "id": "L_altrove",
+        "type": "literature",
+        "label": "Altrove: temperature carries rankings",
+        "src": "arXiv 2611.22623"
+      },
+      {
+        "id": "L_alab",
+        "type": "literature",
+        "label": "A-Lab correction: noisy XRD labels",
+        "src": "Nature 2026"
+      },
+      {
+        "id": "L_alpoge",
+        "type": "literature",
+        "label": "Math discovery works with exact verifiers",
+        "src": "Lean-certified proof, Nov 2026"
+      },
+      {
+        "id": "M_RSSFT",
+        "type": "method",
+        "label": "RS-SFT (validator-filtered self-samples)"
+      },
+      {
+        "id": "M_selfdistill",
+        "type": "method",
+        "label": "Self-distillation (E3/E3c, full-sequence in Phase 20)"
+      },
+      {
+        "id": "R_22C",
+        "type": "result",
+        "label": "RL paid to explore: new recipes 10.1% vs floor 16.1%",
+        "verdict": "pass",
+        "q": "Q2",
+        "date": "2026-12-03",
+        "src": "PHASE22_RESULTS.md P-22C-1"
+      },
+      {
+        "id": "R_22Ch",
+        "type": "result",
+        "label": "22C-1 hits 11/35 vs 6/35 (p = 0.125)",
+        "verdict": "finding",
+        "q": "Q2",
+        "date": "2026-12-03",
+        "src": "PHASE22_RESULTS.md P-22C-2"
+      },
+      {
+        "id": "Q8",
+        "type": "question",
+        "label": "Where do new precursors (atoms) come from?",
+        "nov": 0.95,
+        "lab": -0.35,
+        "date": "2026-12-04",
+        "parent": "Q2"
+      },
+      {
+        "id": "C_atoms",
+        "type": "claim",
+        "label": "New recipes recombine known atoms; new atoms need outside supply",
+        "role": "candidate",
+        "nov": 0.9,
+        "lab": -0.4,
+        "tag": "Atoms come from outside"
+      },
+      {
+        "id": "D_MP",
+        "type": "dataset",
+        "label": "Materials Project formula set (element-filtered atoms)",
+        "lab_truth": false,
+        "unit": "compound",
+        "n_units": 40724,
+        "n_chem": 35,
+        "quality": 0.3,
+        "src": "data/cache/mp_formula_set.pkl"
+      },
+      {
+        "id": "M_dbatom",
+        "type": "method",
+        "label": "Search with database-atom mutation (23B)"
+      },
+      {
+        "id": "X_atoms",
+        "type": "experiment",
+        "label": "23A novelty decomposition + Heaps curves",
+        "date": "2026-12-05",
+        "phase": "23",
+        "status": "done",
+        "family": "analysis",
+        "hypothetical": {
+          "strength": 0.5,
+          "claims": {
+            "C_atoms": 1,
+            "C_outside": 1
+          }
+        }
+      },
+      {
+        "id": "X_ops",
+        "type": "experiment",
+        "label": "23B search operators incl. database atoms",
+        "date": "2026-12-05",
+        "phase": "23",
+        "status": "done",
+        "family": "generate",
+        "hypothetical": {
+          "strength": 0.6,
+          "claims": {
+            "C_atoms": 1,
+            "C_outside": 1
+          }
+        }
+      },
+      {
+        "id": "X_xfer",
+        "type": "experiment",
+        "label": "23C transfer (held until 23B reports)",
+        "date": "2026-12-10",
+        "phase": "23",
+        "status": "cancelled",
+        "family": "generate",
+        "hypothetical": {
+          "strength": 0.4,
+          "claims": {
+            "C_atoms": 1
+          }
+        },
+        "note": "cancelled 2026-12-17: required training; Phase 25 is analysis-only (user decision relayed from chat)"
+      },
+      {
+        "id": "R_23A1",
+        "type": "result",
+        "label": "Search's new recipes: 37% bring a new atom (P-23A-1 fails)",
+        "verdict": "fail",
+        "q": "Q8",
+        "date": "2026-12-05",
+        "src": "PHASE23_RESULTS.md P-23A-1"
+      },
+      {
+        "id": "R_23A2",
+        "type": "result",
+        "label": "Globally new atoms >1% for corpus SFT and search (P-23A-2 fails)",
+        "verdict": "fail",
+        "q": "Q8",
+        "date": "2026-12-05",
+        "src": "PHASE23_RESULTS.md P-23A-2"
+      },
+      {
+        "id": "R_23A3",
+        "type": "result",
+        "label": "Search's Heaps exponents are lower than the floor's (P-23A-3 fails)",
+        "verdict": "fail",
+        "q": "Q8",
+        "date": "2026-12-05",
+        "src": "PHASE23_RESULTS.md P-23A-3"
+      },
+      {
+        "id": "R_23A4",
+        "type": "result",
+        "label": "RL beta_atoms <= SFT-on-own-samples (P-23A-4 holds; CIs overlap)",
+        "verdict": "pass",
+        "q": "Q8",
+        "date": "2026-12-05",
+        "src": "PHASE23_RESULTS.md P-23A-4"
+      },
+      {
+        "id": "R_23Au",
+        "type": "result",
+        "label": "17/18 Base-unseen ASTRAL sets blocked by one atom; 15 of those atoms Base writes for other targets",
+        "verdict": "finding",
+        "q": "Q8",
+        "date": "2026-12-05",
+        "src": "PHASE23_RESULTS.md 23A"
+      },
+      {
+        "id": "R_23B1",
+        "type": "result",
+        "label": "DB-atom swap (c) recovers 8/18 Base-unseen ASTRAL sets; mutation (a) 1 (P-23B-1 holds)",
+        "verdict": "pass",
+        "q": "Q8",
+        "date": "2026-12-05",
+        "src": "PHASE23_RESULTS.md P-23B-1"
+      },
+      {
+        "id": "R_23B2",
+        "type": "result",
+        "label": "(c) recovery 8 vs 0.58 expected under random-set chance, p=3e-8 (P-23B-2 holds)",
+        "verdict": "pass",
+        "q": "Q8",
+        "date": "2026-12-05",
+        "src": "PHASE23_RESULTS.md P-23B-2"
+      },
+      {
+        "id": "R_23Bcd",
+        "type": "result",
+        "label": "Unfiltered DB swap (d) recovers 0/18, 98% invalid; element filter is what works (McNemar p=0.008)",
+        "verdict": "finding",
+        "q": "Q8",
+        "date": "2026-12-05",
+        "src": "PHASE23_RESULTS.md 23B (c) vs (d)"
+      },
+      {
+        "id": "R_23Be",
+        "type": "result",
+        "label": "[E] Needed atom supplied at pool base rate (30 vs 29 expected); model completes the set 12/30",
+        "verdict": "finding",
+        "q": "Q8",
+        "date": "2026-12-05",
+        "src": "PHASE23_RESULTS.md 23B [E]"
+      },
+      {
+        "id": "M_p24_prereg",
+        "type": "method",
+        "label": "Phase 24 pre-registration: product-matched comparisons, outcome = wt fraction of X, |d|>=5wt%, cluster bootstrap over products",
+        "date": "2026-12-07",
+        "src": "docs/phases/PHASE24_PREREG.md; research/phase24/stage0_inventory.py; research/phase24/adapter.py; research/phase24/stage1_score.py; results/phase24/stage0_inventory.json; results/phase24/stage0_comparisons.jsonl; results/phase24/stage0_adapter_examples.json"
+      },
+      {
+        "id": "R_24-1",
+        "type": "result",
+        "label": "PG matched T: no judge beats carbonate rule (P-24-1 holds, uninformative: n=86, CI uppers to +0.14)",
+        "verdict": "pass",
+        "q": "Q3",
+        "date": "2026-12-07",
+        "src": "docs/phases/PHASE24_RESULTS.md P-24-1"
+      },
+      {
+        "id": "R_24-2",
+        "type": "result",
+        "label": "PG matched T: paper DFT reaction energy ranks at chance, 0.529 [0.430,0.627] (P-24-2 fails)",
+        "verdict": "fail",
+        "q": "Q3",
+        "date": "2026-12-07",
+        "src": "docs/phases/PHASE24_RESULTS.md P-24-2"
+      },
+      {
+        "id": "R_24-3",
+        "type": "result",
+        "label": "PG matched T: no judge beats thermo rule (P-24-3 holds, uninformative)",
+        "verdict": "pass",
+        "q": "Q3",
+        "date": "2026-12-07",
+        "src": "docs/phases/PHASE24_RESULTS.md P-24-3"
+      },
+      {
+        "id": "R_24-4",
+        "type": "result",
+        "label": "PG tie stratum: checker 0.513 [0.413,0.611], n=77; finding 34 does not replicate (P-24-4 fails)",
+        "verdict": "fail",
+        "q": "Q3",
+        "date": "2026-12-07",
+        "src": "docs/phases/PHASE24_RESULTS.md P-24-4"
+      },
+      {
+        "id": "R_24s",
+        "type": "result",
+        "label": "[E] PG Tammann-normalized arm: judges 0.62-0.64 but below 'hotter' 0.77; they pick the hotter recipe 75-79%",
+        "verdict": "finding",
+        "q": "Q3",
+        "date": "2026-12-07",
+        "src": "docs/phases/PHASE24_RESULTS.md secondary arm [E]"
+      },
+      {
+        "id": "R_25reopen",
+        "type": "result",
+        "label": "Phase 25: analysis-only reopening of the frozen project (2026-12-13); no training",
+        "verdict": "finding",
+        "q": "Q8",
+        "date": "2026-12-13",
+        "src": "misc/PHASE25_INSTRUCTIONS.md; docs/phases/PHASE25_PREREG.md (Scope)",
+        "note": "User reopened MIRA after the 2026-12-07 freeze (finding 41) for analysis only: forward passes and sampling allowed, training of any kind not. Process record; carries no evidence edges."
+      },
+      {
+        "id": "C_assoc",
+        "type": "claim",
+        "label": "The missing atom is in the model but never joined to the target (association, not vocabulary)",
+        "role": "candidate",
+        "nov": 0.9,
+        "lab": -0.45,
+        "tag": "Known but unsaid",
+        "note": "Candidate claim added 2026-12-16 for Phase 25 (Q8). Finding 38 (23A) states it as 'association, not vocabulary' from sample counts; 25A/25B test it on log-probabilities."
+      },
+      {
+        "id": "M_tf",
+        "type": "method",
+        "label": "Teacher-forced log-probabilities (empty think, or the model's own trace)"
+      },
+      {
+        "id": "M_supply",
+        "type": "method",
+        "label": "Supply rules from the model's own vocabulary or periodic neighbors (25C)"
+      },
+      {
+        "id": "X_25A",
+        "type": "experiment",
+        "label": "25A hidden ranking of the missing atom (teacher-forced)",
+        "date": "2026-12-16",
+        "phase": "25",
+        "status": "done",
+        "family": "analysis",
+        "hypothetical": {
+          "strength": 0.5,
+          "claims": {
+            "C_assoc": 1
+          }
+        },
+        "note": "Prereg docs/phases/PHASE25_PREREG.md. Forward passes only. Not run until the user has seen the prereg commit hash.",
+        "src": "docs/phases/PHASE25_RESULTS.md; results/phase25/p25a.json"
+      },
+      {
+        "id": "X_25B",
+        "type": "experiment",
+        "label": "25B said, not answered: KPO3 in KNiPO4 traces vs answer slot",
+        "date": "2026-12-16",
+        "phase": "25",
+        "status": "done",
+        "family": "analysis",
+        "hypothetical": {
+          "strength": 0.4,
+          "claims": {
+            "C_assoc": 1
+          }
+        },
+        "note": "Prereg docs/phases/PHASE25_PREREG.md. Forward passes on Base's own d1024 traces (141 mention, 141 matched controls). Not run until the user has seen the prereg commit hash.",
+        "src": "docs/phases/PHASE25_RESULTS.md; results/phase25/p25b.json"
+      },
+      {
+        "id": "X_25C",
+        "type": "experiment",
+        "label": "25C supply rules: own vocabulary (e) and periodic neighbors (f)",
+        "date": "2026-12-21",
+        "phase": "25",
+        "status": "done",
+        "family": "generate",
+        "hypothetical": {
+          "strength": 0.5,
+          "claims": {
+            "C_atoms": 1,
+            "C_assoc": 1,
+            "C_outside": -1
+          }
+        },
+        "note": "Not a rerun of 23B: adds two new supply pools, reuses 23B's stored generation 0 read-only, does not rerun arm (c) (compared to its stored 8/18, validity 0.331). Same data as X_ops (D_ASTRAL, D_MP); new method M_supply. C_outside -1: if the model's own vocabulary supplies the atom as well as the database, the supply need not come from outside the model, only the join does. 25C-0 (P-25C-1 holds; Gate C0 pass, results/phase25/p25c0.json) and Gate S25 (pass, runs/phase25/gate_s25.json) done 2026-12-16; user cleared S25; full run launched 2026-12-16 21:48 UTC after 25A/25B, not concurrently. Done 2026-12-21: generation 2026-12-16 21:48 to 2026-12-17 19:54 UTC; analysis research/phase25_analysis.py -> results/phase25/p25c.json. P-25C-2 holds (15/18 each), P-25C-3 holds (validity 0.579, 0.521). Follow-ups [E] 2026-12-22 (requested by the user after the verdicts, CPU only, not preregistered): research/phase25_followups.py -> results/phase25/p25c_followups.json; F1-F4 -> R_25Cf1-4; F5 unlock value skipped by the user.",
+        "src": "docs/phases/PHASE25_RESULTS.md 25C; results/phase25/p25c.json; results/phase25/p25c_followups.json"
+      },
+      {
+        "id": "X_25reopen",
+        "type": "experiment",
+        "label": "Decision: reopen MIRA for analysis only (no training)",
+        "date": "2026-12-13",
+        "phase": "25",
+        "status": "done",
+        "family": "decision",
+        "note": "User decision relayed 2026-12-16, effective 2026-12-13. Not an experiment on data; it exists so the finding R_25reopen has a source node. Uses no data or method."
+      },
+      {
+        "id": "Q_frame",
+        "type": "question",
+        "label": "Which central question should the MIRA paper ask?",
+        "nov": 0.5,
+        "lab": 0,
+        "date": "2026-12-16",
+        "note": "Phase 25P: ranks 18 candidate questions (M1, Q0, Q2, Q3, Q8, C1-C13) by blinded anchored scoring + SMAA-2. Spec docs/phases/PHASE25P_SPEC.md."
+      },
+      {
+        "id": "C_M1central",
+        "type": "claim",
+        "label": "M1 (missing piece: absent, unjoined or unsaid; what supply closes it) is the paper's highest-priority central question",
+        "role": "candidate",
+        "nov": 0.5,
+        "lab": 0,
+        "tag": "M1 is the central question",
+        "note": "P-25P-1 (highest first-rank acceptability b1). Added 2026-12-16."
+      },
+      {
+        "id": "D_openalex",
+        "type": "dataset",
+        "label": "OpenAlex crowding counts (36 quoted-phrase queries, 2021-2026)",
+        "lab_truth": false,
+        "unit": "query",
+        "n_units": 36,
+        "n_chem": 0,
+        "quality": 0.2,
+        "src": "results/priority/openalex_counts.json (fetched 2026-12-16)",
+        "note": "OpenAlex stems quoted words; several queries off-target (see results/priority/openalex_counts.md)."
+      },
+      {
+        "id": "M_smaa",
+        "type": "method",
+        "label": "CHNRI anchored scoring by blinded raters + Krippendorff alpha gate + SMAA-2 rank acceptability"
+      },
+      {
+        "id": "X_25P",
+        "type": "experiment",
+        "label": "25P scoring the question map (internal decision support)",
+        "date": "2026-12-21",
+        "phase": "25P",
+        "status": "done",
+        "family": "analysis",
+        "hypothetical": {
+          "strength": 0.3,
+          "claims": {
+            "C_M1central": 1
+          }
+        },
+        "note": "Stage 1 (candidates, sheets, OpenAlex counts, rate form, prereg) built 2026-12-16; no rater called. Gate G-A2: Stage 2 only after research/priority/ratings/gowtham.csv is committed. Prereg docs/phases/PHASE25P_PREREG.md. User changes in chat: 2026-12-16 internal decision support, prereg/gate ceremony dropped, crowding replaced by on-point-weighted v2 (GLM-5.3 labels); 2026-12-17 C12 and C13 crowding set to missing; 2026-12-21 raters = Gowtham + gemini-4-carbon, z-ai/glm-5.3, nvidia/nemotron-3-ultra-550b-a55b (paid endpoints after the free ones failed), Qwen3-32B-AWQ local; also report the ranking without Gowtham. Inputs frozen 2026-12-21T21:53:11Z before the ranking was viewed. Unlock value not computed (mira_question_map.html not supplied).",
+        "src": "results/priority/REPORT.md; results/priority/stage2.json; results/priority/inputs_frozen.json; results/priority/gowtham_ratings_hash.json; results/priority/b1.png; results/priority/rater_calls_gemini.jsonl; results/priority/rater_calls_glm.jsonl; results/priority/rater_calls_nemotron.jsonl; results/priority/rater_calls_qwen32b.jsonl; results/priority/onpoint_crowding.json; results/priority/onpoint_crowding.md; results/priority/onpoint_hits.json; results/priority/onpoint_labels_glm.jsonl; results/priority/onpoint_labels_gemini.jsonl; docs/phases/PHASE25P_PREREG.md; results/priority/openalex_counts.json; results/priority/openalex_counts.md; results/priority/openalex_adherence.json; aborted, not used: results/priority/rater_calls_gemini_aborted_seedbug_20261221.jsonl; results/priority/rater_calls_nemotron_aborted_seedbug_20261221.jsonl; results/priority/rater_calls_glm_aborted_free429_20261221.jsonl"
+      },
+      {
+        "id": "R_25C1",
+        "type": "result",
+        "label": "Own-vocabulary and periodic-neighbor pools cover the missing atom for 15/17 targets, medians 15 and 13 (P-25C-1 holds)",
+        "verdict": "pass",
+        "q": "Q8",
+        "date": "2026-12-16",
+        "src": "PHASE25_RESULTS.md P-25C-1; results/phase25/p25c0.json"
+      },
+      {
+        "id": "R_25A1",
+        "type": "result",
+        "label": "Missing atom ranks at median percentile 0.981 [0.972, 0.983] of its element-filtered pool, n=17 (P-25A-1 holds)",
+        "verdict": "pass",
+        "q": "Q8",
+        "date": "2026-12-16",
+        "src": "PHASE25_RESULTS.md P-25A-1; results/phase25/p25a.json"
+      },
+      {
+        "id": "R_25A2",
+        "type": "result",
+        "label": "Control precursors rank at median percentile 0.990, n=17 (P-25A-2 sanity holds)",
+        "verdict": "pass",
+        "q": "Q8",
+        "date": "2026-12-16",
+        "src": "PHASE25_RESULTS.md P-25A-2; results/phase25/p25a.json"
+      },
+      {
+        "id": "R_25Alo",
+        "type": "result",
+        "label": "Missing atom vs slot alternative: median log-odds -6.88 nats, negative for 17/17",
+        "verdict": "finding",
+        "q": "Q8",
+        "date": "2026-12-16",
+        "src": "PHASE25_RESULTS.md 25A measurements; results/phase25/p25a.json"
+      },
+      {
+        "id": "R_25B1",
+        "type": "result",
+        "label": "Mentioning KPO3 in reasoning raises its answer-slot log-prob +0.66 nats [-1.00, +2.41] (bar 1); below written K source in 138/138 (P-25B-1 fails)",
+        "verdict": "fail",
+        "q": "Q8",
+        "date": "2026-12-16",
+        "src": "PHASE25_RESULTS.md P-25B-1; results/phase25/p25b.json"
+      },
+      {
+        "id": "R_25C2",
+        "type": "result",
+        "label": "Own-vocabulary (e) and periodic-neighbor (f) supply each recover 15/18 Base-unseen ASTRAL sets vs stored (c) 8/18 (P-25C-2 holds)",
+        "verdict": "pass",
+        "q": "Q8",
+        "date": "2026-12-21",
+        "src": "PHASE25_RESULTS.md P-25C-2; results/phase25/p25c.json"
+      },
+      {
+        "id": "R_25C3",
+        "type": "result",
+        "label": "Pooled validity (e) 0.579 [0.553, 0.603], (f) 0.521 [0.496, 0.545] vs stored (c) 0.331 (P-25C-3 holds)",
+        "verdict": "pass",
+        "q": "Q8",
+        "date": "2026-12-21",
+        "src": "PHASE25_RESULTS.md P-25C-3; results/phase25/p25c.json"
+      },
+      {
+        "id": "R_25Cmc",
+        "type": "result",
+        "label": "[E] 25C McNemar vs stored (c) on 18 targets: (e) 8 vs 1, p=0.039; (f) 9 vs 2, p=0.065; chance ceiling 8 (e) / 4 (f) targets, observed 15",
+        "verdict": "finding",
+        "q": "Q8",
+        "date": "2026-12-21",
+        "src": "PHASE25_RESULTS.md 25C measurements; results/phase25/p25c.json"
+      },
+      {
+        "id": "R_25Cf1",
+        "type": "result",
+        "label": "[E] 25C supply-matched: (e)/(f) supply the missing atom ~8x as often as (c) (239/241 vs 30); completion per supply is not higher (0.28, 0.19 vs 0.40, CIs of the difference include 0); at (c)'s rate, (e)'s supply predicts 15.0 of 17 recovered, 14 observed: the gain is fully explained by supply",
+        "verdict": "finding",
+        "q": "Q8",
+        "date": "2026-12-22",
+        "src": "PHASE25_RESULTS.md 25C follow-ups [E]; results/phase25/p25c_followups.json F1"
+      },
+      {
+        "id": "R_25Cf2",
+        "type": "result",
+        "label": "[E] 25C leave-one-target-out: (e) vs (c) McNemar p=0.039 becomes 0.070 when any one of the 8 (e)-only targets is dropped (10/18 drops keep p<0.05); dropping KNbWO6 (recovered by all arms) leaves p=0.039; (f) vs (c) below 0.05 in 2/18 drops",
+        "verdict": "finding",
+        "q": "Q8",
+        "date": "2026-12-22",
+        "src": "PHASE25_RESULTS.md 25C follow-ups [E]; results/phase25/p25c_followups.json F2"
+      },
+      {
+        "id": "R_25Cf3",
+        "type": "result",
+        "label": "[E] 25C size-matched random control: a random size-|e| subset of (c)'s pool would contain the missing atom for 2.22 of 17 targets (f: 1.95); observed 15 for both, P=3.7e-12 / 6.3e-13",
+        "verdict": "finding",
+        "q": "Q8",
+        "date": "2026-12-22",
+        "src": "PHASE25_RESULTS.md 25C follow-ups [E]; results/phase25/p25c_followups.json F3"
+      },
+      {
+        "id": "R_25Cf4",
+        "type": "result",
+        "label": "[E] 25C provenance: (e)'s missing atoms are written by Base only for a few related targets: LiPO3 for K3LiP2O7 (56) and KLi(PO3)2 (13); KPO3 for KLi(PO3)2 (13), KTiPO5 (1), KTa2PO8 (1); KNbO3 for KTiNbO5 (1); 0 times for each blocked target",
+        "verdict": "finding",
+        "q": "Q8",
+        "date": "2026-12-22",
+        "src": "PHASE25_RESULTS.md 25C follow-ups [E]; results/phase25/p25c_followups.json F4"
+      },
+      {
+        "id": "R_25P1",
+        "type": "result",
+        "label": "M1 first-rank acceptability b1 0.007; highest Q3 0.262 (P-25P-1 fails; internal decision support)",
+        "verdict": "fail",
+        "q": "Q_frame",
+        "date": "2026-12-21",
+        "src": "results/priority/REPORT.md P-25P-1; results/priority/stage2.json"
+      },
+      {
+        "id": "R_25P2",
+        "type": "result",
+        "label": "C1 ranks 16th of 18 by holistic acceptability (P-25P-2 holds; internal decision support)",
+        "verdict": "pass",
+        "q": "Q_frame",
+        "date": "2026-12-21",
+        "src": "results/priority/REPORT.md P-25P-2; results/priority/stage2.json"
+      },
+      {
+        "id": "R_25P3",
+        "type": "result",
+        "label": "Rater agreement alpha: I 0.432, B 0.698, N 0.223, A 0.320; Innovation lowest, Attack and Importance below 0.667 (P-25P-3 fails)",
+        "verdict": "fail",
+        "q": "Q_frame",
+        "date": "2026-12-21",
+        "src": "results/priority/REPORT.md Agreement; results/priority/stage2.json"
+      },
+      {
+        "id": "C_tilt",
+        "type": "claim",
+        "label": "On the compounds RL trained on, it moves weight toward recipes with higher advantage (sign tested; proportionality and size not tested)",
+        "role": "candidate",
+        "nov": 0.4,
+        "lab": 0,
+        "tag": "Equation holds where trained",
+        "note": "Candidate claim added 2026-12-23 for Phase 26 (misc/ROLLOUT.md): tested by P-26-2 on saved training rollouts. Label narrowed 2026-12-23: P-26-2 tests that the slope is positive, not that the change is proportional to advantage."
+      },
+      {
+        "id": "D_rollouts",
+        "type": "dataset",
+        "label": "Saved RL training rollouts on the 114 rl3_train compounds (Phase 12 beta0, E1, E1-full, 22C-1)",
+        "note": "runs/<run>/generations.jsonl; probe-evaluation rows excluded (their targets are not training compounds). quality 0.5 as D_INT (internal model samples graded by our own reward); n_units = 4 runs x 4,800 expected rollouts, to be corrected by Stage 0.",
+        "lab_truth": false,
+        "unit": "recipe",
+        "n_units": 19200,
+        "n_chem": 114,
+        "quality": 0.5,
+        "src": "runs/gdpo-qlora-gdpo-{phase12-rssft-beta0,e1-ranker-rssft,e1-ranker-rssft-full,e1-novelty-rssft-full}/generations.jsonl"
+      },
+      {
+        "id": "M_vshuffle",
+        "type": "method",
+        "label": "Visit-order shuffle null and within-compound advantage-vs-log-share slope (26)",
+        "note": "Phase 26 prereg: first vs second half of each compound's visits; 10,000 shuffles; compound fixed effects; cluster bootstrap over compounds."
+      },
+      {
+        "id": "X_26",
+        "type": "experiment",
+        "label": "Phase 26: what RL did on the compounds it trained on (saved rollouts)",
+        "date": "2026-12-23",
+        "phase": "26",
+        "status": "done",
+        "family": "analyze",
+        "hypothetical": {
+          "strength": 0.5,
+          "claims": {
+            "C_reweight": 1,
+            "C_tilt": 1
+          }
+        },
+        "note": "Registered 2026-12-23 from misc/ROLLOUT.md. CPU only, no training, no sampling; MIRA reopened for analysis only. Not a circle: every earlier RL-adds-nothing result used compounds RL never trained on (0/35 ASTRAL, 3/40 held out); this uses the training compounds' own rollouts, a dataset not used for Q1a before. Stage 0 (counts, gate) runs before the prereg commit; predictions only after the user commits the prereg and says go. Stage 0 done 2026-12-23 (before the prereg commit; prereg_commit null in the JSON): research/phase26_rollouts.py stage0 -> results/phase26/stage0.json. All 4 runs pass the gate: 4,800 training rollouts each (steps 0-299), 113 of 114 compounds (Li0.5Ca0.5(Fe1.5Sn0.5)O4 never visited), 5.31 visits per compound, 72 compounds with >= 4 visits, identical visit schedule in all 4 runs; parse 0.900 / 0.914 / 0.958 / 0.967 (Phase 12, E1, E1-full, 22C-1). Phase 12 also has 544 rollouts at steps 300-333, not counted. 360 probe rows per run excluded. Predictions wait for the user's prereg commit and go. Predictions run 2026-12-23 after the user committed the prereg (e2f1b8c) and said go: research/phase26_rollouts.py predict -> results/phase26/p26.json. Choices the prereg left open, fixed after the commit and tagged [E]: steps 0-299; compounds with >= 4 visits (72); odd visit counts put the extra visit in the second half; unparsed answers dropped; 22C-1 novelty replayed; advantages checked against TRL's parquet logs (96/96 training rows per run, max diff 5.4e-4). P-26-1 holds, P-26-2 holds, in both primary and both secondary runs.",
+        "src": "docs/phases/PHASE26_PREREG.md; docs/phases/PHASE26_RESULTS.md; results/phase26/stage0.json; results/phase26/p26.json"
+      },
+      {
+        "id": "R_26_1",
+        "type": "result",
+        "label": "P-26-1 holds: on its own training compounds RL adds no recipes beyond visit-order chance (second-half new recipes E1-full 83 vs null 98 [85,112]; 22C-1 91 vs 88 [75,100]); Phase 12 and E1 below the null",
+        "verdict": "pass",
+        "q": "Q1a",
+        "date": "2026-12-23",
+        "src": "docs/phases/PHASE26_RESULTS.md; results/phase26/p26.json P-26-1"
+      },
+      {
+        "id": "R_26_2",
+        "type": "result",
+        "label": "P-26-2 holds: log-share change rises with first-half advantage beyond the shuffle (observed minus shuffled slope E1-full 0.180 [0.096,0.272], 22C-1 0.197 [0.119,0.282]; secondaries 0.156, 0.136)",
+        "verdict": "pass",
+        "q": "Q1a",
+        "date": "2026-12-23",
+        "src": "docs/phases/PHASE26_RESULTS.md; results/phase26/p26.json P-26-2"
+      },
+      {
+        "id": "R_26_m",
+        "type": "result",
+        "label": "26 measurements: newcomers (first seen at visit >= 2) not lifted beyond shuffle in E1-full (0.033 vs 0.039) or 22C-1 (0.043 vs 0.044), lifted in E1 (0.065 vs 0.050, p=0.019); new recipes per visit fall by third (E1-full 1.50, 0.57, 0.39), no null",
+        "verdict": "finding",
+        "q": "Q1a",
+        "date": "2026-12-23",
+        "src": "docs/phases/PHASE26_RESULTS.md; results/phase26/p26.json measurements"
+      },
+      {
+        "id": "A_transfer",
+        "type": "assumption",
+        "label": "What RL does on compounds it never trained on = what it does on the ones it did",
+        "risk": 0.05,
+        "removable": "done (Phase 26)",
+        "note": "Audit 2026-12-23. RL prompts: 114 compounds (results/phase22/e1_training_targets.json). Overlap with the test compounds: 0 of 35 ASTRAL, 3 of 40 held-out. No potassium phosphate and one lithium phosphate among the 114. Phase 26 (2026-12-23) measured the training compounds directly: also no new recipes beyond chance (P-26-1). Risk lowered from 0.25 to 0.05."
+      },
+      {
+        "id": "A_rollouts",
+        "type": "assumption",
+        "label": "4,800 answers per RL run (42 per training compound) is enough RL to judge",
+        "risk": 0.25,
+        "removable": "costly",
+        "note": "Audit 2026-12-23. 300 steps x 2 groups x 8 answers. Split out of A_scale because step count hides it."
+      },
+      {
+        "id": "A_order",
+        "type": "assumption",
+        "label": "The missing atom's rank, scored with its partner already written, reflects what the model would say",
+        "risk": 0.15,
+        "removable": "yes (report both orders)",
+        "note": "Audit 2026-12-23. KNiPO4: KPO3 is 2.5% after NiO but 0.24% as first ingredient, and the model starts with K2CO3 95% of the time (results/phase25/p25a.json)."
+      },
+      {
+        "id": "A_seed",
+        "type": "assumption",
+        "label": "One training seed per model is representative",
+        "risk": 0.1,
+        "removable": "costly"
+      },
+      {
+        "id": "X_review",
+        "type": "experiment",
+        "label": "Review check: signature slope on the calibrated range",
+        "date": "2026-11-01",
+        "phase": "17",
+        "status": "done",
+        "family": "analysis",
+        "src": "docs/phases/REVIEW_RESULTS.md"
+      },
+      {
+        "id": "R_rev2",
+        "type": "result",
+        "label": "On the calibrated range every step's slope is positive, SFT and RL alike: the SFT-vs-RL signature does not hold",
+        "verdict": "fail",
+        "q": "Q6",
+        "date": "2026-11-01",
+        "src": "REVIEW_RESULTS.md check 2; results/review/c_calibrated_range.json"
+      },
+      {
+        "id": "R_20-3",
+        "type": "result",
+        "label": "Reach test inconclusive: RL -0.084 [-0.236, +0.268]; neither SFT step clears 0 (P-20-3 fails)",
+        "verdict": "fail",
+        "q": "Q1a",
+        "date": "2026-11-24",
+        "src": "PHASE20_RESULTS.md P-20-3; results/phase20/p20_3_final.json"
+      },
+      {
+        "id": "R_p12x",
+        "type": "result",
+        "label": "[E] Old Phase 12 RL wrote the missing ingredient for 2 of the 17 blocked compounds, one answer each (Li3V2(PO4)3, Li2TiSiO5)",
+        "verdict": "finding",
+        "q": "Q1a",
+        "date": "2026-12-23",
+        "src": "results/phase20/_astral_dump_phase12_ckpt300_t09.json"
+      },
+      {
+        "id": "R_dose",
+        "type": "result",
+        "label": "Two runs were still moving at step 300: E1-full 6.0, 9.3, 14.7% (start 16.1%); old E1 9.3, 9.5, 10.0%",
+        "verdict": "mixed",
+        "q": "Q1a",
+        "date": "2026-11-24",
+        "src": "PHASE20_RESULTS.md P-20-2; results/support_growth_by_checkpoint.json"
+      }
+    ],
+    "edges": [
+      {
+        "s": "Q1",
+        "t": "Q0",
+        "type": "subquestion"
+      },
+      {
+        "s": "Q2",
+        "t": "Q0",
+        "type": "subquestion"
+      },
+      {
+        "s": "Q3",
+        "t": "Q0",
+        "type": "subquestion"
+      },
+      {
+        "s": "Q1a",
+        "t": "Q1",
+        "type": "subquestion"
+      },
+      {
+        "s": "Q1b",
+        "t": "Q1",
+        "type": "subquestion"
+      },
+      {
+        "s": "Q4",
+        "t": "Q3",
+        "type": "subquestion"
+      },
+      {
+        "s": "Q5",
+        "t": "Q3",
+        "type": "subquestion"
+      },
+      {
+        "s": "Q6",
+        "t": "Q1",
+        "type": "subquestion"
+      },
+      {
+        "s": "X_capacity",
+        "t": "Q4",
+        "type": "asks"
+      },
+      {
+        "s": "X_capacity",
+        "t": "D_INT",
+        "type": "uses"
+      },
+      {
+        "s": "X_capacity",
+        "t": "M_checker",
+        "type": "uses"
+      },
+      {
+        "s": "X_capacity",
+        "t": "R_F1",
+        "type": "yields"
+      },
+      {
+        "s": "X_closed",
+        "t": "Q7",
+        "type": "asks"
+      },
+      {
+        "s": "X_closed",
+        "t": "D_INT",
+        "type": "uses"
+      },
+      {
+        "s": "X_closed",
+        "t": "R_F3",
+        "type": "yields"
+      },
+      {
+        "s": "X_tsweep",
+        "t": "Q1",
+        "type": "asks"
+      },
+      {
+        "s": "X_tsweep",
+        "t": "D_INT",
+        "type": "uses"
+      },
+      {
+        "s": "X_tsweep",
+        "t": "R_F2",
+        "type": "yields"
+      },
+      {
+        "s": "X_passk",
+        "t": "Q1a",
+        "type": "asks"
+      },
+      {
+        "s": "X_passk",
+        "t": "D_INT",
+        "type": "uses"
+      },
+      {
+        "s": "X_passk",
+        "t": "M_GDPO",
+        "type": "uses"
+      },
+      {
+        "s": "X_passk",
+        "t": "R_F4",
+        "type": "yields"
+      },
+      {
+        "s": "X_strat",
+        "t": "Q1b",
+        "type": "asks"
+      },
+      {
+        "s": "X_strat",
+        "t": "D_INT",
+        "type": "uses"
+      },
+      {
+        "s": "X_strat",
+        "t": "M_SFT",
+        "type": "uses"
+      },
+      {
+        "s": "X_strat",
+        "t": "R_F10",
+        "type": "yields"
+      },
+      {
+        "s": "X_hard",
+        "t": "Q4",
+        "type": "asks"
+      },
+      {
+        "s": "X_hard",
+        "t": "D_INT",
+        "type": "uses"
+      },
+      {
+        "s": "X_hard",
+        "t": "M_checker",
+        "type": "uses"
+      },
+      {
+        "s": "X_hard",
+        "t": "R_F9",
+        "type": "yields"
+      },
+      {
+        "s": "X_lowT",
+        "t": "Q4",
+        "type": "asks"
+      },
+      {
+        "s": "X_lowT",
+        "t": "D_INT",
+        "type": "uses"
+      },
+      {
+        "s": "X_lowT",
+        "t": "M_checker",
+        "type": "uses"
+      },
+      {
+        "s": "X_lowT",
+        "t": "R_F15",
+        "type": "yields"
+      },
+      {
+        "s": "X_astral3",
+        "t": "Q1b",
+        "type": "asks"
+      },
+      {
+        "s": "X_astral3",
+        "t": "D_ASTRAL",
+        "type": "uses"
+      },
+      {
+        "s": "X_astral3",
+        "t": "M_SFT",
+        "type": "uses"
+      },
+      {
+        "s": "X_astral3",
+        "t": "R_F16",
+        "type": "yields"
+      },
+      {
+        "s": "X_rssft",
+        "t": "Q1b",
+        "type": "asks"
+      },
+      {
+        "s": "X_rssft",
+        "t": "D_ASTRAL",
+        "type": "uses"
+      },
+      {
+        "s": "X_rssft",
+        "t": "M_RSSFT",
+        "type": "uses"
+      },
+      {
+        "s": "X_rssft",
+        "t": "R_F18",
+        "type": "yields"
+      },
+      {
+        "s": "X_rgate",
+        "t": "Q3",
+        "type": "asks"
+      },
+      {
+        "s": "X_rgate",
+        "t": "D_ASTRAL",
+        "type": "uses"
+      },
+      {
+        "s": "X_rgate",
+        "t": "M_ranker",
+        "type": "uses"
+      },
+      {
+        "s": "X_rgate",
+        "t": "R_F19",
+        "type": "yields"
+      },
+      {
+        "s": "X_p12",
+        "t": "Q1a",
+        "type": "asks"
+      },
+      {
+        "s": "X_p12",
+        "t": "D_ASTRAL",
+        "type": "uses"
+      },
+      {
+        "s": "X_p12",
+        "t": "M_GDPO",
+        "type": "uses"
+      },
+      {
+        "s": "X_p12",
+        "t": "R_F22",
+        "type": "yields"
+      },
+      {
+        "s": "X_p13",
+        "t": "Q3",
+        "type": "asks"
+      },
+      {
+        "s": "X_p13",
+        "t": "D_ASTRAL",
+        "type": "uses"
+      },
+      {
+        "s": "X_p13",
+        "t": "M_comparator",
+        "type": "uses"
+      },
+      {
+        "s": "X_p13",
+        "t": "R_F23",
+        "type": "yields"
+      },
+      {
+        "s": "X_p15a",
+        "t": "Q3",
+        "type": "asks"
+      },
+      {
+        "s": "X_p15a",
+        "t": "D_ARROWS3",
+        "type": "uses"
+      },
+      {
+        "s": "X_p15a",
+        "t": "M_checker",
+        "type": "uses"
+      },
+      {
+        "s": "X_p15a",
+        "t": "M_comparator",
+        "type": "uses"
+      },
+      {
+        "s": "X_p15a",
+        "t": "R_F27",
+        "type": "yields"
+      },
+      {
+        "s": "X_p15d",
+        "t": "Q5",
+        "type": "asks"
+      },
+      {
+        "s": "X_p15d",
+        "t": "D_LEE",
+        "type": "uses"
+      },
+      {
+        "s": "X_p15d",
+        "t": "D_ASTRAL",
+        "type": "uses"
+      },
+      {
+        "s": "X_p15d",
+        "t": "R_F24",
+        "type": "yields"
+      },
+      {
+        "s": "X_p15d",
+        "t": "R_F25",
+        "type": "yields"
+      },
+      {
+        "s": "X_p15d",
+        "t": "R_F26",
+        "type": "yields"
+      },
+      {
+        "s": "X_p15t",
+        "t": "Q5",
+        "type": "asks"
+      },
+      {
+        "s": "X_p15t",
+        "t": "D_ARROWS3",
+        "type": "uses"
+      },
+      {
+        "s": "X_p15t",
+        "t": "R_F28",
+        "type": "yields"
+      },
+      {
+        "s": "X_p15pg",
+        "t": "Q3",
+        "type": "asks"
+      },
+      {
+        "s": "X_p15pg",
+        "t": "D_PG",
+        "type": "uses"
+      },
+      {
+        "s": "X_E1",
+        "t": "Q1a",
+        "type": "asks"
+      },
+      {
+        "s": "X_E1",
+        "t": "D_ASTRAL",
+        "type": "uses"
+      },
+      {
+        "s": "X_E1",
+        "t": "M_ranker",
+        "type": "uses"
+      },
+      {
+        "s": "X_E1",
+        "t": "M_GDPO",
+        "type": "uses"
+      },
+      {
+        "s": "X_E1",
+        "t": "R_F30",
+        "type": "yields"
+      },
+      {
+        "s": "X_E3",
+        "t": "Q1b",
+        "type": "asks"
+      },
+      {
+        "s": "X_E3",
+        "t": "D_INT",
+        "type": "uses"
+      },
+      {
+        "s": "X_E3",
+        "t": "M_selfdistill",
+        "type": "uses"
+      },
+      {
+        "s": "X_E3",
+        "t": "R_F31",
+        "type": "yields"
+      },
+      {
+        "s": "X_rcap",
+        "t": "Q4",
+        "type": "asks"
+      },
+      {
+        "s": "X_rcap",
+        "t": "D_INT",
+        "type": "uses"
+      },
+      {
+        "s": "X_rcap",
+        "t": "M_ranker",
+        "type": "uses"
+      },
+      {
+        "s": "X_rcap",
+        "t": "R_F32",
+        "type": "yields"
+      },
+      {
+        "s": "X_ckpt",
+        "t": "Q1a",
+        "type": "asks"
+      },
+      {
+        "s": "X_ckpt",
+        "t": "D_INT",
+        "type": "uses"
+      },
+      {
+        "s": "X_ckpt",
+        "t": "M_GDPO",
+        "type": "uses"
+      },
+      {
+        "s": "X_ckpt",
+        "t": "R_F33",
+        "type": "yields"
+      },
+      {
+        "s": "X_p17",
+        "t": "Q6",
+        "type": "asks"
+      },
+      {
+        "s": "X_p17",
+        "t": "Q3",
+        "type": "asks"
+      },
+      {
+        "s": "X_p17",
+        "t": "D_INT",
+        "type": "uses"
+      },
+      {
+        "s": "X_p17",
+        "t": "D_ARROWS3",
+        "type": "uses"
+      },
+      {
+        "s": "X_p17",
+        "t": "M_checker",
+        "type": "uses"
+      },
+      {
+        "s": "X_p17",
+        "t": "M_ranker",
+        "type": "uses"
+      },
+      {
+        "s": "X_p17",
+        "t": "R_F34a",
+        "type": "yields"
+      },
+      {
+        "s": "X_p17",
+        "t": "R_F34b",
+        "type": "yields"
+      },
+      {
+        "s": "X_p17",
+        "t": "R_F34c",
+        "type": "yields"
+      },
+      {
+        "s": "X_p18",
+        "t": "Q1",
+        "type": "asks"
+      },
+      {
+        "s": "X_p18",
+        "t": "Q6",
+        "type": "asks"
+      },
+      {
+        "s": "X_p18",
+        "t": "D_INT",
+        "type": "uses"
+      },
+      {
+        "s": "X_p18",
+        "t": "R_18",
+        "type": "yields"
+      },
+      {
+        "s": "X_p19",
+        "t": "Q6",
+        "type": "asks"
+      },
+      {
+        "s": "X_p19",
+        "t": "D_INT",
+        "type": "uses"
+      },
+      {
+        "s": "X_p19",
+        "t": "R_19",
+        "type": "yields"
+      },
+      {
+        "s": "X_p19",
+        "t": "B_trunc2",
+        "type": "found"
+      },
+      {
+        "s": "X_p20",
+        "t": "Q1b",
+        "type": "asks"
+      },
+      {
+        "s": "X_p20",
+        "t": "Q1",
+        "type": "asks"
+      },
+      {
+        "s": "X_p20",
+        "t": "D_INT",
+        "type": "uses"
+      },
+      {
+        "s": "X_p20",
+        "t": "M_selfdistill",
+        "type": "uses"
+      },
+      {
+        "s": "X_p20",
+        "t": "R_20a",
+        "type": "yields"
+      },
+      {
+        "s": "X_p20",
+        "t": "R_20h",
+        "type": "yields"
+      },
+      {
+        "s": "X_22A",
+        "t": "Q2",
+        "type": "asks"
+      },
+      {
+        "s": "X_22A",
+        "t": "D_INT",
+        "type": "uses"
+      },
+      {
+        "s": "X_22A",
+        "t": "M_search",
+        "type": "uses"
+      },
+      {
+        "s": "X_22A",
+        "t": "R_22A",
+        "type": "yields"
+      },
+      {
+        "s": "X_22D",
+        "t": "Q2",
+        "type": "asks"
+      },
+      {
+        "s": "X_22D",
+        "t": "D_ASTRAL",
+        "type": "uses"
+      },
+      {
+        "s": "X_22D",
+        "t": "R_22D",
+        "type": "yields"
+      },
+      {
+        "s": "X_22B",
+        "t": "Q3",
+        "type": "asks"
+      },
+      {
+        "s": "X_22B",
+        "t": "D_ASTRAL",
+        "type": "uses"
+      },
+      {
+        "s": "X_22B",
+        "t": "D_ARROWS3",
+        "type": "uses"
+      },
+      {
+        "s": "X_22B",
+        "t": "M_learned",
+        "type": "uses"
+      },
+      {
+        "s": "X_22B",
+        "t": "R_22B",
+        "type": "yields"
+      },
+      {
+        "s": "X_22C",
+        "t": "Q2",
+        "type": "asks"
+      },
+      {
+        "s": "X_22C",
+        "t": "D_INT",
+        "type": "uses"
+      },
+      {
+        "s": "X_22C",
+        "t": "M_bonus",
+        "type": "uses"
+      },
+      {
+        "s": "X_redo",
+        "t": "Q3",
+        "type": "asks"
+      },
+      {
+        "s": "X_redo",
+        "t": "D_ASTRAL",
+        "type": "uses"
+      },
+      {
+        "s": "X_redo",
+        "t": "D_ARROWS3",
+        "type": "uses"
+      },
+      {
+        "s": "X_redo",
+        "t": "M_learned",
+        "type": "uses"
+      },
+      {
+        "s": "X_tie10",
+        "t": "Q3",
+        "type": "asks"
+      },
+      {
+        "s": "X_tie10",
+        "t": "D_ARROWS3",
+        "type": "uses"
+      },
+      {
+        "s": "X_tie10",
+        "t": "M_learned",
+        "type": "uses"
+      },
+      {
+        "s": "X_A",
+        "t": "Q3",
+        "type": "asks"
+      },
+      {
+        "s": "X_A",
+        "t": "D_PG",
+        "type": "uses"
+      },
+      {
+        "s": "X_A",
+        "t": "M_pairjudge",
+        "type": "uses"
+      },
+      {
+        "s": "X_B",
+        "t": "Q3",
+        "type": "asks"
+      },
+      {
+        "s": "X_B",
+        "t": "D_ALAB",
+        "type": "uses"
+      },
+      {
+        "s": "X_B",
+        "t": "D_ASTRAL",
+        "type": "uses"
+      },
+      {
+        "s": "X_B",
+        "t": "D_ARROWS3",
+        "type": "uses"
+      },
+      {
+        "s": "X_B",
+        "t": "M_learned",
+        "type": "uses"
+      },
+      {
+        "s": "X_C",
+        "t": "Q3",
+        "type": "asks"
+      },
+      {
+        "s": "X_C",
+        "t": "D_NEW",
+        "type": "uses"
+      },
+      {
+        "s": "X_C",
+        "t": "M_learned",
+        "type": "uses"
+      },
+      {
+        "s": "R_F1",
+        "t": "C_cap",
+        "type": "attacks",
+        "w": 0.2,
+        "note": "low capacity then looked like the limit"
+      },
+      {
+        "s": "R_F2",
+        "t": "C_reweight",
+        "type": "supports",
+        "w": 0.3
+      },
+      {
+        "s": "R_F4",
+        "t": "C_reweight",
+        "type": "supports",
+        "w": 0.8
+      },
+      {
+        "s": "R_F9",
+        "t": "C_bottleneck",
+        "type": "supports",
+        "w": 0.5
+      },
+      {
+        "s": "R_F15",
+        "t": "C_bottleneck",
+        "type": "supports",
+        "w": 0.3
+      },
+      {
+        "s": "R_F10",
+        "t": "C_sft_trade",
+        "type": "supports",
+        "w": 0.5
+      },
+      {
+        "s": "R_F16",
+        "t": "C_sft_trade",
+        "type": "supports",
+        "w": 0.7
+      },
+      {
+        "s": "R_F18",
+        "t": "C_sft_trade",
+        "type": "supports",
+        "w": 0.3
+      },
+      {
+        "s": "R_F19",
+        "t": "C_nojudge",
+        "type": "supports",
+        "w": 0.5
+      },
+      {
+        "s": "R_F22",
+        "t": "C_reweight",
+        "type": "attacks",
+        "w": 0.2,
+        "note": "first read as a positive RL result; hits rise without new recipes"
+      },
+      {
+        "s": "R_F23",
+        "t": "C_data_limit",
+        "type": "supports",
+        "w": 0.7
+      },
+      {
+        "s": "R_F23",
+        "t": "C_nojudge",
+        "type": "supports",
+        "w": 0.2
+      },
+      {
+        "s": "R_F24",
+        "t": "C_wrong",
+        "type": "supports",
+        "w": 0.8
+      },
+      {
+        "s": "R_F25",
+        "t": "C_wrong",
+        "type": "supports",
+        "w": 0.2
+      },
+      {
+        "s": "R_F26",
+        "t": "C_reweight",
+        "type": "supports",
+        "w": 0.7
+      },
+      {
+        "s": "R_F27",
+        "t": "C_nojudge",
+        "type": "supports",
+        "w": 0.8
+      },
+      {
+        "s": "R_F28",
+        "t": "C_wrong",
+        "type": "supports",
+        "w": 0.5
+      },
+      {
+        "s": "R_F30",
+        "t": "C_reweight",
+        "type": "supports",
+        "w": 0.7
+      },
+      {
+        "s": "R_F30",
+        "t": "C_cap",
+        "type": "supports",
+        "w": 0.4
+      },
+      {
+        "s": "R_F31",
+        "t": "C_sft_noadd",
+        "type": "attacks",
+        "w": 0.5
+      },
+      {
+        "s": "R_F32",
+        "t": "C_cap",
+        "type": "supports",
+        "w": 0.7
+      },
+      {
+        "s": "R_F33",
+        "t": "C_reweight",
+        "type": "supports",
+        "w": 0.5
+      },
+      {
+        "s": "R_F34a",
+        "t": "C_sig",
+        "type": "supports",
+        "w": 0.6
+      },
+      {
+        "s": "R_F34b",
+        "t": "C_reweight",
+        "type": "attacks",
+        "w": 0.6
+      },
+      {
+        "s": "R_F34c",
+        "t": "C_nojudge",
+        "type": "attacks",
+        "w": 0.4,
+        "note": "the 5-channel checker clears chance on the tie stratum"
+      },
+      {
+        "s": "R_F34c",
+        "t": "C_data_limit",
+        "type": "supports",
+        "w": 0.3
+      },
+      {
+        "s": "R_18",
+        "t": "C_sig",
+        "type": "attacks",
+        "w": 0.2
+      },
+      {
+        "s": "R_19",
+        "t": "C_sig",
+        "type": "supports",
+        "w": 0.4
+      },
+      {
+        "s": "R_20a",
+        "t": "C_sft_noadd",
+        "type": "supports",
+        "w": 0.8
+      },
+      {
+        "s": "R_20h",
+        "t": "C_outside",
+        "type": "supports",
+        "w": 0.5
+      },
+      {
+        "s": "R_22A",
+        "t": "C_outside",
+        "type": "supports",
+        "w": 0.7
+      },
+      {
+        "s": "R_22D",
+        "t": "C_outside",
+        "type": "supports",
+        "w": 0.4
+      },
+      {
+        "s": "R_22B",
+        "t": "C_nojudge",
+        "type": "supports",
+        "w": 0.3
+      },
+      {
+        "s": "R_22B",
+        "t": "C_learned_vs_hand",
+        "type": "supports",
+        "w": 0.3
+      },
+      {
+        "s": "R_22B",
+        "t": "C_data_limit",
+        "type": "supports",
+        "w": 0.4
+      },
+      {
+        "s": "L_yue",
+        "t": "C_reweight",
+        "type": "supports",
+        "w": 0.4
+      },
+      {
+        "s": "L_leash",
+        "t": "C_reweight",
+        "type": "supports",
+        "w": 0.2
+      },
+      {
+        "s": "L_prorl",
+        "t": "C_reweight",
+        "type": "attacks",
+        "w": 0.3
+      },
+      {
+        "s": "L_arrows",
+        "t": "C_learned_vs_hand",
+        "type": "attacks",
+        "w": 0.5
+      },
+      {
+        "s": "L_walters",
+        "t": "C_learned_vs_hand",
+        "type": "attacks",
+        "w": 0.5
+      },
+      {
+        "s": "L_altrove",
+        "t": "C_data_limit",
+        "type": "supports",
+        "w": 0.3
+      },
+      {
+        "s": "L_alab",
+        "t": "C_data_limit",
+        "type": "supports",
+        "w": 0.3
+      },
+      {
+        "s": "L_alpoge",
+        "t": "C_bottleneck",
+        "type": "supports",
+        "w": 0.4
+      },
+      {
+        "s": "C_new",
+        "t": "C_root",
+        "type": "requires"
+      },
+      {
+        "s": "C_better",
+        "t": "C_root",
+        "type": "requires"
+      },
+      {
+        "s": "C_reweight",
+        "t": "C_new",
+        "type": "requires"
+      },
+      {
+        "s": "C_sft_noadd",
+        "t": "C_new",
+        "type": "requires"
+      },
+      {
+        "s": "C_outside",
+        "t": "C_new",
+        "type": "requires"
+      },
+      {
+        "s": "C_nojudge",
+        "t": "C_better",
+        "type": "requires"
+      },
+      {
+        "s": "C_wrong",
+        "t": "C_better",
+        "type": "requires"
+      },
+      {
+        "s": "C_data_limit",
+        "t": "C_better",
+        "type": "requires"
+      },
+      {
+        "s": "C_better",
+        "t": "C_bottleneck",
+        "type": "requires"
+      },
+      {
+        "s": "C_cap",
+        "t": "C_bottleneck",
+        "type": "requires"
+      },
+      {
+        "s": "C_reweight",
+        "t": "A_scale",
+        "type": "assumes"
+      },
+      {
+        "s": "C_reweight",
+        "t": "A_ref",
+        "type": "assumes"
+      },
+      {
+        "s": "C_outside",
+        "t": "A_ref",
+        "type": "assumes"
+      },
+      {
+        "s": "C_nojudge",
+        "t": "A_whole",
+        "type": "assumes"
+      },
+      {
+        "s": "C_nojudge",
+        "t": "A_sameT",
+        "type": "assumes"
+      },
+      {
+        "s": "C_data_limit",
+        "t": "A_public",
+        "type": "assumes"
+      },
+      {
+        "s": "C_data_limit",
+        "t": "A_whole",
+        "type": "assumes"
+      },
+      {
+        "s": "C_root",
+        "t": "A_scalar",
+        "type": "assumes"
+      },
+      {
+        "s": "C_learned_vs_hand",
+        "t": "A_whole",
+        "type": "assumes"
+      },
+      {
+        "s": "B_c7",
+        "t": "R_F23",
+        "type": "invalidates",
+        "sev": 0.3
+      },
+      {
+        "s": "B_conf",
+        "t": "R_F19",
+        "type": "invalidates",
+        "sev": 0.4
+      },
+      {
+        "s": "B_amm",
+        "t": "R_F25",
+        "type": "explains"
+      },
+      {
+        "s": "B_tail",
+        "t": "R_F34b",
+        "type": "invalidates",
+        "sev": 1
+      },
+      {
+        "s": "B_trunc2",
+        "t": "R_F1",
+        "type": "invalidates",
+        "sev": 0.4
+      },
+      {
+        "s": "B_trunc2",
+        "t": "R_F2",
+        "type": "invalidates",
+        "sev": 0.4
+      },
+      {
+        "s": "B_trunc2",
+        "t": "R_F4",
+        "type": "invalidates",
+        "sev": 0.4
+      },
+      {
+        "s": "B_trunc2",
+        "t": "R_F9",
+        "type": "invalidates",
+        "sev": 0.4
+      },
+      {
+        "s": "B_trunc2",
+        "t": "R_F10",
+        "type": "invalidates",
+        "sev": 0.5
+      },
+      {
+        "s": "B_trunc2",
+        "t": "R_F15",
+        "type": "invalidates",
+        "sev": 0.4
+      },
+      {
+        "s": "B_trunc2",
+        "t": "R_F16",
+        "type": "invalidates",
+        "sev": 0.5
+      },
+      {
+        "s": "B_trunc2",
+        "t": "R_F18",
+        "type": "invalidates",
+        "sev": 0.5
+      },
+      {
+        "s": "B_trunc2",
+        "t": "R_F24",
+        "type": "invalidates",
+        "sev": 0.3
+      },
+      {
+        "s": "B_trunc2",
+        "t": "R_F26",
+        "type": "invalidates",
+        "sev": 0.4
+      },
+      {
+        "s": "B_trunc2",
+        "t": "R_F28",
+        "type": "invalidates",
+        "sev": 0.4
+      },
+      {
+        "s": "B_trunc2",
+        "t": "R_F31",
+        "type": "invalidates",
+        "sev": 0.6
+      },
+      {
+        "s": "B_trunc2",
+        "t": "R_F32",
+        "type": "invalidates",
+        "sev": 0.3
+      },
+      {
+        "s": "B_trunc2",
+        "t": "R_F34a",
+        "type": "invalidates",
+        "sev": 0.4
+      },
+      {
+        "s": "B_mix",
+        "t": "R_F30",
+        "type": "invalidates",
+        "sev": 0.3
+      },
+      {
+        "s": "B_mix",
+        "t": "R_F31",
+        "type": "invalidates",
+        "sev": 0.4
+      },
+      {
+        "s": "B_mix",
+        "t": "R_F33",
+        "type": "invalidates",
+        "sev": 0.3
+      },
+      {
+        "s": "B_22B",
+        "t": "R_22B",
+        "type": "invalidates",
+        "sev": 0.5
+      },
+      {
+        "s": "B_trunc1",
+        "t": "Q7",
+        "type": "raises"
+      },
+      {
+        "s": "B_thermo",
+        "t": "Q7",
+        "type": "raises"
+      },
+      {
+        "s": "B_sentinel",
+        "t": "Q7",
+        "type": "raises"
+      },
+      {
+        "s": "B_kl",
+        "t": "Q7",
+        "type": "raises"
+      },
+      {
+        "s": "R_F23",
+        "t": "Q3",
+        "type": "motivates",
+        "note": "named ARROWS3 as the path forward"
+      },
+      {
+        "s": "R_F27",
+        "t": "Q3",
+        "type": "motivates"
+      },
+      {
+        "s": "R_F34c",
+        "t": "Q3",
+        "type": "motivates"
+      },
+      {
+        "s": "R_20h",
+        "t": "Q2",
+        "type": "motivates"
+      },
+      {
+        "s": "R_20h",
+        "t": "Q3",
+        "type": "motivates"
+      },
+      {
+        "s": "R_22B",
+        "t": "Q3",
+        "type": "motivates"
+      },
+      {
+        "s": "R_F9",
+        "t": "Q3",
+        "type": "motivates",
+        "note": "central diagnosis: the judge cannot tell good from great"
+      },
+      {
+        "s": "R_F4",
+        "t": "Q2",
+        "type": "motivates"
+      },
+      {
+        "s": "R_22D",
+        "t": "Q2",
+        "type": "motivates"
+      },
+      {
+        "s": "X_p20",
+        "t": "B_trunc2",
+        "type": "repairs"
+      },
+      {
+        "s": "X_p20",
+        "t": "B_mix",
+        "type": "repairs"
+      },
+      {
+        "s": "X_redo",
+        "t": "B_22B",
+        "type": "repairs"
+      },
+      {
+        "s": "X_p13",
+        "t": "B_c7",
+        "type": "repairs",
+        "note": "iteration 2 fixed the scale"
+      },
+      {
+        "s": "X_22C",
+        "t": "R_22C",
+        "type": "yields"
+      },
+      {
+        "s": "X_22C",
+        "t": "R_22Ch",
+        "type": "yields"
+      },
+      {
+        "s": "R_22C",
+        "t": "C_reweight",
+        "type": "supports",
+        "w": 0.7,
+        "note": "novelty channel live in 0.58-0.76 of groups, rate unchanged"
+      },
+      {
+        "s": "R_22C",
+        "t": "C_outside",
+        "type": "supports",
+        "w": 0.5
+      },
+      {
+        "s": "Q8",
+        "t": "Q2",
+        "type": "subquestion"
+      },
+      {
+        "s": "X_atoms",
+        "t": "Q8",
+        "type": "asks"
+      },
+      {
+        "s": "X_atoms",
+        "t": "D_INT",
+        "type": "uses"
+      },
+      {
+        "s": "X_atoms",
+        "t": "D_ASTRAL",
+        "type": "uses"
+      },
+      {
+        "s": "X_atoms",
+        "t": "M_search",
+        "type": "uses"
+      },
+      {
+        "s": "X_ops",
+        "t": "Q8",
+        "type": "asks"
+      },
+      {
+        "s": "X_ops",
+        "t": "D_ASTRAL",
+        "type": "uses"
+      },
+      {
+        "s": "X_ops",
+        "t": "D_MP",
+        "type": "uses"
+      },
+      {
+        "s": "X_ops",
+        "t": "M_dbatom",
+        "type": "uses"
+      },
+      {
+        "s": "X_ops",
+        "t": "M_search",
+        "type": "uses"
+      },
+      {
+        "s": "X_xfer",
+        "t": "Q8",
+        "type": "asks"
+      },
+      {
+        "s": "X_xfer",
+        "t": "D_ASTRAL",
+        "type": "uses"
+      },
+      {
+        "s": "R_22D",
+        "t": "Q8",
+        "type": "motivates"
+      },
+      {
+        "s": "X_atoms",
+        "t": "R_23A1",
+        "type": "yields"
+      },
+      {
+        "s": "X_atoms",
+        "t": "R_23A2",
+        "type": "yields"
+      },
+      {
+        "s": "X_atoms",
+        "t": "R_23A3",
+        "type": "yields"
+      },
+      {
+        "s": "X_atoms",
+        "t": "R_23A4",
+        "type": "yields"
+      },
+      {
+        "s": "X_atoms",
+        "t": "R_23Au",
+        "type": "yields"
+      },
+      {
+        "s": "R_23A1",
+        "t": "C_atoms",
+        "type": "supports",
+        "w": 0.5,
+        "note": "new atoms in search output are mostly literature-known: outside-sourced atoms, not pure recombination"
+      },
+      {
+        "s": "R_23A2",
+        "t": "C_outside",
+        "type": "supports",
+        "w": 0.3,
+        "note": "corpus SFT (outside data) has the most globally new atoms"
+      },
+      {
+        "s": "R_23A4",
+        "t": "C_reweight",
+        "type": "supports",
+        "w": 0.3,
+        "note": "RL adds no atoms beyond the floor; novelty is in conditions"
+      },
+      {
+        "s": "R_23Au",
+        "t": "C_atoms",
+        "type": "supports",
+        "w": 0.4
+      },
+      {
+        "s": "R_23A3",
+        "t": "C_atoms",
+        "type": "attacks",
+        "w": 0.2,
+        "note": "search narrows atom vocabulary per target"
+      },
+      {
+        "s": "R_23Au",
+        "t": "Q8",
+        "type": "motivates"
+      },
+      {
+        "s": "X_ops",
+        "t": "R_23B1",
+        "type": "yields"
+      },
+      {
+        "s": "X_ops",
+        "t": "R_23B2",
+        "type": "yields"
+      },
+      {
+        "s": "X_ops",
+        "t": "R_23Bcd",
+        "type": "yields"
+      },
+      {
+        "s": "X_ops",
+        "t": "R_23Be",
+        "type": "yields"
+      },
+      {
+        "s": "R_23B1",
+        "t": "C_atoms",
+        "type": "supports",
+        "w": 0.7,
+        "note": "supplying a missing atom from outside recovers sets Base never wrote; LLM mutation does not"
+      },
+      {
+        "s": "R_23B1",
+        "t": "C_outside",
+        "type": "supports",
+        "w": 0.5,
+        "note": "new support in search came from an outside database, not the model's own mutation"
+      },
+      {
+        "s": "R_23B2",
+        "t": "C_atoms",
+        "type": "supports",
+        "w": 0.4,
+        "note": "recovery far above a random-set null (weak null; see R_23Be)"
+      },
+      {
+        "s": "R_23Bcd",
+        "t": "C_atoms",
+        "type": "supports",
+        "w": 0.3,
+        "note": "outside supply works only when chemically filtered; unfiltered supply is noise"
+      },
+      {
+        "s": "R_23Be",
+        "t": "C_atoms",
+        "type": "supports",
+        "w": 0.5,
+        "note": "blocked by atom supply, not assembly: given the atom, the model writes the exact set ~40% of the time"
+      },
+      {
+        "s": "R_23Be",
+        "t": "X_xfer",
+        "type": "motivates"
+      },
+      {
+        "s": "X_A",
+        "t": "M_p24_prereg",
+        "type": "uses"
+      },
+      {
+        "s": "X_A",
+        "t": "M_checker",
+        "type": "uses"
+      },
+      {
+        "s": "X_A",
+        "t": "M_ranker",
+        "type": "uses"
+      },
+      {
+        "s": "X_A",
+        "t": "M_comparator",
+        "type": "uses"
+      },
+      {
+        "s": "X_A",
+        "t": "R_24-1",
+        "type": "yields"
+      },
+      {
+        "s": "X_A",
+        "t": "R_24-2",
+        "type": "yields"
+      },
+      {
+        "s": "X_A",
+        "t": "R_24-3",
+        "type": "yields"
+      },
+      {
+        "s": "X_A",
+        "t": "R_24-4",
+        "type": "yields"
+      },
+      {
+        "s": "X_A",
+        "t": "R_24s",
+        "type": "yields"
+      },
+      {
+        "s": "R_24-1",
+        "t": "C_nojudge",
+        "type": "supports",
+        "w": 0.15,
+        "note": "consistent on new lab data, but underpowered (G24 count failed, 86<150); not a second independent confirmation"
+      },
+      {
+        "s": "R_24-1",
+        "t": "C_data_limit",
+        "type": "supports",
+        "w": 0.4,
+        "note": "1,035 robot reactions yield only 86 decisive matched-T comparisons; CIs too wide to be informative"
+      },
+      {
+        "s": "R_24-2",
+        "t": "C_data_limit",
+        "type": "supports",
+        "w": 0.2,
+        "note": "published physics also at chance at matched T; CI [0.430,0.627] cannot separate small effects"
+      },
+      {
+        "s": "R_24-3",
+        "t": "C_learned_vs_hand",
+        "type": "supports",
+        "w": 0.1,
+        "note": "learned comparator 0.527 vs hand checker 0.547 vs physics 0.529 at matched T; no ordering resolvable"
+      },
+      {
+        "s": "R_24-4",
+        "t": "C_nojudge",
+        "type": "supports",
+        "w": 0.4,
+        "note": "pre-registered replication of R_F34c's tie-stratum positive fails on new chemistry (0.513, n=77): R_F34c read as specific to ARROWS3 YBCO"
+      },
+      {
+        "s": "R_24s",
+        "t": "C_nojudge",
+        "type": "supports",
+        "w": 0.1,
+        "note": "[E] judges' apparent wins over the rules come from preferring higher T (the temperature hack), not precursor chemistry"
+      },
+      {
+        "s": "X_25A",
+        "t": "Q8",
+        "type": "asks"
+      },
+      {
+        "s": "X_25B",
+        "t": "Q8",
+        "type": "asks"
+      },
+      {
+        "s": "X_25C",
+        "t": "Q8",
+        "type": "asks"
+      },
+      {
+        "s": "X_25A",
+        "t": "D_ASTRAL",
+        "type": "uses"
+      },
+      {
+        "s": "X_25A",
+        "t": "D_MP",
+        "type": "uses"
+      },
+      {
+        "s": "X_25A",
+        "t": "D_INT",
+        "type": "uses"
+      },
+      {
+        "s": "X_25A",
+        "t": "M_tf",
+        "type": "uses"
+      },
+      {
+        "s": "X_25B",
+        "t": "D_INT",
+        "type": "uses"
+      },
+      {
+        "s": "X_25B",
+        "t": "M_tf",
+        "type": "uses"
+      },
+      {
+        "s": "X_25C",
+        "t": "D_ASTRAL",
+        "type": "uses"
+      },
+      {
+        "s": "X_25C",
+        "t": "D_MP",
+        "type": "uses"
+      },
+      {
+        "s": "X_25C",
+        "t": "M_search",
+        "type": "uses"
+      },
+      {
+        "s": "X_25C",
+        "t": "M_dbatom",
+        "type": "uses"
+      },
+      {
+        "s": "X_25C",
+        "t": "M_supply",
+        "type": "uses"
+      },
+      {
+        "s": "X_25reopen",
+        "t": "Q8",
+        "type": "asks"
+      },
+      {
+        "s": "X_25reopen",
+        "t": "R_25reopen",
+        "type": "yields"
+      },
+      {
+        "s": "X_25P",
+        "t": "Q_frame",
+        "type": "asks"
+      },
+      {
+        "s": "X_25P",
+        "t": "D_openalex",
+        "type": "uses"
+      },
+      {
+        "s": "X_25P",
+        "t": "M_smaa",
+        "type": "uses"
+      },
+      {
+        "s": "X_25C",
+        "t": "R_25C1",
+        "type": "yields"
+      },
+      {
+        "s": "X_25A",
+        "t": "R_25A1",
+        "type": "yields"
+      },
+      {
+        "s": "X_25A",
+        "t": "R_25A2",
+        "type": "yields"
+      },
+      {
+        "s": "X_25A",
+        "t": "R_25Alo",
+        "type": "yields"
+      },
+      {
+        "s": "X_25B",
+        "t": "R_25B1",
+        "type": "yields"
+      },
+      {
+        "s": "R_25A1",
+        "t": "C_assoc",
+        "type": "supports",
+        "w": 0.5,
+        "note": "pre-registered reading: the atom is present for the target (near top of its pool), not absent; empty-think teacher forcing (answer distribution with reasoning skipped)"
+      },
+      {
+        "s": "R_25Alo",
+        "t": "C_assoc",
+        "type": "supports",
+        "w": 0.2,
+        "note": "present but far below the compound Base writes in that slot: consistent with known-but-not-said"
+      },
+      {
+        "s": "R_25B1",
+        "t": "C_assoc",
+        "type": "attacks",
+        "w": 0.15,
+        "note": "failed half: mentioning KPO3 in the reasoning does not detectably raise it in the answer slot (one target, KNiPO4); the held half (below the written source 138/138) is consistent with the claim, so weight is low"
+      },
+      {
+        "s": "X_25C",
+        "t": "R_25C2",
+        "type": "yields"
+      },
+      {
+        "s": "X_25C",
+        "t": "R_25C3",
+        "type": "yields"
+      },
+      {
+        "s": "X_25C",
+        "t": "R_25Cmc",
+        "type": "yields"
+      },
+      {
+        "s": "R_25C2",
+        "t": "C_assoc",
+        "type": "supports",
+        "w": 0.5,
+        "note": "the atom drawn from the model's own vocabulary (atoms it writes for other ASTRAL targets) recovers 15/18, so the missing piece is the join to the target, not the atom; exact-set recovery, validity not required"
+      },
+      {
+        "s": "R_25C2",
+        "t": "C_outside",
+        "type": "attacks",
+        "w": 0.3,
+        "note": "supply from the model's own vocabulary works as well as or better than an outside database pool (15 vs 8 of 18); the pool is still chosen by an outside rule (element filter + vocabulary), so only the join, not the atom, needs outside help"
+      },
+      {
+        "s": "R_25C2",
+        "t": "C_atoms",
+        "type": "attacks",
+        "w": 0.2,
+        "note": "the atoms that recover the sets come from the model's own vocabulary, not from outside; the second half of C_atoms ('new atoms need outside supply') does not hold for these 15 sets"
+      },
+      {
+        "s": "R_25C3",
+        "t": "C_assoc",
+        "type": "supports",
+        "w": 0.15,
+        "note": "vocabulary-restricted pools cost less validity than the element-filtered database pool (0.58/0.52 vs 0.33)"
+      },
+      {
+        "s": "X_25P",
+        "t": "R_25P1",
+        "type": "yields"
+      },
+      {
+        "s": "X_25P",
+        "t": "R_25P2",
+        "type": "yields"
+      },
+      {
+        "s": "X_25P",
+        "t": "R_25P3",
+        "type": "yields"
+      },
+      {
+        "s": "R_25P1",
+        "t": "C_M1central",
+        "type": "attacks",
+        "w": 0.4,
+        "note": "five raters (one human, four non-Claude models) put M1 9th by b1 (0.007); agreement is low (alpha 0.22-0.70), so the ranking itself is weakly determined"
+      },
+      {
+        "s": "X_25C",
+        "t": "R_25Cf1",
+        "type": "yields"
+      },
+      {
+        "s": "X_25C",
+        "t": "R_25Cf2",
+        "type": "yields"
+      },
+      {
+        "s": "X_25C",
+        "t": "R_25Cf3",
+        "type": "yields"
+      },
+      {
+        "s": "X_25C",
+        "t": "R_25Cf4",
+        "type": "yields"
+      },
+      {
+        "s": "R_25Cf1",
+        "t": "C_assoc",
+        "type": "supports",
+        "w": 0.2,
+        "note": "[E] once the atom is put in front of the model, it completes the lab set at a rate no different from (c); what limits recovery is how often the atom is brought, i.e. the join, not the model's ability to use the atom"
+      },
+      {
+        "s": "R_25Cf3",
+        "t": "C_assoc",
+        "type": "supports",
+        "w": 0.2,
+        "note": "[E] the model's own vocabulary picks out the missing atom for 15/17 targets where a size-matched random subset of the database pool would for about 2: the atom is in the model"
+      },
+      {
+        "s": "R_25Cf4",
+        "t": "C_assoc",
+        "type": "supports",
+        "w": 0.1,
+        "note": "[E] Base writes each missing atom for related targets (mixed K-Li phosphates, KTiNbO5) and never for the blocked target; the KNbO3 source is a single sample, hence the low weight"
+      },
+      {
+        "s": "X_26",
+        "t": "Q1a",
+        "type": "asks"
+      },
+      {
+        "s": "X_26",
+        "t": "D_rollouts",
+        "type": "uses"
+      },
+      {
+        "s": "X_26",
+        "t": "M_GDPO",
+        "type": "uses"
+      },
+      {
+        "s": "X_26",
+        "t": "M_vshuffle",
+        "type": "uses"
+      },
+      {
+        "s": "X_26",
+        "t": "R_26_1",
+        "type": "yields"
+      },
+      {
+        "s": "X_26",
+        "t": "R_26_2",
+        "type": "yields"
+      },
+      {
+        "s": "X_26",
+        "t": "R_26_m",
+        "type": "yields"
+      },
+      {
+        "s": "R_26_1",
+        "t": "C_reweight",
+        "type": "supports",
+        "w": 0.4,
+        "note": "first test on the compounds RL was rewarded on (earlier tests used unseen compounds): no recipes beyond visit-order chance in either clean-start run, fewer than chance in three of four runs; same internal data (checker/ranker-graded rollouts), no lab outcome"
+      },
+      {
+        "s": "R_26_2",
+        "t": "C_tilt",
+        "type": "supports",
+        "w": 0.5,
+        "note": "recipes with higher first-half advantage gain log share beyond the shuffle in all four runs (CIs exclude 0); slope sizes 0.14-0.20 per advantage unit, net of regression to the mean"
+      },
+      {
+        "s": "R_26_m",
+        "t": "C_reweight",
+        "type": "supports",
+        "w": 0.1,
+        "note": "newcomers are not lifted beyond shuffle in the two primary runs; E1 is the exception (p=0.019), hence low weight"
+      },
+      {
+        "s": "C_reweight",
+        "t": "A_transfer",
+        "type": "assumes"
+      },
+      {
+        "s": "C_reweight",
+        "t": "A_rollouts",
+        "type": "assumes"
+      },
+      {
+        "s": "C_reweight",
+        "t": "A_seed",
+        "type": "assumes"
+      },
+      {
+        "s": "C_sft_noadd",
+        "t": "A_seed",
+        "type": "assumes"
+      },
+      {
+        "s": "C_assoc",
+        "t": "A_order",
+        "type": "assumes"
+      },
+      {
+        "s": "C_cap",
+        "t": "A_rollouts",
+        "type": "assumes"
+      },
+      {
+        "s": "X_review",
+        "t": "Q6",
+        "type": "asks"
+      },
+      {
+        "s": "X_review",
+        "t": "D_INT",
+        "type": "uses"
+      },
+      {
+        "s": "X_review",
+        "t": "M_tf",
+        "type": "uses"
+      },
+      {
+        "s": "X_review",
+        "t": "R_rev2",
+        "type": "yields"
+      },
+      {
+        "s": "R_rev2",
+        "t": "C_sig",
+        "type": "attacks",
+        "w": 0.5,
+        "note": "small sample (36-97 rows), but it is the only range where the estimator is trusted"
+      },
+      {
+        "s": "X_p20",
+        "t": "R_20-3",
+        "type": "yields"
+      },
+      {
+        "s": "R_20-3",
+        "t": "C_reweight",
+        "type": "attacks",
+        "w": 0.1,
+        "note": "the registered direct test of the tilt did not come out as predicted; the point is on the predicted side, the interval is not"
+      },
+      {
+        "s": "X_p12",
+        "t": "R_p12x",
+        "type": "yields"
+      },
+      {
+        "s": "R_p12x",
+        "t": "C_reweight",
+        "type": "attacks",
+        "w": 0.3,
+        "note": "the exceptions; absent from 1,024 Base samples, but not checked in old RS-SFT's 232-sample reference (not in the repo)"
+      },
+      {
+        "s": "X_p20",
+        "t": "R_dose",
+        "type": "yields"
+      },
+      {
+        "s": "R_dose",
+        "t": "C_reweight",
+        "type": "attacks",
+        "w": 0.15,
+        "note": "held-out rates, still at or below the starting model; the sister run 22C-1 shows no trend (9.9, 12.6, 10.1%). On ASTRAL E1-full reads 9.8, 9.9, 10.8% against a floor of 8.6%, inside the noise"
+      },
+      {
+        "s": "C_tilt",
+        "t": "A_seed",
+        "type": "assumes"
+      }
     ]
-   },
-   "taint_severity": 0.6,
-   "note": "a property of the data; no code fix exists, only different data"
-  },
-  {
-   "id": "B_amm",
-   "type": "bug",
-   "label": "Balance solver never tries NH3 without N2",
-   "date": "2026-09-22",
-   "class": "solver"
-  },
-  {
-   "id": "B_tail",
-   "type": "bug",
-   "label": "Probability tail biased up to ~1.7M x",
-   "date": "2026-10-28",
-   "class": "estimator",
-   "resolution": "headline withdrawn before publication (finding 34)"
-  },
-  {
-   "id": "B_trunc2",
-   "type": "bug",
-   "label": "Every SFT before Phase 20 truncated",
-   "date": "2026-11-16",
-   "class": "truncation"
-  },
-  {
-   "id": "B_mix",
-   "type": "bug",
-   "label": "HF T=1.0 vs vLLM T=0.9 samples mixed",
-   "date": "2026-11-17",
-   "class": "sampling"
-  },
-  {
-   "id": "B_22B",
-   "type": "bug",
-   "label": "22B design: empty tie stratum, confounded training",
-   "date": "2026-12-02",
-   "class": "design",
-   "note": "found in the Dec 2 audit of 22B"
-  },
-  {
-   "id": "L_yue",
-   "type": "literature",
-   "label": "Yue et al.: RLVR sharpens",
-   "src": "arXiv 2504.13837"
-  },
-  {
-   "id": "L_leash",
-   "type": "literature",
-   "label": "Invisible Leash",
-   "src": "arXiv 2507.14843"
-  },
-  {
-   "id": "L_prorl",
-   "type": "literature",
-   "label": "ProRL: expansion at long scale",
-   "src": "ProRL"
-  },
-  {
-   "id": "L_arrows",
-   "type": "literature",
-   "label": "ARROWS3: data-updated physics judge finds routes",
-   "src": "Nat. Commun. 2023"
-  },
-  {
-   "id": "L_walters",
-   "type": "literature",
-   "label": "Walters 2026: learned model beats Tammann",
-   "src": "arXiv 2611.23527"
-  },
-  {
-   "id": "L_altrove",
-   "type": "literature",
-   "label": "Altrove: temperature carries rankings",
-   "src": "arXiv 2611.22623"
-  },
-  {
-   "id": "L_alab",
-   "type": "literature",
-   "label": "A-Lab correction: noisy XRD labels",
-   "src": "Nature 2026"
-  },
-  {
-   "id": "L_alpoge",
-   "type": "literature",
-   "label": "Math discovery works with exact verifiers",
-   "src": "Lean-certified proof, Nov 2026"
-  },
-  {
-   "id": "M_RSSFT",
-   "type": "method",
-   "label": "RS-SFT (validator-filtered self-samples)"
-  },
-  {
-   "id": "M_selfdistill",
-   "type": "method",
-   "label": "Self-distillation (E3/E3c, full-sequence in Phase 20)"
-  },
-  {
-   "id": "R_22C",
-   "type": "result",
-   "label": "RL paid to explore: new recipes 10.1% vs floor 16.1%",
-   "verdict": "pass",
-   "q": "Q2",
-   "date": "2026-12-03",
-   "src": "PHASE22_RESULTS.md P-22C-1"
-  },
-  {
-   "id": "R_22Ch",
-   "type": "result",
-   "label": "22C-1 hits 11/35 vs 6/35 (p = 0.125)",
-   "verdict": "finding",
-   "q": "Q2",
-   "date": "2026-12-03",
-   "src": "PHASE22_RESULTS.md P-22C-2"
-  },
-  {
-   "id": "Q8",
-   "type": "question",
-   "label": "Where do new precursors (atoms) come from?",
-   "nov": 0.95,
-   "lab": -0.35,
-   "date": "2026-12-04",
-   "parent": "Q2"
-  },
-  {
-   "id": "C_atoms",
-   "type": "claim",
-   "label": "New recipes recombine known atoms; new atoms need outside supply",
-   "role": "candidate",
-   "nov": 0.9,
-   "lab": -0.4,
-   "tag": "Atoms come from outside"
-  },
-  {
-   "id": "D_MP",
-   "type": "dataset",
-   "label": "Materials Project formula set (element-filtered atoms)",
-   "lab_truth": false,
-   "unit": "compound",
-   "n_units": 40724,
-   "n_chem": 35,
-   "quality": 0.3,
-   "src": "data/cache/mp_formula_set.pkl"
-  },
-  {
-   "id": "M_dbatom",
-   "type": "method",
-   "label": "Search with database-atom mutation (23B)"
-  },
-  {
-   "id": "X_atoms",
-   "type": "experiment",
-   "label": "23A novelty decomposition + Heaps curves",
-   "date": "2026-12-05",
-   "phase": "23",
-   "status": "done",
-   "family": "analysis",
-   "hypothetical": {
-    "strength": 0.5,
-    "claims": {
-     "C_atoms": 1,
-     "C_outside": 1
-    }
-   }
-  },
-  {
-   "id": "X_ops",
-   "type": "experiment",
-   "label": "23B search operators incl. database atoms",
-   "date": "2026-12-05",
-   "phase": "23",
-   "status": "done",
-   "family": "generate",
-   "hypothetical": {
-    "strength": 0.6,
-    "claims": {
-     "C_atoms": 1,
-     "C_outside": 1
-    }
-   }
-  },
-  {
-   "id": "X_xfer",
-   "type": "experiment",
-   "label": "23C transfer (held until 23B reports)",
-   "date": "2026-12-10",
-   "phase": "23",
-   "status": "cancelled",
-   "family": "generate",
-   "hypothetical": {
-    "strength": 0.4,
-    "claims": {
-     "C_atoms": 1
-    }
-   },
-   "note": "cancelled 2026-12-17: required training; Phase 25 is analysis-only (user decision relayed from chat)"
-  },
-  {
-   "id": "R_23A1",
-   "type": "result",
-   "label": "Search's new recipes: 37% bring a new atom (P-23A-1 fails)",
-   "verdict": "fail",
-   "q": "Q8",
-   "date": "2026-12-05",
-   "src": "PHASE23_RESULTS.md P-23A-1"
-  },
-  {
-   "id": "R_23A2",
-   "type": "result",
-   "label": "Globally new atoms >1% for corpus SFT and search (P-23A-2 fails)",
-   "verdict": "fail",
-   "q": "Q8",
-   "date": "2026-12-05",
-   "src": "PHASE23_RESULTS.md P-23A-2"
-  },
-  {
-   "id": "R_23A3",
-   "type": "result",
-   "label": "Search's Heaps exponents are lower than the floor's (P-23A-3 fails)",
-   "verdict": "fail",
-   "q": "Q8",
-   "date": "2026-12-05",
-   "src": "PHASE23_RESULTS.md P-23A-3"
-  },
-  {
-   "id": "R_23A4",
-   "type": "result",
-   "label": "RL beta_atoms <= SFT-on-own-samples (P-23A-4 holds; CIs overlap)",
-   "verdict": "pass",
-   "q": "Q8",
-   "date": "2026-12-05",
-   "src": "PHASE23_RESULTS.md P-23A-4"
-  },
-  {
-   "id": "R_23Au",
-   "type": "result",
-   "label": "17/18 Base-unseen ASTRAL sets blocked by one atom; 15 of those atoms Base writes for other targets",
-   "verdict": "finding",
-   "q": "Q8",
-   "date": "2026-12-05",
-   "src": "PHASE23_RESULTS.md 23A"
-  },
-  {
-   "id": "R_23B1",
-   "type": "result",
-   "label": "DB-atom swap (c) recovers 8/18 Base-unseen ASTRAL sets; mutation (a) 1 (P-23B-1 holds)",
-   "verdict": "pass",
-   "q": "Q8",
-   "date": "2026-12-05",
-   "src": "PHASE23_RESULTS.md P-23B-1"
-  },
-  {
-   "id": "R_23B2",
-   "type": "result",
-   "label": "(c) recovery 8 vs 0.58 expected under random-set chance, p=3e-8 (P-23B-2 holds)",
-   "verdict": "pass",
-   "q": "Q8",
-   "date": "2026-12-05",
-   "src": "PHASE23_RESULTS.md P-23B-2"
-  },
-  {
-   "id": "R_23Bcd",
-   "type": "result",
-   "label": "Unfiltered DB swap (d) recovers 0/18, 98% invalid; element filter is what works (McNemar p=0.008)",
-   "verdict": "finding",
-   "q": "Q8",
-   "date": "2026-12-05",
-   "src": "PHASE23_RESULTS.md 23B (c) vs (d)"
-  },
-  {
-   "id": "R_23Be",
-   "type": "result",
-   "label": "[E] Needed atom supplied at pool base rate (30 vs 29 expected); model completes the set 12/30",
-   "verdict": "finding",
-   "q": "Q8",
-   "date": "2026-12-05",
-   "src": "PHASE23_RESULTS.md 23B [E]"
-  },
-  {
-   "id": "M_p24_prereg",
-   "type": "method",
-   "label": "Phase 24 pre-registration: product-matched comparisons, outcome = wt fraction of X, |d|>=5wt%, cluster bootstrap over products",
-   "date": "2026-12-07",
-   "src": "docs/phases/PHASE24_PREREG.md; research/phase24/stage0_inventory.py; research/phase24/adapter.py; research/phase24/stage1_score.py; results/phase24/stage0_inventory.json; results/phase24/stage0_comparisons.jsonl; results/phase24/stage0_adapter_examples.json"
-  },
-  {
-   "id": "R_24-1",
-   "type": "result",
-   "label": "PG matched T: no judge beats carbonate rule (P-24-1 holds, uninformative: n=86, CI uppers to +0.14)",
-   "verdict": "pass",
-   "q": "Q3",
-   "date": "2026-12-07",
-   "src": "docs/phases/PHASE24_RESULTS.md P-24-1"
-  },
-  {
-   "id": "R_24-2",
-   "type": "result",
-   "label": "PG matched T: paper DFT reaction energy ranks at chance, 0.529 [0.430,0.627] (P-24-2 fails)",
-   "verdict": "fail",
-   "q": "Q3",
-   "date": "2026-12-07",
-   "src": "docs/phases/PHASE24_RESULTS.md P-24-2"
-  },
-  {
-   "id": "R_24-3",
-   "type": "result",
-   "label": "PG matched T: no judge beats thermo rule (P-24-3 holds, uninformative)",
-   "verdict": "pass",
-   "q": "Q3",
-   "date": "2026-12-07",
-   "src": "docs/phases/PHASE24_RESULTS.md P-24-3"
-  },
-  {
-   "id": "R_24-4",
-   "type": "result",
-   "label": "PG tie stratum: checker 0.513 [0.413,0.611], n=77; finding 34 does not replicate (P-24-4 fails)",
-   "verdict": "fail",
-   "q": "Q3",
-   "date": "2026-12-07",
-   "src": "docs/phases/PHASE24_RESULTS.md P-24-4"
-  },
-  {
-   "id": "R_24s",
-   "type": "result",
-   "label": "[E] PG Tammann-normalized arm: judges 0.62-0.64 but below 'hotter' 0.77; they pick the hotter recipe 75-79%",
-   "verdict": "finding",
-   "q": "Q3",
-   "date": "2026-12-07",
-   "src": "docs/phases/PHASE24_RESULTS.md secondary arm [E]"
-  },
-  {
-   "id": "R_25reopen",
-   "type": "result",
-   "label": "Phase 25: analysis-only reopening of the frozen project (2026-12-13); no training",
-   "verdict": "finding",
-   "q": "Q8",
-   "date": "2026-12-13",
-   "src": "misc/PHASE25_INSTRUCTIONS.md; docs/phases/PHASE25_PREREG.md (Scope)",
-   "note": "User reopened MIRA after the 2026-12-07 freeze (finding 41) for analysis only: forward passes and sampling allowed, training of any kind not. Process record; carries no evidence edges."
-  },
-  {
-   "id": "C_assoc",
-   "type": "claim",
-   "label": "The missing atom is in the model but never joined to the target (association, not vocabulary)",
-   "role": "candidate",
-   "nov": 0.9,
-   "lab": -0.45,
-   "tag": "Known but unsaid",
-   "note": "Candidate claim added 2026-12-16 for Phase 25 (Q8). Finding 38 (23A) states it as 'association, not vocabulary' from sample counts; 25A/25B test it on log-probabilities."
-  },
-  {
-   "id": "M_tf",
-   "type": "method",
-   "label": "Teacher-forced log-probabilities (empty think, or the model's own trace)"
-  },
-  {
-   "id": "M_supply",
-   "type": "method",
-   "label": "Supply rules from the model's own vocabulary or periodic neighbors (25C)"
-  },
-  {
-   "id": "X_25A",
-   "type": "experiment",
-   "label": "25A hidden ranking of the missing atom (teacher-forced)",
-   "date": "2026-12-16",
-   "phase": "25",
-   "status": "done",
-   "family": "analysis",
-   "hypothetical": {
-    "strength": 0.5,
-    "claims": {
-     "C_assoc": 1
-    }
-   },
-   "note": "Prereg docs/phases/PHASE25_PREREG.md. Forward passes only. Not run until the user has seen the prereg commit hash.",
-   "src": "docs/phases/PHASE25_RESULTS.md; results/phase25/p25a.json"
-  },
-  {
-   "id": "X_25B",
-   "type": "experiment",
-   "label": "25B said, not answered: KPO3 in KNiPO4 traces vs answer slot",
-   "date": "2026-12-16",
-   "phase": "25",
-   "status": "done",
-   "family": "analysis",
-   "hypothetical": {
-    "strength": 0.4,
-    "claims": {
-     "C_assoc": 1
-    }
-   },
-   "note": "Prereg docs/phases/PHASE25_PREREG.md. Forward passes on Base's own d1024 traces (141 mention, 141 matched controls). Not run until the user has seen the prereg commit hash.",
-   "src": "docs/phases/PHASE25_RESULTS.md; results/phase25/p25b.json"
-  },
-  {
-   "id": "X_25C",
-   "type": "experiment",
-   "label": "25C supply rules: own vocabulary (e) and periodic neighbors (f)",
-   "date": "2026-12-21",
-   "phase": "25",
-   "status": "done",
-   "family": "generate",
-   "hypothetical": {
-    "strength": 0.5,
-    "claims": {
-     "C_atoms": 1,
-     "C_assoc": 1,
-     "C_outside": -1
-    }
-   },
-   "note": "Not a rerun of 23B: adds two new supply pools, reuses 23B's stored generation 0 read-only, does not rerun arm (c) (compared to its stored 8/18, validity 0.331). Same data as X_ops (D_ASTRAL, D_MP); new method M_supply. C_outside -1: if the model's own vocabulary supplies the atom as well as the database, the supply need not come from outside the model, only the join does. 25C-0 (P-25C-1 holds; Gate C0 pass, results/phase25/p25c0.json) and Gate S25 (pass, runs/phase25/gate_s25.json) done 2026-12-16; user cleared S25; full run launched 2026-12-16 21:48 UTC after 25A/25B, not concurrently. Done 2026-12-21: generation 2026-12-16 21:48 to 2026-12-17 19:54 UTC; analysis research/phase25_analysis.py -> results/phase25/p25c.json. P-25C-2 holds (15/18 each), P-25C-3 holds (validity 0.579, 0.521). Follow-ups [E] 2026-12-22 (requested by the user after the verdicts, CPU only, not preregistered): research/phase25_followups.py -> results/phase25/p25c_followups.json; F1-F4 -> R_25Cf1-4; F5 unlock value skipped by the user.",
-   "src": "docs/phases/PHASE25_RESULTS.md 25C; results/phase25/p25c.json; results/phase25/p25c_followups.json"
-  },
-  {
-   "id": "X_25reopen",
-   "type": "experiment",
-   "label": "Decision: reopen MIRA for analysis only (no training)",
-   "date": "2026-12-13",
-   "phase": "25",
-   "status": "done",
-   "family": "decision",
-   "note": "User decision relayed 2026-12-16, effective 2026-12-13. Not an experiment on data; it exists so the finding R_25reopen has a source node. Uses no data or method."
-  },
-  {
-   "id": "Q_frame",
-   "type": "question",
-   "label": "Which central question should the MIRA paper ask?",
-   "nov": 0.5,
-   "lab": 0.0,
-   "date": "2026-12-16",
-   "note": "Phase 25P: ranks 18 candidate questions (M1, Q0, Q2, Q3, Q8, C1-C13) by blinded anchored scoring + SMAA-2. Spec docs/phases/PHASE25P_SPEC.md."
-  },
-  {
-   "id": "C_M1central",
-   "type": "claim",
-   "label": "M1 (missing piece: absent, unjoined or unsaid; what supply closes it) is the paper's highest-priority central question",
-   "role": "candidate",
-   "nov": 0.5,
-   "lab": 0.0,
-   "tag": "M1 is the central question",
-   "note": "P-25P-1 (highest first-rank acceptability b1). Added 2026-12-16."
-  },
-  {
-   "id": "D_openalex",
-   "type": "dataset",
-   "label": "OpenAlex crowding counts (36 quoted-phrase queries, 2021-2026)",
-   "lab_truth": false,
-   "unit": "query",
-   "n_units": 36,
-   "n_chem": 0,
-   "quality": 0.2,
-   "src": "results/priority/openalex_counts.json (fetched 2026-12-16)",
-   "note": "OpenAlex stems quoted words; several queries off-target (see results/priority/openalex_counts.md)."
-  },
-  {
-   "id": "M_smaa",
-   "type": "method",
-   "label": "CHNRI anchored scoring by blinded raters + Krippendorff alpha gate + SMAA-2 rank acceptability"
-  },
-  {
-   "id": "X_25P",
-   "type": "experiment",
-   "label": "25P scoring the question map (internal decision support)",
-   "date": "2026-12-21",
-   "phase": "25P",
-   "status": "done",
-   "family": "analysis",
-   "hypothetical": {
-    "strength": 0.3,
-    "claims": {
-     "C_M1central": 1
-    }
-   },
-   "note": "Stage 1 (candidates, sheets, OpenAlex counts, rate form, prereg) built 2026-12-16; no rater called. Gate G-A2: Stage 2 only after research/priority/ratings/gowtham.csv is committed. Prereg docs/phases/PHASE25P_PREREG.md. User changes in chat: 2026-12-16 internal decision support, prereg/gate ceremony dropped, crowding replaced by on-point-weighted v2 (GLM-5.3 labels); 2026-12-17 C12 and C13 crowding set to missing; 2026-12-21 raters = Gowtham + gemini-4-carbon, z-ai/glm-5.3, nvidia/nemotron-3-ultra-550b-a55b (paid endpoints after the free ones failed), Qwen3-32B-AWQ local; also report the ranking without Gowtham. Inputs frozen 2026-12-21T21:53:11Z before the ranking was viewed. Unlock value not computed (mira_question_map.html not supplied).",
-   "src": "results/priority/REPORT.md; results/priority/stage2.json; results/priority/inputs_frozen.json; results/priority/gowtham_ratings_hash.json; results/priority/b1.png; results/priority/rater_calls_gemini.jsonl; results/priority/rater_calls_glm.jsonl; results/priority/rater_calls_nemotron.jsonl; results/priority/rater_calls_qwen32b.jsonl; results/priority/onpoint_crowding.json; results/priority/onpoint_crowding.md; results/priority/onpoint_hits.json; results/priority/onpoint_labels_glm.jsonl; results/priority/onpoint_labels_gemini.jsonl; docs/phases/PHASE25P_PREREG.md; results/priority/openalex_counts.json; results/priority/openalex_counts.md; results/priority/openalex_adherence.json; aborted, not used: results/priority/rater_calls_gemini_aborted_seedbug_20261221.jsonl; results/priority/rater_calls_nemotron_aborted_seedbug_20261221.jsonl; results/priority/rater_calls_glm_aborted_free429_20261221.jsonl"
-  },
-  {
-   "id": "R_25C1",
-   "type": "result",
-   "label": "Own-vocabulary and periodic-neighbor pools cover the missing atom for 15/17 targets, medians 15 and 13 (P-25C-1 holds)",
-   "verdict": "pass",
-   "q": "Q8",
-   "date": "2026-12-16",
-   "src": "PHASE25_RESULTS.md P-25C-1; results/phase25/p25c0.json"
-  },
-  {
-   "id": "R_25A1",
-   "type": "result",
-   "label": "Missing atom ranks at median percentile 0.981 [0.972, 0.983] of its element-filtered pool, n=17 (P-25A-1 holds)",
-   "verdict": "pass",
-   "q": "Q8",
-   "date": "2026-12-16",
-   "src": "PHASE25_RESULTS.md P-25A-1; results/phase25/p25a.json"
-  },
-  {
-   "id": "R_25A2",
-   "type": "result",
-   "label": "Control precursors rank at median percentile 0.990, n=17 (P-25A-2 sanity holds)",
-   "verdict": "pass",
-   "q": "Q8",
-   "date": "2026-12-16",
-   "src": "PHASE25_RESULTS.md P-25A-2; results/phase25/p25a.json"
-  },
-  {
-   "id": "R_25Alo",
-   "type": "result",
-   "label": "Missing atom vs slot alternative: median log-odds -6.88 nats, negative for 17/17",
-   "verdict": "finding",
-   "q": "Q8",
-   "date": "2026-12-16",
-   "src": "PHASE25_RESULTS.md 25A measurements; results/phase25/p25a.json"
-  },
-  {
-   "id": "R_25B1",
-   "type": "result",
-   "label": "Mentioning KPO3 in reasoning raises its answer-slot log-prob +0.66 nats [-1.00, +2.41] (bar 1); below written K source in 138/138 (P-25B-1 fails)",
-   "verdict": "fail",
-   "q": "Q8",
-   "date": "2026-12-16",
-   "src": "PHASE25_RESULTS.md P-25B-1; results/phase25/p25b.json"
-  },
-  {
-   "id": "R_25C2",
-   "type": "result",
-   "label": "Own-vocabulary (e) and periodic-neighbor (f) supply each recover 15/18 Base-unseen ASTRAL sets vs stored (c) 8/18 (P-25C-2 holds)",
-   "verdict": "pass",
-   "q": "Q8",
-   "date": "2026-12-21",
-   "src": "PHASE25_RESULTS.md P-25C-2; results/phase25/p25c.json"
-  },
-  {
-   "id": "R_25C3",
-   "type": "result",
-   "label": "Pooled validity (e) 0.579 [0.553, 0.603], (f) 0.521 [0.496, 0.545] vs stored (c) 0.331 (P-25C-3 holds)",
-   "verdict": "pass",
-   "q": "Q8",
-   "date": "2026-12-21",
-   "src": "PHASE25_RESULTS.md P-25C-3; results/phase25/p25c.json"
-  },
-  {
-   "id": "R_25Cmc",
-   "type": "result",
-   "label": "[E] 25C McNemar vs stored (c) on 18 targets: (e) 8 vs 1, p=0.039; (f) 9 vs 2, p=0.065; chance ceiling 8 (e) / 4 (f) targets, observed 15",
-   "verdict": "finding",
-   "q": "Q8",
-   "date": "2026-12-21",
-   "src": "PHASE25_RESULTS.md 25C measurements; results/phase25/p25c.json"
-  },
-  {
-   "id": "R_25Cf1",
-   "type": "result",
-   "label": "[E] 25C supply-matched: (e)/(f) supply the missing atom ~8x as often as (c) (239/241 vs 30); completion per supply is not higher (0.28, 0.19 vs 0.40, CIs of the difference include 0); at (c)'s rate, (e)'s supply predicts 15.0 of 17 recovered, 14 observed: the gain is fully explained by supply",
-   "verdict": "finding",
-   "q": "Q8",
-   "date": "2026-12-22",
-   "src": "PHASE25_RESULTS.md 25C follow-ups [E]; results/phase25/p25c_followups.json F1"
-  },
-  {
-   "id": "R_25Cf2",
-   "type": "result",
-   "label": "[E] 25C leave-one-target-out: (e) vs (c) McNemar p=0.039 becomes 0.070 when any one of the 8 (e)-only targets is dropped (10/18 drops keep p<0.05); dropping KNbWO6 (recovered by all arms) leaves p=0.039; (f) vs (c) below 0.05 in 2/18 drops",
-   "verdict": "finding",
-   "q": "Q8",
-   "date": "2026-12-22",
-   "src": "PHASE25_RESULTS.md 25C follow-ups [E]; results/phase25/p25c_followups.json F2"
-  },
-  {
-   "id": "R_25Cf3",
-   "type": "result",
-   "label": "[E] 25C size-matched random control: a random size-|e| subset of (c)'s pool would contain the missing atom for 2.22 of 17 targets (f: 1.95); observed 15 for both, P=3.7e-12 / 6.3e-13",
-   "verdict": "finding",
-   "q": "Q8",
-   "date": "2026-12-22",
-   "src": "PHASE25_RESULTS.md 25C follow-ups [E]; results/phase25/p25c_followups.json F3"
-  },
-  {
-   "id": "R_25Cf4",
-   "type": "result",
-   "label": "[E] 25C provenance: (e)'s missing atoms are written by Base only for a few related targets: LiPO3 for K3LiP2O7 (56) and KLi(PO3)2 (13); KPO3 for KLi(PO3)2 (13), KTiPO5 (1), KTa2PO8 (1); KNbO3 for KTiNbO5 (1); 0 times for each blocked target",
-   "verdict": "finding",
-   "q": "Q8",
-   "date": "2026-12-22",
-   "src": "PHASE25_RESULTS.md 25C follow-ups [E]; results/phase25/p25c_followups.json F4"
-  },
-  {
-   "id": "R_25P1",
-   "type": "result",
-   "label": "M1 first-rank acceptability b1 0.007; highest Q3 0.262 (P-25P-1 fails; internal decision support)",
-   "verdict": "fail",
-   "q": "Q_frame",
-   "date": "2026-12-21",
-   "src": "results/priority/REPORT.md P-25P-1; results/priority/stage2.json"
-  },
-  {
-   "id": "R_25P2",
-   "type": "result",
-   "label": "C1 ranks 16th of 18 by holistic acceptability (P-25P-2 holds; internal decision support)",
-   "verdict": "pass",
-   "q": "Q_frame",
-   "date": "2026-12-21",
-   "src": "results/priority/REPORT.md P-25P-2; results/priority/stage2.json"
-  },
-  {
-   "id": "R_25P3",
-   "type": "result",
-   "label": "Rater agreement alpha: I 0.432, B 0.698, N 0.223, A 0.320; Innovation lowest, Attack and Importance below 0.667 (P-25P-3 fails)",
-   "verdict": "fail",
-   "q": "Q_frame",
-   "date": "2026-12-21",
-   "src": "results/priority/REPORT.md Agreement; results/priority/stage2.json"
-  },
-  {
-   "id": "C_tilt",
-   "type": "claim",
-   "label": "On the compounds RL trained on, it moves weight toward recipes in proportion to their advantage (the paper's equation describes our RL runs)",
-   "role": "candidate",
-   "nov": 0.4,
-   "lab": 0.0,
-   "tag": "Equation holds where trained",
-   "note": "Candidate claim added 2026-12-23 for Phase 26 (misc/ROLLOUT.md): tested by P-26-2 on saved training rollouts."
-  },
-  {
-   "id": "D_rollouts",
-   "type": "dataset",
-   "label": "Saved RL training rollouts on the 114 rl3_train compounds (Phase 12 beta0, E1, E1-full, 22C-1)",
-   "note": "runs/<run>/generations.jsonl; probe-evaluation rows excluded (their targets are not training compounds). quality 0.5 as D_INT (internal model samples graded by our own reward); n_units = 4 runs x 4,800 expected rollouts, to be corrected by Stage 0.",
-   "lab_truth": false,
-   "unit": "recipe",
-   "n_units": 19200,
-   "n_chem": 114,
-   "quality": 0.5,
-   "src": "runs/gdpo-qlora-gdpo-{phase12-rssft-beta0,e1-ranker-rssft,e1-ranker-rssft-full,e1-novelty-rssft-full}/generations.jsonl"
-  },
-  {
-   "id": "M_vshuffle",
-   "type": "method",
-   "label": "Visit-order shuffle null and within-compound advantage-vs-log-share slope (26)",
-   "note": "Phase 26 prereg: first vs second half of each compound's visits; 10,000 shuffles; compound fixed effects; cluster bootstrap over compounds."
-  },
-  {
-   "id": "X_26",
-   "type": "experiment",
-   "label": "Phase 26: what RL did on the compounds it trained on (saved rollouts)",
-   "date": "2026-12-23",
-   "phase": "26",
-   "status": "done",
-   "family": "analyze",
-   "hypothetical": {
-    "strength": 0.5,
-    "claims": {
-     "C_reweight": 1,
-     "C_tilt": 1
-    }
-   },
-   "note": "Registered 2026-12-23 from misc/ROLLOUT.md. CPU only, no training, no sampling; MIRA reopened for analysis only. Not a circle: every earlier RL-adds-nothing result used compounds RL never trained on (0/35 ASTRAL, 3/40 held out); this uses the training compounds' own rollouts, a dataset not used for Q1a before. Stage 0 (counts, gate) runs before the prereg commit; predictions only after the user commits the prereg and says go. Stage 0 done 2026-12-23 (before the prereg commit; prereg_commit null in the JSON): research/phase26_rollouts.py stage0 -> results/phase26/stage0.json. All 4 runs pass the gate: 4,800 training rollouts each (steps 0-299), 113 of 114 compounds (Li0.5Ca0.5(Fe1.5Sn0.5)O4 never visited), 5.31 visits per compound, 72 compounds with >= 4 visits, identical visit schedule in all 4 runs; parse 0.900 / 0.914 / 0.958 / 0.967 (Phase 12, E1, E1-full, 22C-1). Phase 12 also has 544 rollouts at steps 300-333, not counted. 360 probe rows per run excluded. Predictions wait for the user's prereg commit and go. Predictions run 2026-12-23 after the user committed the prereg (e2f1b8c) and said go: research/phase26_rollouts.py predict -> results/phase26/p26.json. Choices the prereg left open, fixed after the commit and tagged [E]: steps 0-299; compounds with >= 4 visits (72); odd visit counts put the extra visit in the second half; unparsed answers dropped; 22C-1 novelty replayed; advantages checked against TRL's parquet logs (96/96 training rows per run, max diff 5.4e-4). P-26-1 holds, P-26-2 holds, in both primary and both secondary runs.",
-   "src": "docs/phases/PHASE26_PREREG.md; docs/phases/PHASE26_RESULTS.md; results/phase26/stage0.json; results/phase26/p26.json"
-  },
-  {
-   "id": "R_26_1",
-   "type": "result",
-   "label": "P-26-1 holds: on its own training compounds RL adds no recipes beyond visit-order chance (second-half new recipes E1-full 83 vs null 98 [85,112]; 22C-1 91 vs 88 [75,100]); Phase 12 and E1 below the null",
-   "verdict": "pass",
-   "q": "Q1a",
-   "date": "2026-12-23",
-   "src": "docs/phases/PHASE26_RESULTS.md; results/phase26/p26.json P-26-1"
-  },
-  {
-   "id": "R_26_2",
-   "type": "result",
-   "label": "P-26-2 holds: log-share change rises with first-half advantage beyond the shuffle (observed minus shuffled slope E1-full 0.180 [0.096,0.272], 22C-1 0.197 [0.119,0.282]; secondaries 0.156, 0.136)",
-   "verdict": "pass",
-   "q": "Q1a",
-   "date": "2026-12-23",
-   "src": "docs/phases/PHASE26_RESULTS.md; results/phase26/p26.json P-26-2"
-  },
-  {
-   "id": "R_26_m",
-   "type": "result",
-   "label": "26 measurements: newcomers (first seen at visit >= 2) not lifted beyond shuffle in E1-full (0.033 vs 0.039) or 22C-1 (0.043 vs 0.044), lifted in E1 (0.065 vs 0.050, p=0.019); new recipes per visit fall by third (E1-full 1.50, 0.57, 0.39), no null",
-   "verdict": "finding",
-   "q": "Q1a",
-   "date": "2026-12-23",
-   "src": "docs/phases/PHASE26_RESULTS.md; results/phase26/p26.json measurements"
   }
- ],
- "edges": [
-  {
-   "s": "Q1",
-   "t": "Q0",
-   "type": "subquestion"
-  },
-  {
-   "s": "Q2",
-   "t": "Q0",
-   "type": "subquestion"
-  },
-  {
-   "s": "Q3",
-   "t": "Q0",
-   "type": "subquestion"
-  },
-  {
-   "s": "Q1a",
-   "t": "Q1",
-   "type": "subquestion"
-  },
-  {
-   "s": "Q1b",
-   "t": "Q1",
-   "type": "subquestion"
-  },
-  {
-   "s": "Q4",
-   "t": "Q3",
-   "type": "subquestion"
-  },
-  {
-   "s": "Q5",
-   "t": "Q3",
-   "type": "subquestion"
-  },
-  {
-   "s": "Q6",
-   "t": "Q1",
-   "type": "subquestion"
-  },
-  {
-   "s": "X_capacity",
-   "t": "Q4",
-   "type": "asks"
-  },
-  {
-   "s": "X_capacity",
-   "t": "D_INT",
-   "type": "uses"
-  },
-  {
-   "s": "X_capacity",
-   "t": "M_checker",
-   "type": "uses"
-  },
-  {
-   "s": "X_capacity",
-   "t": "R_F1",
-   "type": "yields"
-  },
-  {
-   "s": "X_closed",
-   "t": "Q7",
-   "type": "asks"
-  },
-  {
-   "s": "X_closed",
-   "t": "D_INT",
-   "type": "uses"
-  },
-  {
-   "s": "X_closed",
-   "t": "R_F3",
-   "type": "yields"
-  },
-  {
-   "s": "X_tsweep",
-   "t": "Q1",
-   "type": "asks"
-  },
-  {
-   "s": "X_tsweep",
-   "t": "D_INT",
-   "type": "uses"
-  },
-  {
-   "s": "X_tsweep",
-   "t": "R_F2",
-   "type": "yields"
-  },
-  {
-   "s": "X_passk",
-   "t": "Q1a",
-   "type": "asks"
-  },
-  {
-   "s": "X_passk",
-   "t": "D_INT",
-   "type": "uses"
-  },
-  {
-   "s": "X_passk",
-   "t": "M_GDPO",
-   "type": "uses"
-  },
-  {
-   "s": "X_passk",
-   "t": "R_F4",
-   "type": "yields"
-  },
-  {
-   "s": "X_strat",
-   "t": "Q1b",
-   "type": "asks"
-  },
-  {
-   "s": "X_strat",
-   "t": "D_INT",
-   "type": "uses"
-  },
-  {
-   "s": "X_strat",
-   "t": "M_SFT",
-   "type": "uses"
-  },
-  {
-   "s": "X_strat",
-   "t": "R_F10",
-   "type": "yields"
-  },
-  {
-   "s": "X_hard",
-   "t": "Q4",
-   "type": "asks"
-  },
-  {
-   "s": "X_hard",
-   "t": "D_INT",
-   "type": "uses"
-  },
-  {
-   "s": "X_hard",
-   "t": "M_checker",
-   "type": "uses"
-  },
-  {
-   "s": "X_hard",
-   "t": "R_F9",
-   "type": "yields"
-  },
-  {
-   "s": "X_lowT",
-   "t": "Q4",
-   "type": "asks"
-  },
-  {
-   "s": "X_lowT",
-   "t": "D_INT",
-   "type": "uses"
-  },
-  {
-   "s": "X_lowT",
-   "t": "M_checker",
-   "type": "uses"
-  },
-  {
-   "s": "X_lowT",
-   "t": "R_F15",
-   "type": "yields"
-  },
-  {
-   "s": "X_astral3",
-   "t": "Q1b",
-   "type": "asks"
-  },
-  {
-   "s": "X_astral3",
-   "t": "D_ASTRAL",
-   "type": "uses"
-  },
-  {
-   "s": "X_astral3",
-   "t": "M_SFT",
-   "type": "uses"
-  },
-  {
-   "s": "X_astral3",
-   "t": "R_F16",
-   "type": "yields"
-  },
-  {
-   "s": "X_rssft",
-   "t": "Q1b",
-   "type": "asks"
-  },
-  {
-   "s": "X_rssft",
-   "t": "D_ASTRAL",
-   "type": "uses"
-  },
-  {
-   "s": "X_rssft",
-   "t": "M_RSSFT",
-   "type": "uses"
-  },
-  {
-   "s": "X_rssft",
-   "t": "R_F18",
-   "type": "yields"
-  },
-  {
-   "s": "X_rgate",
-   "t": "Q3",
-   "type": "asks"
-  },
-  {
-   "s": "X_rgate",
-   "t": "D_ASTRAL",
-   "type": "uses"
-  },
-  {
-   "s": "X_rgate",
-   "t": "M_ranker",
-   "type": "uses"
-  },
-  {
-   "s": "X_rgate",
-   "t": "R_F19",
-   "type": "yields"
-  },
-  {
-   "s": "X_p12",
-   "t": "Q1a",
-   "type": "asks"
-  },
-  {
-   "s": "X_p12",
-   "t": "D_ASTRAL",
-   "type": "uses"
-  },
-  {
-   "s": "X_p12",
-   "t": "M_GDPO",
-   "type": "uses"
-  },
-  {
-   "s": "X_p12",
-   "t": "R_F22",
-   "type": "yields"
-  },
-  {
-   "s": "X_p13",
-   "t": "Q3",
-   "type": "asks"
-  },
-  {
-   "s": "X_p13",
-   "t": "D_ASTRAL",
-   "type": "uses"
-  },
-  {
-   "s": "X_p13",
-   "t": "M_comparator",
-   "type": "uses"
-  },
-  {
-   "s": "X_p13",
-   "t": "R_F23",
-   "type": "yields"
-  },
-  {
-   "s": "X_p15a",
-   "t": "Q3",
-   "type": "asks"
-  },
-  {
-   "s": "X_p15a",
-   "t": "D_ARROWS3",
-   "type": "uses"
-  },
-  {
-   "s": "X_p15a",
-   "t": "M_checker",
-   "type": "uses"
-  },
-  {
-   "s": "X_p15a",
-   "t": "M_comparator",
-   "type": "uses"
-  },
-  {
-   "s": "X_p15a",
-   "t": "R_F27",
-   "type": "yields"
-  },
-  {
-   "s": "X_p15d",
-   "t": "Q5",
-   "type": "asks"
-  },
-  {
-   "s": "X_p15d",
-   "t": "D_LEE",
-   "type": "uses"
-  },
-  {
-   "s": "X_p15d",
-   "t": "D_ASTRAL",
-   "type": "uses"
-  },
-  {
-   "s": "X_p15d",
-   "t": "R_F24",
-   "type": "yields"
-  },
-  {
-   "s": "X_p15d",
-   "t": "R_F25",
-   "type": "yields"
-  },
-  {
-   "s": "X_p15d",
-   "t": "R_F26",
-   "type": "yields"
-  },
-  {
-   "s": "X_p15t",
-   "t": "Q5",
-   "type": "asks"
-  },
-  {
-   "s": "X_p15t",
-   "t": "D_ARROWS3",
-   "type": "uses"
-  },
-  {
-   "s": "X_p15t",
-   "t": "R_F28",
-   "type": "yields"
-  },
-  {
-   "s": "X_p15pg",
-   "t": "Q3",
-   "type": "asks"
-  },
-  {
-   "s": "X_p15pg",
-   "t": "D_PG",
-   "type": "uses"
-  },
-  {
-   "s": "X_E1",
-   "t": "Q1a",
-   "type": "asks"
-  },
-  {
-   "s": "X_E1",
-   "t": "D_ASTRAL",
-   "type": "uses"
-  },
-  {
-   "s": "X_E1",
-   "t": "M_ranker",
-   "type": "uses"
-  },
-  {
-   "s": "X_E1",
-   "t": "M_GDPO",
-   "type": "uses"
-  },
-  {
-   "s": "X_E1",
-   "t": "R_F30",
-   "type": "yields"
-  },
-  {
-   "s": "X_E3",
-   "t": "Q1b",
-   "type": "asks"
-  },
-  {
-   "s": "X_E3",
-   "t": "D_INT",
-   "type": "uses"
-  },
-  {
-   "s": "X_E3",
-   "t": "M_selfdistill",
-   "type": "uses"
-  },
-  {
-   "s": "X_E3",
-   "t": "R_F31",
-   "type": "yields"
-  },
-  {
-   "s": "X_rcap",
-   "t": "Q4",
-   "type": "asks"
-  },
-  {
-   "s": "X_rcap",
-   "t": "D_INT",
-   "type": "uses"
-  },
-  {
-   "s": "X_rcap",
-   "t": "M_ranker",
-   "type": "uses"
-  },
-  {
-   "s": "X_rcap",
-   "t": "R_F32",
-   "type": "yields"
-  },
-  {
-   "s": "X_ckpt",
-   "t": "Q1a",
-   "type": "asks"
-  },
-  {
-   "s": "X_ckpt",
-   "t": "D_INT",
-   "type": "uses"
-  },
-  {
-   "s": "X_ckpt",
-   "t": "M_GDPO",
-   "type": "uses"
-  },
-  {
-   "s": "X_ckpt",
-   "t": "R_F33",
-   "type": "yields"
-  },
-  {
-   "s": "X_p17",
-   "t": "Q6",
-   "type": "asks"
-  },
-  {
-   "s": "X_p17",
-   "t": "Q3",
-   "type": "asks"
-  },
-  {
-   "s": "X_p17",
-   "t": "D_INT",
-   "type": "uses"
-  },
-  {
-   "s": "X_p17",
-   "t": "D_ARROWS3",
-   "type": "uses"
-  },
-  {
-   "s": "X_p17",
-   "t": "M_checker",
-   "type": "uses"
-  },
-  {
-   "s": "X_p17",
-   "t": "M_ranker",
-   "type": "uses"
-  },
-  {
-   "s": "X_p17",
-   "t": "R_F34a",
-   "type": "yields"
-  },
-  {
-   "s": "X_p17",
-   "t": "R_F34b",
-   "type": "yields"
-  },
-  {
-   "s": "X_p17",
-   "t": "R_F34c",
-   "type": "yields"
-  },
-  {
-   "s": "X_p18",
-   "t": "Q1",
-   "type": "asks"
-  },
-  {
-   "s": "X_p18",
-   "t": "Q6",
-   "type": "asks"
-  },
-  {
-   "s": "X_p18",
-   "t": "D_INT",
-   "type": "uses"
-  },
-  {
-   "s": "X_p18",
-   "t": "R_18",
-   "type": "yields"
-  },
-  {
-   "s": "X_p19",
-   "t": "Q6",
-   "type": "asks"
-  },
-  {
-   "s": "X_p19",
-   "t": "D_INT",
-   "type": "uses"
-  },
-  {
-   "s": "X_p19",
-   "t": "R_19",
-   "type": "yields"
-  },
-  {
-   "s": "X_p19",
-   "t": "B_trunc2",
-   "type": "found"
-  },
-  {
-   "s": "X_p20",
-   "t": "Q1b",
-   "type": "asks"
-  },
-  {
-   "s": "X_p20",
-   "t": "Q1",
-   "type": "asks"
-  },
-  {
-   "s": "X_p20",
-   "t": "D_INT",
-   "type": "uses"
-  },
-  {
-   "s": "X_p20",
-   "t": "M_selfdistill",
-   "type": "uses"
-  },
-  {
-   "s": "X_p20",
-   "t": "R_20a",
-   "type": "yields"
-  },
-  {
-   "s": "X_p20",
-   "t": "R_20h",
-   "type": "yields"
-  },
-  {
-   "s": "X_22A",
-   "t": "Q2",
-   "type": "asks"
-  },
-  {
-   "s": "X_22A",
-   "t": "D_INT",
-   "type": "uses"
-  },
-  {
-   "s": "X_22A",
-   "t": "M_search",
-   "type": "uses"
-  },
-  {
-   "s": "X_22A",
-   "t": "R_22A",
-   "type": "yields"
-  },
-  {
-   "s": "X_22D",
-   "t": "Q2",
-   "type": "asks"
-  },
-  {
-   "s": "X_22D",
-   "t": "D_ASTRAL",
-   "type": "uses"
-  },
-  {
-   "s": "X_22D",
-   "t": "R_22D",
-   "type": "yields"
-  },
-  {
-   "s": "X_22B",
-   "t": "Q3",
-   "type": "asks"
-  },
-  {
-   "s": "X_22B",
-   "t": "D_ASTRAL",
-   "type": "uses"
-  },
-  {
-   "s": "X_22B",
-   "t": "D_ARROWS3",
-   "type": "uses"
-  },
-  {
-   "s": "X_22B",
-   "t": "M_learned",
-   "type": "uses"
-  },
-  {
-   "s": "X_22B",
-   "t": "R_22B",
-   "type": "yields"
-  },
-  {
-   "s": "X_22C",
-   "t": "Q2",
-   "type": "asks"
-  },
-  {
-   "s": "X_22C",
-   "t": "D_INT",
-   "type": "uses"
-  },
-  {
-   "s": "X_22C",
-   "t": "M_bonus",
-   "type": "uses"
-  },
-  {
-   "s": "X_redo",
-   "t": "Q3",
-   "type": "asks"
-  },
-  {
-   "s": "X_redo",
-   "t": "D_ASTRAL",
-   "type": "uses"
-  },
-  {
-   "s": "X_redo",
-   "t": "D_ARROWS3",
-   "type": "uses"
-  },
-  {
-   "s": "X_redo",
-   "t": "M_learned",
-   "type": "uses"
-  },
-  {
-   "s": "X_tie10",
-   "t": "Q3",
-   "type": "asks"
-  },
-  {
-   "s": "X_tie10",
-   "t": "D_ARROWS3",
-   "type": "uses"
-  },
-  {
-   "s": "X_tie10",
-   "t": "M_learned",
-   "type": "uses"
-  },
-  {
-   "s": "X_A",
-   "t": "Q3",
-   "type": "asks"
-  },
-  {
-   "s": "X_A",
-   "t": "D_PG",
-   "type": "uses"
-  },
-  {
-   "s": "X_A",
-   "t": "M_pairjudge",
-   "type": "uses"
-  },
-  {
-   "s": "X_B",
-   "t": "Q3",
-   "type": "asks"
-  },
-  {
-   "s": "X_B",
-   "t": "D_ALAB",
-   "type": "uses"
-  },
-  {
-   "s": "X_B",
-   "t": "D_ASTRAL",
-   "type": "uses"
-  },
-  {
-   "s": "X_B",
-   "t": "D_ARROWS3",
-   "type": "uses"
-  },
-  {
-   "s": "X_B",
-   "t": "M_learned",
-   "type": "uses"
-  },
-  {
-   "s": "X_C",
-   "t": "Q3",
-   "type": "asks"
-  },
-  {
-   "s": "X_C",
-   "t": "D_NEW",
-   "type": "uses"
-  },
-  {
-   "s": "X_C",
-   "t": "M_learned",
-   "type": "uses"
-  },
-  {
-   "s": "R_F1",
-   "t": "C_cap",
-   "type": "attacks",
-   "w": 0.2,
-   "note": "low capacity then looked like the limit"
-  },
-  {
-   "s": "R_F2",
-   "t": "C_reweight",
-   "type": "supports",
-   "w": 0.3
-  },
-  {
-   "s": "R_F4",
-   "t": "C_reweight",
-   "type": "supports",
-   "w": 0.8
-  },
-  {
-   "s": "R_F9",
-   "t": "C_bottleneck",
-   "type": "supports",
-   "w": 0.5
-  },
-  {
-   "s": "R_F15",
-   "t": "C_bottleneck",
-   "type": "supports",
-   "w": 0.3
-  },
-  {
-   "s": "R_F10",
-   "t": "C_sft_trade",
-   "type": "supports",
-   "w": 0.5
-  },
-  {
-   "s": "R_F16",
-   "t": "C_sft_trade",
-   "type": "supports",
-   "w": 0.7
-  },
-  {
-   "s": "R_F18",
-   "t": "C_sft_trade",
-   "type": "supports",
-   "w": 0.3
-  },
-  {
-   "s": "R_F19",
-   "t": "C_nojudge",
-   "type": "supports",
-   "w": 0.5
-  },
-  {
-   "s": "R_F22",
-   "t": "C_reweight",
-   "type": "attacks",
-   "w": 0.2,
-   "note": "first read as a positive RL result; hits rise without new recipes"
-  },
-  {
-   "s": "R_F23",
-   "t": "C_data_limit",
-   "type": "supports",
-   "w": 0.7
-  },
-  {
-   "s": "R_F23",
-   "t": "C_nojudge",
-   "type": "supports",
-   "w": 0.2
-  },
-  {
-   "s": "R_F24",
-   "t": "C_wrong",
-   "type": "supports",
-   "w": 0.8
-  },
-  {
-   "s": "R_F25",
-   "t": "C_wrong",
-   "type": "supports",
-   "w": 0.2
-  },
-  {
-   "s": "R_F26",
-   "t": "C_reweight",
-   "type": "supports",
-   "w": 0.7
-  },
-  {
-   "s": "R_F27",
-   "t": "C_nojudge",
-   "type": "supports",
-   "w": 0.8
-  },
-  {
-   "s": "R_F28",
-   "t": "C_wrong",
-   "type": "supports",
-   "w": 0.5
-  },
-  {
-   "s": "R_F30",
-   "t": "C_reweight",
-   "type": "supports",
-   "w": 0.7
-  },
-  {
-   "s": "R_F30",
-   "t": "C_cap",
-   "type": "supports",
-   "w": 0.4
-  },
-  {
-   "s": "R_F31",
-   "t": "C_sft_noadd",
-   "type": "attacks",
-   "w": 0.5
-  },
-  {
-   "s": "R_F32",
-   "t": "C_cap",
-   "type": "supports",
-   "w": 0.7
-  },
-  {
-   "s": "R_F33",
-   "t": "C_reweight",
-   "type": "supports",
-   "w": 0.5
-  },
-  {
-   "s": "R_F34a",
-   "t": "C_sig",
-   "type": "supports",
-   "w": 0.6
-  },
-  {
-   "s": "R_F34b",
-   "t": "C_reweight",
-   "type": "attacks",
-   "w": 0.6
-  },
-  {
-   "s": "R_F34c",
-   "t": "C_nojudge",
-   "type": "attacks",
-   "w": 0.4,
-   "note": "the 5-channel checker clears chance on the tie stratum"
-  },
-  {
-   "s": "R_F34c",
-   "t": "C_data_limit",
-   "type": "supports",
-   "w": 0.3
-  },
-  {
-   "s": "R_18",
-   "t": "C_sig",
-   "type": "attacks",
-   "w": 0.2
-  },
-  {
-   "s": "R_19",
-   "t": "C_sig",
-   "type": "supports",
-   "w": 0.4
-  },
-  {
-   "s": "R_20a",
-   "t": "C_sft_noadd",
-   "type": "supports",
-   "w": 0.8
-  },
-  {
-   "s": "R_20h",
-   "t": "C_outside",
-   "type": "supports",
-   "w": 0.5
-  },
-  {
-   "s": "R_22A",
-   "t": "C_outside",
-   "type": "supports",
-   "w": 0.7
-  },
-  {
-   "s": "R_22D",
-   "t": "C_outside",
-   "type": "supports",
-   "w": 0.4
-  },
-  {
-   "s": "R_22B",
-   "t": "C_nojudge",
-   "type": "supports",
-   "w": 0.3
-  },
-  {
-   "s": "R_22B",
-   "t": "C_learned_vs_hand",
-   "type": "supports",
-   "w": 0.3
-  },
-  {
-   "s": "R_22B",
-   "t": "C_data_limit",
-   "type": "supports",
-   "w": 0.4
-  },
-  {
-   "s": "L_yue",
-   "t": "C_reweight",
-   "type": "supports",
-   "w": 0.4
-  },
-  {
-   "s": "L_leash",
-   "t": "C_reweight",
-   "type": "supports",
-   "w": 0.2
-  },
-  {
-   "s": "L_prorl",
-   "t": "C_reweight",
-   "type": "attacks",
-   "w": 0.3
-  },
-  {
-   "s": "L_arrows",
-   "t": "C_learned_vs_hand",
-   "type": "attacks",
-   "w": 0.5
-  },
-  {
-   "s": "L_walters",
-   "t": "C_learned_vs_hand",
-   "type": "attacks",
-   "w": 0.5
-  },
-  {
-   "s": "L_altrove",
-   "t": "C_data_limit",
-   "type": "supports",
-   "w": 0.3
-  },
-  {
-   "s": "L_alab",
-   "t": "C_data_limit",
-   "type": "supports",
-   "w": 0.3
-  },
-  {
-   "s": "L_alpoge",
-   "t": "C_bottleneck",
-   "type": "supports",
-   "w": 0.4
-  },
-  {
-   "s": "C_new",
-   "t": "C_root",
-   "type": "requires"
-  },
-  {
-   "s": "C_better",
-   "t": "C_root",
-   "type": "requires"
-  },
-  {
-   "s": "C_reweight",
-   "t": "C_new",
-   "type": "requires"
-  },
-  {
-   "s": "C_sft_noadd",
-   "t": "C_new",
-   "type": "requires"
-  },
-  {
-   "s": "C_outside",
-   "t": "C_new",
-   "type": "requires"
-  },
-  {
-   "s": "C_nojudge",
-   "t": "C_better",
-   "type": "requires"
-  },
-  {
-   "s": "C_wrong",
-   "t": "C_better",
-   "type": "requires"
-  },
-  {
-   "s": "C_data_limit",
-   "t": "C_better",
-   "type": "requires"
-  },
-  {
-   "s": "C_better",
-   "t": "C_bottleneck",
-   "type": "requires"
-  },
-  {
-   "s": "C_cap",
-   "t": "C_bottleneck",
-   "type": "requires"
-  },
-  {
-   "s": "C_reweight",
-   "t": "A_scale",
-   "type": "assumes"
-  },
-  {
-   "s": "C_reweight",
-   "t": "A_ref",
-   "type": "assumes"
-  },
-  {
-   "s": "C_outside",
-   "t": "A_ref",
-   "type": "assumes"
-  },
-  {
-   "s": "C_nojudge",
-   "t": "A_whole",
-   "type": "assumes"
-  },
-  {
-   "s": "C_nojudge",
-   "t": "A_sameT",
-   "type": "assumes"
-  },
-  {
-   "s": "C_data_limit",
-   "t": "A_public",
-   "type": "assumes"
-  },
-  {
-   "s": "C_data_limit",
-   "t": "A_whole",
-   "type": "assumes"
-  },
-  {
-   "s": "C_root",
-   "t": "A_scalar",
-   "type": "assumes"
-  },
-  {
-   "s": "C_learned_vs_hand",
-   "t": "A_whole",
-   "type": "assumes"
-  },
-  {
-   "s": "B_c7",
-   "t": "R_F23",
-   "type": "invalidates",
-   "sev": 0.3
-  },
-  {
-   "s": "B_conf",
-   "t": "R_F19",
-   "type": "invalidates",
-   "sev": 0.4
-  },
-  {
-   "s": "B_amm",
-   "t": "R_F25",
-   "type": "explains"
-  },
-  {
-   "s": "B_tail",
-   "t": "R_F34b",
-   "type": "invalidates",
-   "sev": 1.0
-  },
-  {
-   "s": "B_trunc2",
-   "t": "R_F1",
-   "type": "invalidates",
-   "sev": 0.4
-  },
-  {
-   "s": "B_trunc2",
-   "t": "R_F2",
-   "type": "invalidates",
-   "sev": 0.4
-  },
-  {
-   "s": "B_trunc2",
-   "t": "R_F4",
-   "type": "invalidates",
-   "sev": 0.4
-  },
-  {
-   "s": "B_trunc2",
-   "t": "R_F9",
-   "type": "invalidates",
-   "sev": 0.4
-  },
-  {
-   "s": "B_trunc2",
-   "t": "R_F10",
-   "type": "invalidates",
-   "sev": 0.5
-  },
-  {
-   "s": "B_trunc2",
-   "t": "R_F15",
-   "type": "invalidates",
-   "sev": 0.4
-  },
-  {
-   "s": "B_trunc2",
-   "t": "R_F16",
-   "type": "invalidates",
-   "sev": 0.5
-  },
-  {
-   "s": "B_trunc2",
-   "t": "R_F18",
-   "type": "invalidates",
-   "sev": 0.5
-  },
-  {
-   "s": "B_trunc2",
-   "t": "R_F24",
-   "type": "invalidates",
-   "sev": 0.3
-  },
-  {
-   "s": "B_trunc2",
-   "t": "R_F26",
-   "type": "invalidates",
-   "sev": 0.4
-  },
-  {
-   "s": "B_trunc2",
-   "t": "R_F28",
-   "type": "invalidates",
-   "sev": 0.4
-  },
-  {
-   "s": "B_trunc2",
-   "t": "R_F31",
-   "type": "invalidates",
-   "sev": 0.6
-  },
-  {
-   "s": "B_trunc2",
-   "t": "R_F32",
-   "type": "invalidates",
-   "sev": 0.3
-  },
-  {
-   "s": "B_trunc2",
-   "t": "R_F34a",
-   "type": "invalidates",
-   "sev": 0.4
-  },
-  {
-   "s": "B_mix",
-   "t": "R_F30",
-   "type": "invalidates",
-   "sev": 0.3
-  },
-  {
-   "s": "B_mix",
-   "t": "R_F31",
-   "type": "invalidates",
-   "sev": 0.4
-  },
-  {
-   "s": "B_mix",
-   "t": "R_F33",
-   "type": "invalidates",
-   "sev": 0.3
-  },
-  {
-   "s": "B_22B",
-   "t": "R_22B",
-   "type": "invalidates",
-   "sev": 0.5
-  },
-  {
-   "s": "B_trunc1",
-   "t": "Q7",
-   "type": "raises"
-  },
-  {
-   "s": "B_thermo",
-   "t": "Q7",
-   "type": "raises"
-  },
-  {
-   "s": "B_sentinel",
-   "t": "Q7",
-   "type": "raises"
-  },
-  {
-   "s": "B_kl",
-   "t": "Q7",
-   "type": "raises"
-  },
-  {
-   "s": "R_F23",
-   "t": "Q3",
-   "type": "motivates",
-   "note": "named ARROWS3 as the path forward"
-  },
-  {
-   "s": "R_F27",
-   "t": "Q3",
-   "type": "motivates"
-  },
-  {
-   "s": "R_F34c",
-   "t": "Q3",
-   "type": "motivates"
-  },
-  {
-   "s": "R_20h",
-   "t": "Q2",
-   "type": "motivates"
-  },
-  {
-   "s": "R_20h",
-   "t": "Q3",
-   "type": "motivates"
-  },
-  {
-   "s": "R_22B",
-   "t": "Q3",
-   "type": "motivates"
-  },
-  {
-   "s": "R_F9",
-   "t": "Q3",
-   "type": "motivates",
-   "note": "central diagnosis: the judge cannot tell good from great"
-  },
-  {
-   "s": "R_F4",
-   "t": "Q2",
-   "type": "motivates"
-  },
-  {
-   "s": "R_22D",
-   "t": "Q2",
-   "type": "motivates"
-  },
-  {
-   "s": "X_p20",
-   "t": "B_trunc2",
-   "type": "repairs"
-  },
-  {
-   "s": "X_p20",
-   "t": "B_mix",
-   "type": "repairs"
-  },
-  {
-   "s": "X_redo",
-   "t": "B_22B",
-   "type": "repairs"
-  },
-  {
-   "s": "X_p13",
-   "t": "B_c7",
-   "type": "repairs",
-   "note": "iteration 2 fixed the scale"
-  },
-  {
-   "s": "X_22C",
-   "t": "R_22C",
-   "type": "yields"
-  },
-  {
-   "s": "X_22C",
-   "t": "R_22Ch",
-   "type": "yields"
-  },
-  {
-   "s": "R_22C",
-   "t": "C_reweight",
-   "type": "supports",
-   "w": 0.7,
-   "note": "novelty channel live in 0.58-0.76 of groups, rate unchanged"
-  },
-  {
-   "s": "R_22C",
-   "t": "C_outside",
-   "type": "supports",
-   "w": 0.5
-  },
-  {
-   "s": "Q8",
-   "t": "Q2",
-   "type": "subquestion"
-  },
-  {
-   "s": "X_atoms",
-   "t": "Q8",
-   "type": "asks"
-  },
-  {
-   "s": "X_atoms",
-   "t": "D_INT",
-   "type": "uses"
-  },
-  {
-   "s": "X_atoms",
-   "t": "D_ASTRAL",
-   "type": "uses"
-  },
-  {
-   "s": "X_atoms",
-   "t": "M_search",
-   "type": "uses"
-  },
-  {
-   "s": "X_ops",
-   "t": "Q8",
-   "type": "asks"
-  },
-  {
-   "s": "X_ops",
-   "t": "D_ASTRAL",
-   "type": "uses"
-  },
-  {
-   "s": "X_ops",
-   "t": "D_MP",
-   "type": "uses"
-  },
-  {
-   "s": "X_ops",
-   "t": "M_dbatom",
-   "type": "uses"
-  },
-  {
-   "s": "X_ops",
-   "t": "M_search",
-   "type": "uses"
-  },
-  {
-   "s": "X_xfer",
-   "t": "Q8",
-   "type": "asks"
-  },
-  {
-   "s": "X_xfer",
-   "t": "D_ASTRAL",
-   "type": "uses"
-  },
-  {
-   "s": "R_22D",
-   "t": "Q8",
-   "type": "motivates"
-  },
-  {
-   "s": "X_atoms",
-   "t": "R_23A1",
-   "type": "yields"
-  },
-  {
-   "s": "X_atoms",
-   "t": "R_23A2",
-   "type": "yields"
-  },
-  {
-   "s": "X_atoms",
-   "t": "R_23A3",
-   "type": "yields"
-  },
-  {
-   "s": "X_atoms",
-   "t": "R_23A4",
-   "type": "yields"
-  },
-  {
-   "s": "X_atoms",
-   "t": "R_23Au",
-   "type": "yields"
-  },
-  {
-   "s": "R_23A1",
-   "t": "C_atoms",
-   "type": "supports",
-   "w": 0.5,
-   "note": "new atoms in search output are mostly literature-known: outside-sourced atoms, not pure recombination"
-  },
-  {
-   "s": "R_23A2",
-   "t": "C_outside",
-   "type": "supports",
-   "w": 0.3,
-   "note": "corpus SFT (outside data) has the most globally new atoms"
-  },
-  {
-   "s": "R_23A4",
-   "t": "C_reweight",
-   "type": "supports",
-   "w": 0.3,
-   "note": "RL adds no atoms beyond the floor; novelty is in conditions"
-  },
-  {
-   "s": "R_23Au",
-   "t": "C_atoms",
-   "type": "supports",
-   "w": 0.4
-  },
-  {
-   "s": "R_23A3",
-   "t": "C_atoms",
-   "type": "attacks",
-   "w": 0.2,
-   "note": "search narrows atom vocabulary per target"
-  },
-  {
-   "s": "R_23Au",
-   "t": "Q8",
-   "type": "motivates"
-  },
-  {
-   "s": "X_ops",
-   "t": "R_23B1",
-   "type": "yields"
-  },
-  {
-   "s": "X_ops",
-   "t": "R_23B2",
-   "type": "yields"
-  },
-  {
-   "s": "X_ops",
-   "t": "R_23Bcd",
-   "type": "yields"
-  },
-  {
-   "s": "X_ops",
-   "t": "R_23Be",
-   "type": "yields"
-  },
-  {
-   "s": "R_23B1",
-   "t": "C_atoms",
-   "type": "supports",
-   "w": 0.7,
-   "note": "supplying a missing atom from outside recovers sets Base never wrote; LLM mutation does not"
-  },
-  {
-   "s": "R_23B1",
-   "t": "C_outside",
-   "type": "supports",
-   "w": 0.5,
-   "note": "new support in search came from an outside database, not the model's own mutation"
-  },
-  {
-   "s": "R_23B2",
-   "t": "C_atoms",
-   "type": "supports",
-   "w": 0.4,
-   "note": "recovery far above a random-set null (weak null; see R_23Be)"
-  },
-  {
-   "s": "R_23Bcd",
-   "t": "C_atoms",
-   "type": "supports",
-   "w": 0.3,
-   "note": "outside supply works only when chemically filtered; unfiltered supply is noise"
-  },
-  {
-   "s": "R_23Be",
-   "t": "C_atoms",
-   "type": "supports",
-   "w": 0.5,
-   "note": "blocked by atom supply, not assembly: given the atom, the model writes the exact set ~40% of the time"
-  },
-  {
-   "s": "R_23Be",
-   "t": "X_xfer",
-   "type": "motivates"
-  },
-  {
-   "s": "X_A",
-   "t": "M_p24_prereg",
-   "type": "uses"
-  },
-  {
-   "s": "X_A",
-   "t": "M_checker",
-   "type": "uses"
-  },
-  {
-   "s": "X_A",
-   "t": "M_ranker",
-   "type": "uses"
-  },
-  {
-   "s": "X_A",
-   "t": "M_comparator",
-   "type": "uses"
-  },
-  {
-   "s": "X_A",
-   "t": "R_24-1",
-   "type": "yields"
-  },
-  {
-   "s": "X_A",
-   "t": "R_24-2",
-   "type": "yields"
-  },
-  {
-   "s": "X_A",
-   "t": "R_24-3",
-   "type": "yields"
-  },
-  {
-   "s": "X_A",
-   "t": "R_24-4",
-   "type": "yields"
-  },
-  {
-   "s": "X_A",
-   "t": "R_24s",
-   "type": "yields"
-  },
-  {
-   "s": "R_24-1",
-   "t": "C_nojudge",
-   "type": "supports",
-   "w": 0.15,
-   "note": "consistent on new lab data, but underpowered (G24 count failed, 86<150); not a second independent confirmation"
-  },
-  {
-   "s": "R_24-1",
-   "t": "C_data_limit",
-   "type": "supports",
-   "w": 0.4,
-   "note": "1,035 robot reactions yield only 86 decisive matched-T comparisons; CIs too wide to be informative"
-  },
-  {
-   "s": "R_24-2",
-   "t": "C_data_limit",
-   "type": "supports",
-   "w": 0.2,
-   "note": "published physics also at chance at matched T; CI [0.430,0.627] cannot separate small effects"
-  },
-  {
-   "s": "R_24-3",
-   "t": "C_learned_vs_hand",
-   "type": "supports",
-   "w": 0.1,
-   "note": "learned comparator 0.527 vs hand checker 0.547 vs physics 0.529 at matched T; no ordering resolvable"
-  },
-  {
-   "s": "R_24-4",
-   "t": "C_nojudge",
-   "type": "supports",
-   "w": 0.4,
-   "note": "pre-registered replication of R_F34c's tie-stratum positive fails on new chemistry (0.513, n=77): R_F34c read as specific to ARROWS3 YBCO"
-  },
-  {
-   "s": "R_24s",
-   "t": "C_nojudge",
-   "type": "supports",
-   "w": 0.1,
-   "note": "[E] judges' apparent wins over the rules come from preferring higher T (the temperature hack), not precursor chemistry"
-  },
-  {
-   "s": "X_25A",
-   "t": "Q8",
-   "type": "asks"
-  },
-  {
-   "s": "X_25B",
-   "t": "Q8",
-   "type": "asks"
-  },
-  {
-   "s": "X_25C",
-   "t": "Q8",
-   "type": "asks"
-  },
-  {
-   "s": "X_25A",
-   "t": "D_ASTRAL",
-   "type": "uses"
-  },
-  {
-   "s": "X_25A",
-   "t": "D_MP",
-   "type": "uses"
-  },
-  {
-   "s": "X_25A",
-   "t": "D_INT",
-   "type": "uses"
-  },
-  {
-   "s": "X_25A",
-   "t": "M_tf",
-   "type": "uses"
-  },
-  {
-   "s": "X_25B",
-   "t": "D_INT",
-   "type": "uses"
-  },
-  {
-   "s": "X_25B",
-   "t": "M_tf",
-   "type": "uses"
-  },
-  {
-   "s": "X_25C",
-   "t": "D_ASTRAL",
-   "type": "uses"
-  },
-  {
-   "s": "X_25C",
-   "t": "D_MP",
-   "type": "uses"
-  },
-  {
-   "s": "X_25C",
-   "t": "M_search",
-   "type": "uses"
-  },
-  {
-   "s": "X_25C",
-   "t": "M_dbatom",
-   "type": "uses"
-  },
-  {
-   "s": "X_25C",
-   "t": "M_supply",
-   "type": "uses"
-  },
-  {
-   "s": "X_25reopen",
-   "t": "Q8",
-   "type": "asks"
-  },
-  {
-   "s": "X_25reopen",
-   "t": "R_25reopen",
-   "type": "yields"
-  },
-  {
-   "s": "X_25P",
-   "t": "Q_frame",
-   "type": "asks"
-  },
-  {
-   "s": "X_25P",
-   "t": "D_openalex",
-   "type": "uses"
-  },
-  {
-   "s": "X_25P",
-   "t": "M_smaa",
-   "type": "uses"
-  },
-  {
-   "s": "X_25C",
-   "t": "R_25C1",
-   "type": "yields"
-  },
-  {
-   "s": "X_25A",
-   "t": "R_25A1",
-   "type": "yields"
-  },
-  {
-   "s": "X_25A",
-   "t": "R_25A2",
-   "type": "yields"
-  },
-  {
-   "s": "X_25A",
-   "t": "R_25Alo",
-   "type": "yields"
-  },
-  {
-   "s": "X_25B",
-   "t": "R_25B1",
-   "type": "yields"
-  },
-  {
-   "s": "R_25A1",
-   "t": "C_assoc",
-   "type": "supports",
-   "w": 0.5,
-   "note": "pre-registered reading: the atom is present for the target (near top of its pool), not absent; empty-think teacher forcing (answer distribution with reasoning skipped)"
-  },
-  {
-   "s": "R_25Alo",
-   "t": "C_assoc",
-   "type": "supports",
-   "w": 0.2,
-   "note": "present but far below the compound Base writes in that slot: consistent with known-but-not-said"
-  },
-  {
-   "s": "R_25B1",
-   "t": "C_assoc",
-   "type": "attacks",
-   "w": 0.15,
-   "note": "failed half: mentioning KPO3 in the reasoning does not detectably raise it in the answer slot (one target, KNiPO4); the held half (below the written source 138/138) is consistent with the claim, so weight is low"
-  },
-  {
-   "s": "X_25C",
-   "t": "R_25C2",
-   "type": "yields"
-  },
-  {
-   "s": "X_25C",
-   "t": "R_25C3",
-   "type": "yields"
-  },
-  {
-   "s": "X_25C",
-   "t": "R_25Cmc",
-   "type": "yields"
-  },
-  {
-   "s": "R_25C2",
-   "t": "C_assoc",
-   "type": "supports",
-   "w": 0.5,
-   "note": "the atom drawn from the model's own vocabulary (atoms it writes for other ASTRAL targets) recovers 15/18, so the missing piece is the join to the target, not the atom; exact-set recovery, validity not required"
-  },
-  {
-   "s": "R_25C2",
-   "t": "C_outside",
-   "type": "attacks",
-   "w": 0.3,
-   "note": "supply from the model's own vocabulary works as well as or better than an outside database pool (15 vs 8 of 18); the pool is still chosen by an outside rule (element filter + vocabulary), so only the join, not the atom, needs outside help"
-  },
-  {
-   "s": "R_25C2",
-   "t": "C_atoms",
-   "type": "attacks",
-   "w": 0.2,
-   "note": "the atoms that recover the sets come from the model's own vocabulary, not from outside; the second half of C_atoms ('new atoms need outside supply') does not hold for these 15 sets"
-  },
-  {
-   "s": "R_25C3",
-   "t": "C_assoc",
-   "type": "supports",
-   "w": 0.15,
-   "note": "vocabulary-restricted pools cost less validity than the element-filtered database pool (0.58/0.52 vs 0.33)"
-  },
-  {
-   "s": "X_25P",
-   "t": "R_25P1",
-   "type": "yields"
-  },
-  {
-   "s": "X_25P",
-   "t": "R_25P2",
-   "type": "yields"
-  },
-  {
-   "s": "X_25P",
-   "t": "R_25P3",
-   "type": "yields"
-  },
-  {
-   "s": "R_25P1",
-   "t": "C_M1central",
-   "type": "attacks",
-   "w": 0.4,
-   "note": "five raters (one human, four non-Claude models) put M1 9th by b1 (0.007); agreement is low (alpha 0.22-0.70), so the ranking itself is weakly determined"
-  },
-  {
-   "s": "X_25C",
-   "t": "R_25Cf1",
-   "type": "yields"
-  },
-  {
-   "s": "X_25C",
-   "t": "R_25Cf2",
-   "type": "yields"
-  },
-  {
-   "s": "X_25C",
-   "t": "R_25Cf3",
-   "type": "yields"
-  },
-  {
-   "s": "X_25C",
-   "t": "R_25Cf4",
-   "type": "yields"
-  },
-  {
-   "s": "R_25Cf1",
-   "t": "C_assoc",
-   "type": "supports",
-   "w": 0.2,
-   "note": "[E] once the atom is put in front of the model, it completes the lab set at a rate no different from (c); what limits recovery is how often the atom is brought, i.e. the join, not the model's ability to use the atom"
-  },
-  {
-   "s": "R_25Cf3",
-   "t": "C_assoc",
-   "type": "supports",
-   "w": 0.2,
-   "note": "[E] the model's own vocabulary picks out the missing atom for 15/17 targets where a size-matched random subset of the database pool would for about 2: the atom is in the model"
-  },
-  {
-   "s": "R_25Cf4",
-   "t": "C_assoc",
-   "type": "supports",
-   "w": 0.1,
-   "note": "[E] Base writes each missing atom for related targets (mixed K-Li phosphates, KTiNbO5) and never for the blocked target; the KNbO3 source is a single sample, hence the low weight"
-  },
-  {
-   "s": "X_26",
-   "t": "Q1a",
-   "type": "asks"
-  },
-  {
-   "s": "X_26",
-   "t": "D_rollouts",
-   "type": "uses"
-  },
-  {
-   "s": "X_26",
-   "t": "M_GDPO",
-   "type": "uses"
-  },
-  {
-   "s": "X_26",
-   "t": "M_vshuffle",
-   "type": "uses"
-  },
-  {
-   "s": "X_26",
-   "t": "R_26_1",
-   "type": "yields"
-  },
-  {
-   "s": "X_26",
-   "t": "R_26_2",
-   "type": "yields"
-  },
-  {
-   "s": "X_26",
-   "t": "R_26_m",
-   "type": "yields"
-  },
-  {
-   "s": "R_26_1",
-   "t": "C_reweight",
-   "type": "supports",
-   "w": 0.4,
-   "note": "first test on the compounds RL was rewarded on (earlier tests used unseen compounds): no recipes beyond visit-order chance in either clean-start run, fewer than chance in three of four runs; same internal data (checker/ranker-graded rollouts), no lab outcome"
-  },
-  {
-   "s": "R_26_2",
-   "t": "C_tilt",
-   "type": "supports",
-   "w": 0.5,
-   "note": "recipes with higher first-half advantage gain log share beyond the shuffle in all four runs (CIs exclude 0); slope sizes 0.14-0.20 per advantage unit, net of regression to the mean"
-  },
-  {
-   "s": "R_26_m",
-   "t": "C_reweight",
-   "type": "supports",
-   "w": 0.1,
-   "note": "newcomers are not lifted beyond shuffle in the two primary runs; E1 is the exception (p=0.019), hence low weight"
-  }
- ]
-}
