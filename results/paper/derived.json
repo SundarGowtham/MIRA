@@ -1,0 +1,121 @@
+{
+  "_generated_by": "scripts/paper/derive.py",
+  "_inputs": [
+    "results/astral_validation_set.json",
+    "results/phase22/p22d.json",
+    "results/phase23/p23a.json"
+  ],
+  "blocked": {
+    "elsewhere": 15,
+    "n": 17,
+    "rule": "p23a astral_unseen_sets.per_target: n = non-empty atoms_base_never_proposed_for_target; elsewhere = non-empty of_those_proposed_by_base_for_another_target",
+    "targets": {
+      "elsewhere": [
+        "K2Zr(PO4)2",
+        "K3Al2(PO4)3",
+        "K3Bi2(PO4)3",
+        "K3Fe2(PO4)3",
+        "KBaPO4",
+        "KMgPO4",
+        "KNbWO6",
+        "KNiPO4",
+        "Li2CuP2O7",
+        "Li3Fe2(PO4)3",
+        "Li3Sc2(PO4)3",
+        "Li3V2(PO4)3",
+        "LiMgPO4",
+        "LiMnPO4",
+        "LiZnPO4"
+      ],
+      "n": [
+        "K2Zr(PO4)2",
+        "K3Al2(PO4)3",
+        "K3Bi2(PO4)3",
+        "K3Fe2(PO4)3",
+        "KBaPO4",
+        "KMgPO4",
+        "KNbWO6",
+        "KNiPO4",
+        "Li2CuP2O7",
+        "Li2TiGeO5",
+        "Li2TiSiO5",
+        "Li3Fe2(PO4)3",
+        "Li3Sc2(PO4)3",
+        "Li3V2(PO4)3",
+        "LiMgPO4",
+        "LiMnPO4",
+        "LiZnPO4"
+      ]
+    }
+  },
+  "pairs": {
+    "clear": 13,
+    "clear_unwritten": 8,
+    "clear_written": 5,
+    "n": 35,
+    "rule": "robot (pred_best_purity) minus textbook (trad_best_purity), rounded to whole points; clear >= +10, worse <= -10, similar otherwise; written = P_22D_1 count > 0",
+    "similar": 16,
+    "targets": {
+      "clear": [
+        "BaLiBO3",
+        "K2Zr(PO4)2",
+        "K3Al2(PO4)3",
+        "K3Bi2(PO4)3",
+        "K3Fe2(PO4)3",
+        "KMgPO4",
+        "KNiPO4",
+        "Li3Pr2(BO3)3",
+        "Li3Sc2(PO4)3",
+        "LiGeBO4",
+        "LiNbWO6",
+        "LiZnBO3",
+        "Na2Al2B2O7"
+      ],
+      "clear_unwritten": [
+        "K2Zr(PO4)2",
+        "K3Al2(PO4)3",
+        "K3Bi2(PO4)3",
+        "K3Fe2(PO4)3",
+        "KMgPO4",
+        "KNiPO4",
+        "Li3Pr2(BO3)3",
+        "Li3Sc2(PO4)3"
+      ],
+      "clear_written": [
+        "BaLiBO3",
+        "LiGeBO4",
+        "LiNbWO6",
+        "LiZnBO3",
+        "Na2Al2B2O7"
+      ],
+      "similar": [
+        "K3LiP2O7",
+        "KBaPO4",
+        "KLi(PO3)2",
+        "KNbWO6",
+        "KTa2PO8",
+        "KTiNbO5",
+        "KTiPO5",
+        "Li2CuP2O7",
+        "Li3Fe2(PO4)3",
+        "Li3V2(PO4)3",
+        "Li3Y2(BO3)3",
+        "LiMgPO4",
+        "LiMnPO4",
+        "LiNbGeO5",
+        "LiZnPO4",
+        "SrLiBO3"
+      ],
+      "worse": [
+        "BaNaBO3",
+        "Li2TiGeO5",
+        "Li2TiSiO5",
+        "LiSi2BO6",
+        "NaSiBO4",
+        "NaSrBO3"
+      ]
+    },
+    "threshold_points": 10,
+    "worse": 6
+  }
+}
